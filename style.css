@@ -610,38 +610,32 @@ select,input[type="number"]{
 .compare td:nth-child(2),.compare td:nth-child(3),.compare th:nth-child(2),.compare th:nth-child(3){text-align:center;font-weight:900}
 .compare tbody tr:last-child td{border-bottom:0}
 
-/* How It Works: 5 scenes (deadlift, row, bench added) */
-.motion-scene{animation-duration:15s}
-@keyframes sceneCycle{0%{opacity:1}16%{opacity:1}20%{opacity:0}97%{opacity:0}100%{opacity:1}}
-.motion-scene.scene-one{animation-delay:0s}
-.motion-scene.scene-two{animation-delay:-12s}
-.motion-scene.scene-deadrow{animation-delay:-9s}
-.motion-scene.scene-bench{animation-delay:-6s}
+/* How It Works rotating scenes: 6 scenes, 11 exercises */
+.motion-stage{display:block;min-height:350px}
+.motion-scene{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:6px;padding:22px 14px 46px;opacity:0;animation:sceneCycle 18s linear infinite}
+.motion-scene.scene-one{grid-template-columns:.72fr 1.28fr;animation-delay:0s}
+.motion-scene.scene-two{animation-delay:-15s}
+.motion-scene.scene-deadrow{animation-delay:-12s}
+.motion-scene.scene-bench{grid-template-columns:1.28fr .72fr;animation-delay:-9s}
+.motion-scene.scene-lungedips{animation-delay:-6s}
 .motion-scene.scene-pullup{animation-delay:-3s}
+.motion-scene-single{grid-template-columns:1fr}
+@keyframes sceneCycle{0%{opacity:1}13%{opacity:1}17%{opacity:0}97%{opacity:0}100%{opacity:1}}
+.motion-squat{--cycle:2.4s;width:min(100%,165px);aspect-ratio:560/952;justify-self:center}
+.motion-press{--cycle:2.2s;width:min(100%,175px);aspect-ratio:560/815;justify-self:center}
 .motion-deadlift{--cycle:2.6s;width:min(100%,175px);aspect-ratio:560/825;justify-self:center}
 .motion-row{--cycle:2.2s;width:min(100%,175px);aspect-ratio:560/657;justify-self:center}
 .motion-bench{--cycle:2.4s;width:min(100%,520px);aspect-ratio:920/604;justify-self:center;margin-bottom:16px}
-@media (min-width:760px){
-  .motion-deadlift,.motion-row{width:235px}
-  .motion-bench{width:640px}
-}
-
-/* How It Works rotating scenes (full) */
-.motion-stage{display:block;min-height:350px}
-.motion-scene{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:6px;padding:22px 14px 46px;opacity:0;animation:sceneCycle 15s linear infinite}
-.motion-scene.scene-one{grid-template-columns:.72fr 1.28fr;animation-delay:0s}
-.motion-scene.scene-two{animation-delay:-12s}
-.motion-scene.scene-deadrow{animation-delay:-9s}
-.motion-scene.scene-bench{animation-delay:-6s}
-.motion-scene.scene-pullup{animation-delay:-3s}
-.motion-scene-single{grid-template-columns:1fr}
-@keyframes sceneCycle{0%{opacity:1}16%{opacity:1}20%{opacity:0}97%{opacity:0}100%{opacity:1}}
-.motion-squat{--cycle:2.4s;width:min(100%,165px);aspect-ratio:560/952;justify-self:center}
-.motion-press{--cycle:2.2s;width:min(100%,175px);aspect-ratio:560/815;justify-self:center}
+.motion-lateral{--cycle:2s;width:min(100%,185px);aspect-ratio:560/684;justify-self:center}
+.motion-lunge{--cycle:2.4s;width:min(100%,175px);aspect-ratio:560/779;justify-self:center}
+.motion-dips{--cycle:2.2s;width:min(100%,165px);aspect-ratio:560/954;justify-self:center}
 .motion-pullup{--cycle:2.6s;width:min(100%,185px);aspect-ratio:560/893;justify-self:center}
 @media (min-width:760px){
   .motion-scene{padding:30px 34px 56px}
   .motion-squat{width:215px}.motion-press{width:235px}.motion-pullup{width:245px}
+  .motion-deadlift,.motion-row,.motion-lunge{width:235px}
+  .motion-lateral{width:245px}.motion-dips{width:220px}
+  .motion-bench{width:640px}
 }
 @media (prefers-reduced-motion:reduce){
   .motion-scene{animation:none!important}

@@ -658,5 +658,166 @@
 </footer>
 
 <script src="script.js"></script>
+
+<!-- REPS SENTINEL chatbot -->
+<button id="sentinelChatBtn" aria-label="Open Sentinel Coach chatbot">
+  <img src="images/logo.png" alt="">
+  <span class="sc-badge">1</span>
+</button>
+<div id="sentinelChat" role="dialog" aria-label="Sentinel Coach chatbot" aria-hidden="true">
+  <div class="sc-head">
+    <img src="images/logo.png" alt="" class="sc-avatar">
+    <div class="sc-title"><strong>SENTINEL COACH</strong><span id="scSubtitle">Fitness, nutrition and website guide</span></div>
+    <div class="sc-lang">
+      <button data-lang="en" class="sc-lang-on">EN</button>
+      <button data-lang="bn">বাং</button>
+      <button data-lang="hi">हिं</button>
+    </div>
+    <button id="sentinelChatClose" aria-label="Close chatbot">&times;</button>
+  </div>
+  <div id="sentinelChatMsgs"></div>
+  <div class="sc-chips" id="scChips"></div>
+  <form id="sentinelChatForm">
+    <input id="sentinelChatInput" type="text" placeholder="Ask anything... protein, calorie, program" autocomplete="off" maxlength="300">
+    <button type="submit" aria-label="Send">&#10148;</button>
+  </form>
+  <div class="sc-note" id="scNote">General fitness info. For illness or medicine, ask a doctor.</div>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('sentinelChatBtn');
+  var panel=document.getElementById('sentinelChat');
+  var closeBtn=document.getElementById('sentinelChatClose');
+  var msgs=document.getElementById('sentinelChatMsgs');
+  var form=document.getElementById('sentinelChatForm');
+  var input=document.getElementById('sentinelChatInput');
+  var chipsBox=document.getElementById('scChips');
+  var opened=false, lang='en';
+  var YT='https://www.youtube.com/@Reps-Sentinel';
+  var UI={
+   en:{sub:'Fitness, nutrition and website guide',ph:'Ask anything... protein, calorie, program',note:'General fitness info. For illness or medicine, ask a doctor.',
+       welcome:'Hello! I am Sentinel Coach.\nAsk me about fitness, nutrition or this website. New here? Tap a button below to start.',
+       fallback:'I do not understand that yet. Try asking about protein, calories, creatine, beginner routine, programs or calculators. For bigger doubts, comment on a YouTube video.',
+       chips:[['Beginner routine','Beginner routine'],['How much protein?','How much protein do I need?'],['Calorie calculator','Where is the calorie calculator?'],['Which program?','Which program should I take?'],['Creatine','Is creatine safe?'],['Website guide','Give me a website guide']]},
+   bn:{sub:'ফিটনেস, নিউট্রিশন আর ওয়েবসাইট গাইড',ph:'প্রশ্ন লেখো... প্রোটিন, ক্যালোরি, প্রোগ্রাম',note:'সাধারণ ফিটনেস তথ্য। রোগ বা ওষুধ নিয়ে ডাক্তারের পরামর্শ নাও।',
+       welcome:'হ্যালো! আমি Sentinel Coach।\nফিটনেস, নিউট্রিশন বা এই ওয়েবসাইট নিয়ে প্রশ্ন করো। নতুন হলে নিচের বাটন দিয়ে শুরু করো।',
+       fallback:'এটা আমি এখনো বুঝতে পারলাম না। প্রোটিন, ক্যালোরি, ক্রিয়েটিন, বিগিনার রুটিন, প্রোগ্রাম বা ক্যালকুলেটর নিয়ে প্রশ্ন করে দেখো। বড় সন্দেহ হলে YouTube ভিডিওতে কমেন্ট করো।',
+       chips:[['বিগিনার রুটিন','বিগিনার রুটিন'],['প্রোটিন কত?','প্রোটিন কত লাগবে?'],['ক্যালোরি ক্যালকুলেটর','ক্যালোরি ক্যালকুলেটর কোথায়?'],['কোন প্রোগ্রাম?','কোন প্রোগ্রাম নেব?'],['ক্রিয়েটিন','ক্রিয়েটিন কি সেফ?'],['ওয়েবসাইট গাইড','ওয়েবসাইট গাইড দাও']]},
+   hi:{sub:'फिटनेस, न्यूट्रिशन और वेबसाइट गाइड',ph:'सवाल लिखो... प्रोटीन, कैलोरी, प्रोग्राम',note:'सामान्य फिटनेस जानकारी। बीमारी या दवा के लिए डॉक्टर से पूछो।',
+       welcome:'हेलो! मैं Sentinel Coach हूँ।\nफिटनेस, न्यूट्रिशन या इस वेबसाइट के बारे में पूछो। नए हो तो नीचे बटन से शुरू करो।',
+       fallback:'यह मैं अभी नहीं समझ पाया। प्रोटीन, कैलोरी, क्रिएटिन, बिगिनर रूटीन, प्रोग्राम या कैलकुलेटर के बारे में पूछकर देखो। बड़े सवाल के लिए YouTube वीडियो पर कमेंट करो।',
+       chips:[['बिगिनर रूटीन','बिगिनर रूटीन'],['प्रोटीन कितना?','प्रोटीन कितना चाहिए?'],['कैलोरी कैलकुलेटर','कैलोरी कैलकुलेटर कहाँ है?'],['कौन सा प्रोग्राम?','कौन सा प्रोग्राम लूँ?'],['क्रिएटिन','क्या क्रिएटिन सेफ है?'],['वेबसाइट गाइड','वेबसाइट गाइड दो']]}
+  };
+  var RULES=[
+   {k:['website guide','guide dao','navigate','menu','section','গাইড','ওয়েবসাইট','गाइड','वेबसाइट'],a:{en:'Here is the website map:\nPrograms: workout plans\nQuiz: finds your program\nHub: tracker, progress, supplements\nTools: calorie, BMI, body fat calculators\nVideos: YouTube lessons\nTap a button to go there.',bn:'ওয়েবসাইটটা এমনভাবে সাজানো:\nPrograms: ওয়ার্কআউট প্ল্যান\nQuiz: তোমার প্রোগ্রাম খুঁজে দেবে\nHub: ট্র্যাকার, প্রোগ্রেস, সাপ্লিমেন্ট\nTools: ক্যালোরি, BMI, বডি ফ্যাট ক্যালকুলেটর\nVideos: YouTube লেসন\nযেখানে যেতে চাও বাটন চাপ দাও।',hi:'वेबसाइट इस तरह बनी है:\nPrograms: वर्कआउट प्लान\nQuiz: तुम्हारा प्रोग्राम खोजेगा\nHub: ट्रैकर, प्रोग्रेस, सप्लीमेंट\nTools: कैलोरी, BMI, बॉडी फैट कैलकुलेटर\nVideos: YouTube लेसन\nजहाँ जाना है बटन दबाओ।'},l:[['Programs','#programs'],['Quiz','#quiz'],['Hub','#hub'],['Tools','#tools'],['Videos','#videos']]},
+   {k:['beginner','notun','start','shuru','first time','বিগিনার','নতুন','শুরু','बिगिनर','नया','शुरू'],a:{en:'Beginner? Keep it simple:\nFull body workout 3 days a week\nForm first, weight later\nHit your protein, sleep 7-9 hours\nStay consistent 2-3 months, results will come.\nTake the quiz to find your program.',bn:'বিগিনার হলে সহজ রাখো:\nসপ্তাহে ৩ দিন ফুল বডি ওয়ার্কআউট\nআগে ফর্ম, পরে ওজন\nপ্রোটিন ঠিক রাখো, ঘুম ৭-৯ ঘণ্টা\n২-৩ মাস নিয়মিত থাকো, রেজাল্ট আসবেই।\nপ্রোগ্রাম খুঁজতে কুইজটা দাও।',hi:'बिगिनर हो तो आसान रखो:\nहफ्ते में 3 दिन फुल बॉडी वर्कआउट\nपहले फॉर्म, बाद में वजन\nप्रोटीन पूरा करो, नींद 7-9 घंटे\n2-3 महीने नियमित रहो, रिजल्ट आएगा।\nप्रोग्राम खोजने के लिए क्विज़ दो।'},l:[['Find My Program','#quiz'],['Programs','#programs']]},
+   {k:['protein','প্রোটিন','प्रोटीन'],a:{en:'For muscle, aim for 1.6-2.2 grams of protein per kg of bodyweight daily.\nExample: at 70 kg, that is 112-154 grams.\nSources: eggs, chicken, fish, milk, curd, paneer, soy, dal.\nSpread it across the day.',bn:'মাংসপেশির জন্য প্রতিদিন শরীরের ওজনের প্রতি কেজিতে ১.৬-২.২ গ্রাম প্রোটিন ভালো টার্গেট।\nযেমন: ৭০ কেজি হলে ১১২-১৫৪ গ্রাম।\nউৎস: ডিম, মুরগি, মাছ, দুধ, দই, পনির, সয়, ডাল।\nসারা দিনে ভাগ করে খাও।',hi:'मसल के लिए रोज़ शरीर के वजन के प्रति किलो 1.6-2.2 ग्राम प्रोटीन अच्छा टारगेट है।\nजैसे: 70 किलो पर 112-154 ग्राम।\nस्रोत: अंडा, चिकन, मछली, दूध, दही, पनीर, सोय, दाल।\nपूरे दिन में बाँटकर खाओ।'},l:[['Calorie calculator','#tools']]},
+   {k:['calorie','maintenance','deficit','surplus','tdee','ক্যালোরি','कैलोरी'],a:{en:'Calories run the game:\nFat loss: 300-500 below maintenance\nMuscle gain: 250-300 above maintenance\nFirst find your maintenance calories with the calculator.',bn:'ক্যালোরিই মূল খেলা:\nফ্যাট লস: মেইনটেন্যান্স থেকে ৩০০-৫০০ কম\nমাসল গেইন: মেইনটেন্যান্স থেকে ২৫০-৩০০ বেশি\nআগে ক্যালকুলেটর দিয়ে মেইনটেন্যান্স ক্যালোরি বের করো।',hi:'कैलोरी ही असली खेल है:\nफैट लॉस: मेंटेनेंस से 300-500 कम\nमसल गेन: मेंटेनेंस से 250-300 ज़्यादा\nपहले कैलकुलेटर से मेंटेनेंस कैलोरी निकालो।'},l:[['Calorie calculator','#tools']]},
+   {k:['weight loss','fat loss','ojon kom','med kom','pet kom','slim','ওজন কম','ফ্যাট লস','वजन कम','फैट लॉस'],a:{en:'Fat loss formula:\nCalorie deficit + high protein + weight training + daily walking (8-10k steps)\nLosing 0.5-1% of bodyweight per week is a safe speed.\nNo crash diets, you will lose muscle too.',bn:'ফ্যাট লসের ফর্মুলা:\nক্যালোরি ডেফিসিট + বেশি প্রোটিন + ওয়েট ট্রেনিং + প্রতিদিন হাঁটা (৮-১০ হাজার স্টেপ)\nসপ্তাহে শরীরের ওজনের ০.৫-১% কমানো নিরাপদ গতি।\nক্র্যাশ ডায়েট করো না, মাসলও চলে যাবে।',hi:'फैट लॉस का फॉर्मूला:\nकैलोरी डेफिसिट + ज़्यादा प्रोटीन + वेट ट्रेनिंग + रोज़ चलना (8-10 हज़ार स्टेप)\nहफ्ते में शरीर के वजन का 0.5-1% घटाना सुरक्षित रफ्तार है।\nक्रैश डाइट मत करो, मसल भी जाएगा।'},l:[['Calorie calculator','#tools'],['Programs','#programs']]},
+   {k:['muscle gain','bulk','ojon bar','weight gain','mass','ওজন বাড়','মাসল গেইন','वजन बढ़','मसल गेन'],a:{en:'Muscle gain formula:\nSmall calorie surplus (250-300) + protein 1.6-2.2g/kg\nTry to add weight or reps every week (progressive overload)\nSleep and recovery matter.',bn:'মাসল গেইনের ফর্মুলা:\nহালকা ক্যালোরি সারপ্লাস (২৫০-৩০০) + প্রোটিন ১.৬-২.২ গ্রাম/কেজি\nপ্রতি সপ্তাহে ওজন বা রেপস বাড়ানোর চেষ্টা করো\nঘুম আর রিকভারি ঠিক রাখো।',hi:'मसल गेन का फॉर्मूला:\nहल्का कैलोरी सरप्लस (250-300) + प्रोटीन 1.6-2.2 ग्राम/किलो\nहर हफ्ते वजन या रेप्स बढ़ाने की कोशिश करो\nनींद और रिकवरी ठीक रखो।'},l:[['Calorie calculator','#tools'],['Programs','#programs']]},
+   {k:['creatine','ক্রিয়েটিন','क्रिएटिन'],a:{en:'Creatine is the most researched supplement.\n3-5 grams daily, any time, no loading needed.\nDrink enough water.\nIf you have kidney problems, ask a doctor first.',bn:'ক্রিয়েটিন সবচেয়ে বেশি রিসার্চ করা সাপ্লিমেন্ট।\nপ্রতিদিন ৩-৫ গ্রাম, যেকোনো সময়, লোডিং লাগবে না।\nপানি ঠিকমতো খাও।\nকিডনির সমস্যা থাকলে আগে ডাক্তারকে জিজ্ঞেস করো।',hi:'क्रिएटिन सबसे ज़्यादा रिसर्च किया गया सप्लीमेंट है।\nरोज़ 3-5 ग्राम, किसी भी समय, लोडिंग नहीं चाहिए।\nपानी ठीक से पियो।\nकिडनी की समस्या हो तो पहले डॉक्टर से पूछो।'},l:[['Supplements hub','#hub']]},
+   {k:['whey','supplement','mass gainer','pre workout','pre-workout','হুই','সাপ্লিমেন্ট','व्हे','सप्लीमेंट'],a:{en:'Supplements help, they do not replace food.\nHit protein from food first. Whey is just convenient.\nCreatine is a good option. Home food beats mass gainer, cheaper too.\nCoffee can replace pre-workout, but protect your sleep.',bn:'সাপ্লিমেন্ট সাহায্য করে, খাবারের বদলি নয়।\nআগে খাবার দিয়ে প্রোটিন পূরণ করো। হুই শুধু সুবিধা।\nক্রিয়েটিন ভালো অপশন। মাস গেইনারের বদলে বাড়ির খাবার সস্তা আর ভালো।\nপ্রি-ওয়ার্কআউটের বদলে কফি চলে, কিন্তু ঘুম নষ্ট করো না।',hi:'सप्लीमेंट मदद करता है, खाने की जगह नहीं लेता।\nपहले खाने से प्रोटीन पूरा करो। व्हे बस सुविधा है।\nक्रिएटिन अच्छा विकल्प है। मास गेनर से घर का खाना सस्ता और अच्छा है।\nप्री-वर्कआउट की जगह कॉफी चलेगी, पर नींद खराब मत करो।'},l:[['Supplements hub','#hub']]},
+   {k:['routine','split','ppl','upper lower','full body','রুটিন','रूटीन'],a:{en:'Split by days:\n3 days: Full body\n4 days: Upper / Lower\n5-6 days: Push Pull Legs\nThe best split is the one you can follow regularly.',bn:'দিন অনুযায়ী স্প্লিট:\n৩ দিন: ফুল বডি\n৪ দিন: আপার / লোয়ার\n৫-৬ দিন: পুশ পুল লেগস\nসেরা স্প্লিট সেটাই, যেটা তুমি নিয়মিত করতে পারবে।',hi:'दिन के हिसाब से स्प्लिट:\n3 दिन: फुल बॉडी\n4 दिन: अपर / लोअर\n5-6 दिन: पुश पुल लेग्स\nसबसे अच्छा स्प्लिट वही है जो तुम नियमित कर सको।'},l:[['Programs','#programs'],['Quiz','#quiz']]},
+   {k:['program','plan','course','প্রোগ্রাম','प्रोग्राम'],a:{en:'The right program depends on your goal and time.\nTake the 2 minute quiz, it will tell you which one fits.',bn:'প্রোগ্রাম বেছে নেওয়া গোল আর সময়ের ওপর নির্ভর করে।\n২ মিনিটের কুইজটা দাও, কোনটা ভালো বলে দেবে।',hi:'प्रोग्राम चुनना गोल और समय पर निर्भर है।\n2 मिनट का क्विज़ दो, कौन सा सही है बता देगा।'},l:[['Find My Program quiz','#quiz'],['Programs','#programs']]},
+   {k:['calculator','tools','bmi','body fat','1rm','ক্যালকুলেটর','कैलकुलेटर'],a:{en:'In the Tools section you get:\nCalorie and macro calculator\nBMI calculator\nBody fat calculator\n1RM calculator',bn:'Tools সেকশনে পাবে:\nক্যালোরি আর ম্যাক্রো ক্যালকুলেটর\nBMI ক্যালকুলেটর\nবডি ফ্যাট ক্যালকুলেটর\n1RM ক্যালকুলেটর',hi:'Tools सेक्शन में मिलेगा:\nकैलोरी और मैक्रो कैलकुलेटर\nBMI कैलकुलेटर\nबॉडी फैट कैलकुलेटर\n1RM कैलकुलेटर'},l:[['Tools','#tools']]},
+   {k:['tracker','progress','streak','track','log','ট্র্যাকার','ट्रैकर'],a:{en:'The Hub has a workout tracker. Log sets, reps and weight, and watch your streak and progress. It saves on your phone.',bn:'Hub সেকশনে ওয়ার্কআউট ট্র্যাকার আছে। সেট, রেপস, ওজন লগ করো, স্ট্রিক আর প্রোগ্রেস দেখো। ফোনেই সেভ থাকে।',hi:'Hub में वर्कआउट ट्रैकर है। सेट, रेप्स, वजन लॉग करो, स्ट्रीक और प्रोग्रेस देखो। फोन में ही सेव रहता है।'},l:[['Hub','#hub']]},
+   {k:['video','youtube','channel','ভিডিও','वीडियो'],a:{en:'The Videos section has lessons sorted by topic. Full videos are on the REPS SENTINEL YouTube channel.',bn:'Videos সেকশনে টপিক অনুযায়ী লেসন সাজানো আছে। ফুল ভিডিও REPS SENTINEL YouTube চ্যানেলে পাবে।',hi:'Videos सेक्शन में टॉपिक के हिसाब से लेसन हैं। पूरे वीडियो REPS SENTINEL YouTube चैनल पर मिलेंगे।'},l:[['Videos','#videos'],['YouTube channel',YT]]},
+   {k:['price','pricing','pro','free','dam','taka','cost','দাম','कीमत'],a:{en:'The main website is free.\nPro is launching soon, the price will be announced on YouTube.',bn:'ওয়েবসাইটের মূল জিনিস ফ্রি।\nPro আসছে খুব শিগগির, দাম YouTube এ জানানো হবে।',hi:'वेबसाइट की मुख्य चीज़ें फ्री हैं।\nPro जल्द आ रहा है, कीमत YouTube पर बताई जाएगी।'},l:[['Free vs Pro','#pricing'],['YouTube channel',YT]]},
+   {k:['rest','recovery','sleep','ghum','sore','doms','ঘুম','রিকভারি','नींद','रिकवरी'],a:{en:'Muscle grows during recovery:\nSleep 7-9 hours\nGive a muscle 1-2 days before training it again\nMild soreness (DOMS) is normal for 2-3 days.\nSharp pain means stop, and see a doctor if needed.',bn:'রিকভারিতেই মাসল বড় হয়:\nঘুম ৭-৯ ঘণ্টা\nএকটা মাসলকে আবার ট্রেন করার আগে ১-২ দিন গ্যাপ\nহালকা ব্যথা (DOMS) স্বাভাবিক, ২-৩ দিনে চলে যায়।\nশার্প ব্যথা হলে থেমে যাও, দরকার হলে ডাক্তার দেখাও।',hi:'रिकवरी में ही मसल बढ़ता है:\nनींद 7-9 घंटे\nएक मसल को फिर ट्रेन करने से पहले 1-2 दिन गैप\nहल्का दर्द (DOMS) सामान्य है, 2-3 दिन में जाता है।\nतेज़ दर्द हो तो रुको, ज़रूरत हो तो डॉक्टर दिखाओ।'},l:[['Guides','#guides']]},
+   {k:['injury','doctor','osudh','pain','joint','ডাক্তার','ইনজুরি','ব্যথা','डॉक्टर','चोट','दर्द'],a:{en:'I cannot diagnose pain or injury.\nSharp pain, swelling or numbness means stop training and see a doctor or physio.\nWhen healed, restart light with correct form.',bn:'ব্যথা বা ইনজুরি নিয়ে আমি ডায়াগনোসিস করতে পারব না।\nশার্প ব্যথা, ফোলা বা অবশ ভাব থাকলে ওয়ার্কআউট থামিয়ে ডাক্তার বা ফিজিও দেখাও।\nসুস্থ হলে হালকা ওজন দিয়ে ফর্ম ঠিক করে আবার শুরু করো।',hi:'दर्द या चोट का मैं डायग्नोसिस नहीं कर सकता।\nतेज़ दर्द, सूजन या सुन्नपन हो तो वर्कआउट रोककर डॉक्टर या फिज़ियो दिखाओ।\nठीक होने पर हल्के वजन और सही फॉर्म से फिर शुरू करो।'},l:[]},
+   {k:['diet','khabar','food','nutrition','ডায়েট','খাবার','डाइट','खाना'],a:{en:'Keep the plate simple:\nProtein: eggs, chicken, fish, soy, dal\nCarbs: rice, roti, potato, oats\nFats: nuts, oil in moderation\nVegetables daily.\nFix your calorie and protein target first.',bn:'প্লেটটা সহজ রাখো:\nপ্রোটিন: ডিম, মুরগি, মাছ, সয়, ডাল\nকার্ব: ভাত, রুটি, আলু, ওটস\nফ্যাট: বাদাম, তেল পরিমাণমতো\nসবজি প্রতিদিন।\nআগে ক্যালোরি আর প্রোটিন টার্গেট ঠিক করো।',hi:'प्लेट आसान रखो:\nप्रोटीन: अंडा, चिकन, मछली, सोय, दाल\nकार्ब: चावल, रोटी, आलू, ओट्स\nफैट: मेवे, तेल मात्रा में\nसब्ज़ी रोज़।\nपहले कैलोरी और प्रोटीन टारगेट ठीक करो।'},l:[['Calorie calculator','#tools']]},
+   {k:['water','pani','hydration','পানি','জল','पानी'],a:{en:'About 2-3 litres of water a day is a good habit, more in heat or heavy sweating.\nSip before, during and after your workout.',bn:'প্রতিদিন মোটামুটি ২-৩ লিটার পানি ভালো অভ্যাস, গরম বা বেশি ঘাম হলে আরও বেশি।\nওয়ার্কআউটের আগে, মাঝে আর পরে অল্প অল্প করে খাও।',hi:'रोज़ करीब 2-3 लीटर पानी अच्छी आदत है, गर्मी या ज़्यादा पसीने में और ज़्यादा।\nवर्कआउट से पहले, बीच में और बाद में घूँट-घूँट पियो।'},l:[]},
+   {k:['cardio','running','কার্ডিও','कार्डियो'],a:{en:'Cardio helps fat loss, but calorie deficit is the main driver.\n8-10k steps daily is a great start.\nDo cardio after weights or at a separate time, not before.',bn:'কার্ডিও ফ্যাট লসে সাহায্য করে, কিন্তু মূল হলো ক্যালোরি ডেফিসিট।\nপ্রতিদিন ৮-১০ হাজার স্টেপ খুব ভালো শুরু।\nওয়েট ট্রেনিংয়ের পরে বা আলাদা সময়ে কার্ডিও করো, আগে নয়।',hi:'कार्डियो फैट लॉस में मदद करता है, पर असली चीज़ कैलोरी डेफिसिट है।\nरोज़ 8-10 हज़ार स्टेप बढ़िया शुरुआत है।\nकार्डियो वेट ट्रेनिंग के बाद या अलग समय करो, पहले नहीं।'},l:[['Programs','#programs']]},
+   {k:['abs','six pack','core','অ্যাবস','पेट','एब्स'],a:{en:'Abs show when body fat drops, so the kitchen matters most.\nCalorie deficit + protein + core training 2-3 days a week (crunch, leg raise, plank).',bn:'বডি ফ্যাট কমলেই অ্যাবস দেখা যায়, তাই রান্নাঘরই আসল।\nক্যালোরি ডেফিসিট + প্রোটিন + সপ্তাহে ২-৩ দিন কোর ট্রেনিং (ক্রাঞ্চ, লেগ রেইজ, প্ল্যাংক)।',hi:'बॉडी फैट घटने पर एब्स दिखते हैं, इसलिए किचन सबसे ज़रूरी है।\nकैलोरी डेफिसिट + प्रोटीन + हफ्ते में 2-3 दिन कोर ट्रेनिंग (क्रंच, लेग रेज़, प्लैंक)।'},l:[['Calorie calculator','#tools']]},
+   {k:['chest','back','leg','biceps','triceps','shoulder','arm','চেস্ট','বাইসেপ','चेस्ट','बाइसेप'],a:{en:'Training each muscle twice a week grows it well.\nBig compound lifts first (press, row, squat, deadlift), then isolation.\nWatch form videos in the Videos section.',bn:'প্রতিটা মাসল সপ্তাহে ২ বার ট্রেন করলে ভালো গ্রোথ হয়।\nবড় কম্পাউন্ড এক্সারসাইজ আগে (প্রেস, রো, স্কোয়াট, ডেডলিফ্ট), তারপর আইসোলেশন।\nফর্মের ভিডিও Videos সেকশনে দেখো।',hi:'हर मसल को हफ्ते में 2 बार ट्रेन करने से अच्छी ग्रोथ होती है।\nबड़े कंपाउंड लिफ्ट पहले (प्रेस, रो, स्क्वाट, डेडलिफ्ट), फिर आइसोलेशन।\nफॉर्म के वीडियो Videos सेक्शन में देखो।'},l:[['Videos','#videos'],['Programs','#programs']]},
+   {k:['form','technique','correct','ফর্ম','फॉर्म'],a:{en:'No form, no heavier weight.\nPractice slow and controlled with light weight, film yourself if you can.\nExercise science is in the Guides section.',bn:'ফর্ম ঠিক না হলে ওজন বাড়ানো যাবে না।\nহালকা ওজন দিয়ে ধীরে কন্ট্রোলে প্র্যাকটিস করো, পারলে ভিডিও করে নিজেকে দেখো।\nএক্সারসাইজ সায়েন্স Guides সেকশনে আছে।',hi:'फॉर्म सही नहीं तो वजन नहीं बढ़ेगा।\nहल्के वजन से धीरे कंट्रोल में प्रैक्टिस करो, हो सके तो वीडियो बनाकर खुद को देखो।\nएक्सरसाइज़ साइंस Guides सेक्शन में है।'},l:[['Guides','#guides'],['Videos','#videos']]},
+   {k:['myth','মিথ','मिथ'],a:{en:'Confused by myths? The Guides section explains gym science simply. No bro-science.',bn:'মিথ নিয়ে কনফিউশন? Guides সেকশনে জিম সায়েন্স সহজভাবে বোঝানো আছে। No bro-science.',hi:'मिथ से कन्फ्यूज़ हो? Guides सेक्शन में जिम साइंस आसान भाषा में है। No bro-science.'},l:[['Guides','#guides']]},
+   {k:['warm','warmup','stretch','ওয়ার্ম','वार्म'],a:{en:'Before training: 5 minutes light cardio + 1-2 light sets of the day first exercise.\nLong static stretching goes after the workout, not before.',bn:'ওয়ার্কআউটের আগে ৫ মিনিট হালকা কার্ডিও + দিনের প্রথম এক্সারসাইজ হালকা ওজনে ১-২ সেট।\nলম্বা স্ট্যাটিক স্ট্রেচ ওয়ার্কআউটের পরে করো, আগে নয়।',hi:'वर्कआउट से पहले 5 मिनट हल्का कार्डियो + दिन की पहली एक्सरसाइज़ हल्के वजन में 1-2 सेट।\nलंबी स्टैटिक स्ट्रेच वर्कआउट के बाद करो, पहले नहीं।'},l:[]},
+   {k:['who are you','ke tumi','tumi ke','chatbot','তুমি কে','तुम कौन'],a:{en:'I am Sentinel Coach, the REPS SENTINEL chatbot.\nAsk me about fitness, nutrition or this website.',bn:'আমি Sentinel Coach, REPS SENTINEL এর চ্যাটবট।\nফিটনেস, নিউট্রিশন বা ওয়েবসাইট নিয়ে প্রশ্ন করো।',hi:'मैं Sentinel Coach हूँ, REPS SENTINEL का चैटबॉट।\nफिटनेस, न्यूट्रिशन या वेबसाइट के बारे में पूछो।'},l:[['Website guide','#how']]},
+   {k:['thanks','thank you','dhonnobad','ধন্যবাদ','धन्यवाद'],a:{en:'You are welcome! Train smarter, build stronger. Ask me anything else.',bn:'স্বাগতম! Train smarter, build stronger. আরও প্রশ্ন থাকলে লেখো।',hi:'स्वागत है! Train smarter, build stronger. और सवाल हो तो लिखो।'},l:[['YouTube channel',YT]]},
+   {k:['hello','hey','assalamu','nomoskar','হ্যালো','हेलो','नमस्ते'],a:{en:'Hello! I am Sentinel Coach.\nWhat do you want to know about fitness, nutrition or this website? Tap a button below or type your question.',bn:'হ্যালো! আমি Sentinel Coach।\nফিটনেস, নিউট্রিশন বা ওয়েবসাইট নিয়ে কী জানতে চাও? নিচের বাটন চাপ দাও বা প্রশ্ন লেখো।',hi:'हेलो! मैं Sentinel Coach हूँ।\nफिटनेस, न्यूट्रिशन या वेबसाइट के बारे में क्या जानना है? नीचे बटन दबाओ या सवाल लिखो।'},l:[]}
+  ];
+  function scrollToMsg(){msgs.scrollTop=msgs.scrollHeight;}
+  function addMsg(text,who,links){
+    var d=document.createElement('div');
+    d.className='sc-msg '+who; d.textContent=text; msgs.appendChild(d);
+    if(links&&links.length){
+      var row=document.createElement('div');row.className='sc-links';
+      links.forEach(function(L){
+        var b=document.createElement('button');b.textContent=L[0];
+        b.onclick=function(){
+          if(L[1].charAt(0)==='#'){var t=document.querySelector(L[1]);if(t)t.scrollIntoView({behavior:'smooth'});toggle(false);}
+          else window.open(L[1],'_blank');
+        };
+        row.appendChild(b);
+      });
+      msgs.appendChild(row);
+    }
+    scrollToMsg();
+  }
+  function detect(q){
+    if(/[\u0980-\u09FF]/.test(q))return 'bn';
+    if(/[\u0900-\u097F]/.test(q))return 'hi';
+    return null;
+  }
+  function setLang(l,announce){
+    lang=l;
+    document.getElementById('scSubtitle').textContent=UI[l].sub;
+    input.placeholder=UI[l].ph;
+    document.getElementById('scNote').textContent=UI[l].note;
+    var btns=panel.querySelectorAll('.sc-lang button');
+    btns.forEach(function(b){b.classList.toggle('sc-lang-on',b.getAttribute('data-lang')===l);});
+    chipsBox.innerHTML='';
+    UI[l].chips.forEach(function(c){
+      var b=document.createElement('button');b.textContent=c[0];
+      b.onclick=function(){ask(c[1]);};
+      chipsBox.appendChild(b);
+    });
+    if(announce&&opened)addMsg(UI[l].welcome,'bot');
+  }
+  function answer(q){
+    var s=' '+q.toLowerCase()+' ';
+    var best=null,bestScore=0;
+    RULES.forEach(function(r){
+      var score=0;
+      r.k.forEach(function(k){
+        if(k.length<=3){if(s.indexOf(' '+k+' ')>-1)score+=k.length;}
+        else if(s.indexOf(k)>-1)score+=k.length;
+      });
+      if(score>bestScore){bestScore=score;best=r;}
+    });
+    var typing=document.createElement('div');
+    typing.className='sc-msg bot sc-typing';typing.textContent='...';
+    msgs.appendChild(typing);scrollToMsg();
+    setTimeout(function(){
+      typing.remove();
+      if(best)addMsg(best.a[lang],'bot',best.l);
+      else addMsg(UI[lang].fallback,'bot',[['Website guide','#how'],['YouTube channel',YT]]);
+    },550);
+  }
+  function ask(q){
+    var d=detect(q);
+    if(d&&d!==lang)setLang(d,false);
+    addMsg(q,'user');answer(q);
+  }
+  function toggle(open){
+    panel.classList.toggle('sc-open',open);
+    panel.setAttribute('aria-hidden',open?'false':'true');
+    btn.classList.toggle('sc-hide',open);
+    if(open&&!opened){
+      opened=true;
+      var badge=btn.querySelector('.sc-badge');if(badge)badge.remove();
+      addMsg(UI[lang].welcome,'bot');
+    }
+    if(open)setTimeout(function(){input.focus();},250);
+  }
+  btn.onclick=function(){toggle(true);};
+  closeBtn.onclick=function(){toggle(false);};
+  form.onsubmit=function(e){e.preventDefault();var q=input.value.trim();if(!q)return;input.value='';ask(q);};
+  var langBtns=panel.querySelectorAll('.sc-lang button');
+  langBtns.forEach(function(b){b.onclick=function(){setLang(b.getAttribute('data-lang'),true);};});
+  setLang('en',false);
+})();
+</script>
 </body>
 </html>

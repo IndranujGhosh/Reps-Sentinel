@@ -33,7 +33,10 @@ const myths = {
   spot: ['Spot Reduction', 'Crunches do not melt belly fat. Fat loss comes from a sustained calorie deficit, enough protein, sleep, and training the whole body. Train abs for strength, eat for fat loss.'],
   many: ['Too Many Exercises', 'You do not need 9 chest exercises. Pick 2 or 3 movements you can load and progress, do them hard, and repeat them for weeks. Mastery beats variety.'],
   random: ['Random Workouts', 'A new workout every day feels fun and builds almost nothing you can measure. Follow a plan for 8 to 12 weeks so progressive overload can actually happen.'],
-  junk: ['Junk Volume', 'Sets done far from failure with sloppy form mostly add fatigue. Fewer hard, clean sets close to failure beat endless easy sets. Quality reps count.']
+  junk: ['Junk Volume', 'Sets done far from failure with sloppy form mostly add fatigue. Fewer hard, clean sets close to failure beat endless easy sets. Quality reps count.'],
+  cardio: ['Cardio Kills Gains', 'Cardio does not kill gains. Too much hard cardio with too little food and sleep does. Keep it moderate, eat enough, and lift first. Your heart is a muscle too.'],
+  carbs: ['No Carbs After 6', 'Your body does not check the clock. Total calories and protein across the day decide fat loss. Carbs at night are fine if the day adds up.'],
+  failure: ['Train To Failure', 'Failure is a tool, not a religion. Take safe isolation sets close to failure. Keep 1 or 2 reps in reserve on heavy compounds so form and recovery survive.']
 };
 $$('.myth-pill').forEach(btn => btn.addEventListener('click', () => {
   $$('.myth-pill').forEach(b => b.classList.remove('active'));
@@ -328,7 +331,7 @@ $('#year').textContent = new Date().getFullYear();
   onScroll();
 
   /* Scroll reveal with stagger */
-  const targets = $$('.hero > *, .section > .kicker, .section > h2, .section > .lead, .myth-pills, .bubble, .comic-panel, .card, .phone, .faq-item, .footer-grid > *');
+  const targets = $$('.hero > *, .section > .kicker, .section > h2, .section > .lead, .myth-pills, .bubble, .comic-panel, .card, .phone, .faq-item, .footer-grid > *, .mock-phone, .trust-bar, .dm-phone, .equation-card, .equation-result, .paths-panel, .path-card');
   targets.forEach(el => {
     el.classList.add('reveal');
     const siblings = el.parentElement ? [...el.parentElement.children].filter(c => c.classList.contains('reveal')) : [];

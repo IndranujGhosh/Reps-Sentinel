@@ -517,3 +517,82 @@ select,input[type="number"]{
   .quiz-card{padding:40px}
   .tab{font-size:.78rem}
 }
+
+
+/* ---------- Character motion ---------- */
+.hero-art{overflow:hidden}
+.hero-art::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:radial-gradient(circle at 72% 22%,rgba(250,204,21,.34),transparent 34%);
+  animation:heroGlow 3.2s ease-in-out infinite alternate;
+}
+@keyframes heroGlow{from{opacity:.35}to{opacity:1}}
+.speech{animation:speechBob 2.6s ease-in-out infinite alternate}
+@keyframes speechBob{
+  from{transform:translateY(0) rotate(2deg)}
+  to{transform:translateY(-6px) rotate(4deg)}
+}
+.hero-sparkle{
+  position:absolute;z-index:2;color:var(--yellow);font-size:1.5rem;line-height:1;
+  text-shadow:2px 2px 0 #111827;pointer-events:none;
+  animation:sparklePulse 1.8s ease-in-out infinite alternate;
+}
+.sparkle-one{top:16%;left:7%}
+.sparkle-two{top:34%;right:6%;animation-delay:.45s;font-size:1.1rem}
+.sparkle-three{bottom:24%;left:10%;animation-delay:.9s;font-size:1rem}
+@keyframes sparklePulse{
+  from{opacity:.25;transform:scale(.65) rotate(0deg)}
+  to{opacity:1;transform:scale(1.15) rotate(24deg)}
+}
+
+.motion-stage{
+  position:relative;display:grid;grid-template-columns:.72fr 1.28fr;align-items:end;
+  gap:6px;min-height:300px;margin:24px 0 6px;padding:22px 14px 34px;overflow:hidden;
+  background:
+    radial-gradient(circle at 24% 42%,rgba(250,204,21,.34),transparent 30%),
+    radial-gradient(circle at 76% 58%,rgba(59,130,246,.20),transparent 34%),
+    var(--card);
+  border:4px solid var(--line);border-radius:26px;box-shadow:9px 9px 0 var(--line);
+}
+.motion-stage::before{
+  content:"";position:absolute;left:0;right:0;bottom:30px;height:4px;
+  background:var(--line);opacity:.9;
+}
+.motion-char{position:relative;z-index:1}
+.motion-curl{--cycle:1.8s;width:min(100%,190px);aspect-ratio:560/794;justify-self:center}
+.motion-pushup{--cycle:2.2s;width:100%;aspect-ratio:920/526;justify-self:center;margin-bottom:18px}
+.motion-frame{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  opacity:0;pointer-events:none;user-select:none;
+  animation:motionFrame var(--cycle) linear infinite;
+  filter:drop-shadow(0 10px 8px rgba(17,24,39,.18));
+}
+.motion-frame.frame-one{animation-delay:0s}
+.motion-frame.frame-two{animation-delay:calc(var(--cycle) * -.75)}
+.motion-frame.frame-three{animation-delay:calc(var(--cycle) * -.5)}
+.motion-frame.frame-four{animation-delay:calc(var(--cycle) * -.25)}
+@keyframes motionFrame{
+  0%{opacity:1}
+  20%{opacity:1}
+  25%{opacity:0}
+  95%{opacity:0}
+  100%{opacity:1}
+}
+.motion-label{
+  position:absolute;left:50%;bottom:-34px;transform:translateX(-50%) rotate(-1deg);
+  background:#111827;color:var(--yellow);border:3px solid #111827;border-radius:999px;
+  padding:3px 12px;font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.08em;
+  white-space:nowrap;
+}
+@media (min-width:720px){
+  .motion-stage{min-height:440px;padding:30px 34px 44px;gap:24px}
+  .motion-curl{width:250px}
+  .motion-pushup{max-width:560px;margin-bottom:34px}
+  .motion-stage::before{bottom:40px}
+  .motion-label{bottom:-40px}
+}
+@media (prefers-reduced-motion:reduce){
+  .speech,.hero-sparkle,.hero-art::after{animation:none!important}
+  .motion-frame{animation:none!important}
+  .motion-frame.frame-one{opacity:1}
+}

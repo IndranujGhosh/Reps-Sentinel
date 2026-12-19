@@ -331,7 +331,7 @@ $('#year').textContent = new Date().getFullYear();
   onScroll();
 
   /* Scroll reveal with stagger */
-  const targets = $$('.hero > *, .section > .kicker, .section > h2, .section > .lead, .myth-pills, .bubble, .comic-panel, .card, .phone, .faq-item, .footer-grid > *, .mock-phone, .trust-bar, .dm-phone, .equation-card, .equation-result, .paths-panel, .path-card, .topic-card, .quiz-card');
+  const targets = $$('.hero > *, .section > .kicker, .section > h2, .section > .lead, .myth-pills, .bubble, .comic-panel, .card, .phone, .faq-item, .footer-grid > *, .mock-phone, .trust-bar, .dm-phone, .equation-card, .equation-result, .paths-panel, .path-card, .topic-card, .quiz-card, .motion-stage');
   targets.forEach(el => {
     el.classList.add('reveal');
     const siblings = el.parentElement ? [...el.parentElement.children].filter(c => c.classList.contains('reveal')) : [];

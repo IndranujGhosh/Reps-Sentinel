@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REPS SENTINEL | Train Smarter. Build Stronger.</title>
+<meta name="description" content="No shortcuts. Just science. Structured strength and hypertrophy training, guides, calculators and the Sentinel Hub workout tracker.">
+<link rel="icon" href="images/logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <a class="brand" href="#top" aria-label="REPS SENTINEL home">
+    <img src="images/logo.png" alt="REPS SENTINEL logo">
+    <span>REPS<br><strong>SENTINEL</strong></span>
+  </a>
+  <div class="header-actions">
+    <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle dark theme" aria-pressed="false">🌙</button>
+    <button id="menuBtn" class="icon-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">☰</button>
+  </div>
+</header>
+
+<div id="overlay" class="overlay" hidden></div>
+<nav id="drawer" class="drawer" aria-label="Main menu" aria-hidden="true">
+  <div class="drawer-head">
+    <img src="images/logo.png" alt="">
+    <strong>REPS SENTINEL</strong>
+    <button id="closeDrawer" class="icon-btn" type="button" aria-label="Close menu">✕</button>
+  </div>
+  <a href="#programs">Programs</a>
+  <a href="#guides">Guides &amp; Exercise Library</a>
+  <a href="#tools">Calculators &amp; Tools</a>
+  <a href="#about">About REPS SENTINEL</a>
+  <a href="#hub" class="drawer-cta">Sentinel Hub →</a>
+  <a href="https://www.youtube.com/@Reps-Sentinel" target="_blank" rel="noopener">▶ Watch on YouTube</a>
+  <p>No shortcuts. Just science.</p>
+</nav>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero wrap">
+    <p class="kicker">Train smarter • Build stronger</p>
+    <h1>Build strength.<br>Build the <span class="hl">physique.</span><br>Own every rep.</h1>
+    <p class="lead">No random workouts. No junk volume. A structured system for strength and muscle, explained simply and tracked rep by rep.</p>
+    <ul class="pills" aria-label="Training highlights">
+      <li>3–5x / Week</li>
+      <li>Strength + Hypertrophy</li>
+      <li>Beginner to Advanced</li>
+      <li>Progressive Overload</li>
+    </ul>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#hub">Get Started Free</a>
+      <a class="btn btn-ghost" href="#programs">Explore Programs</a>
+    </div>
+    <a class="yt-link" href="https://www.youtube.com/@Reps-Sentinel" target="_blank" rel="noopener">▶ Subscribe on YouTube: @Reps-Sentinel</a>
+    <figure class="comic-panel tilt-r">
+      <img src="images/hero.png" alt="REPS SENTINEL hero, arms crossed in the gym" data-slot="REPS_SENTINEL_HERO_IMG">
+      <figcaption>No shortcuts. Just science.</figcaption>
+    </figure>
+  </section>
+
+  <!-- MYTH BUSTING + ABOUT -->
+  <section id="about" class="wrap section">
+    <p class="kicker">Myth busting</p>
+    <h2>Cut the noise,<br>lock in the <span class="hl">reps</span></h2>
+    <p class="lead">Tap a confusion. Sentinel answers straight.</p>
+    <div class="myth-pills" role="group" aria-label="Fitness myths">
+      <button type="button" class="myth-pill active" data-myth="spot">Spot Reduction</button>
+      <button type="button" class="myth-pill" data-myth="many">Too Many Exercises</button>
+      <button type="button" class="myth-pill" data-myth="random">Random Workouts</button>
+      <button type="button" class="myth-pill" data-myth="junk">Junk Volume</button>
+    </div>
+    <div class="bubble" aria-live="polite">
+      <strong id="mythTitle">Let me fix that: Spot Reduction</strong>
+      <p id="mythText">Crunches do not melt belly fat. Fat loss comes from a sustained calorie deficit, enough protein, sleep, and training the whole body. Train abs for strength, eat for fat loss.</p>
+    </div>
+    <figure class="comic-panel">
+      <img src="images/hypertrophy.png" alt="Hypertrophy Activated comic panel" data-slot="EXERCISE_CARD_IMG">
+    </figure>
+    <div class="steps">
+      <article class="card"><span class="step-no">01</span><h3>Tested principles</h3><p>Progressive overload, enough hard sets, full range of motion, and recovery you can actually repeat.</p></article>
+      <article class="card"><span class="step-no">02</span><h3>Structured progression</h3><p>Same core lifts, planned weeks. Add a rep, then add load. That is how strength is built.</p></article>
+      <article class="card"><span class="step-no">03</span><h3>Real consistency</h3><p>3 to 5 focused sessions beat 7 random ones. Show up, log it, beat last week by a little.</p></article>
+    </div>
+    <figure class="comic-panel tilt-l">
+      <img src="images/coach.png" alt="REPS SENTINEL stretching in the gym" data-slot="REPS_SENTINEL_COACH_IMG">
+      <figcaption>Warm up. Lock in. Lift.</figcaption>
+    </figure>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section id="programs" class="wrap section">
+    <p class="kicker">Programs</p>
+    <h2>Pick a path.<br>Follow the <span class="hl">plan.</span></h2>
+    <div class="cards">
+      <article class="card program">
+        <div class="tags"><span>3x / week</span><span>Beginner</span></div>
+        <h3>Full Body Foundation</h3>
+        <p>Squat, press, row, hinge. Learn the big patterns and add weight every week.</p>
+        <button type="button" class="btn btn-small load-program" data-program="fullbody">Load in Hub</button>
+      </article>
+      <article class="card program">
+        <div class="tags"><span>4x / week</span><span>Intermediate</span></div>
+        <h3>Upper / Lower Sentinel</h3>
+        <p>Two upper days, two lower days. Strength first, hypertrophy work after.</p>
+        <button type="button" class="btn btn-small load-program" data-program="upperlower">Load in Hub</button>
+      </article>
+      <article class="card program">
+        <div class="tags"><span>5x / week</span><span>Advanced</span></div>
+        <h3>Push Pull Legs+</h3>
+        <p>Higher volume split for lifters who recover well and log every set.</p>
+        <button type="button" class="btn btn-small load-program" data-program="ppl">Load in Hub</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- GUIDES -->
+  <section id="guides" class="wrap section">
+    <p class="kicker">Guides &amp; exercise library</p>
+    <h2>Gym science,<br>explained <span class="hl">simply</span></h2>
+    <figure class="comic-panel">
+      <img src="images/gym-science.png" alt="Gym Science Explained Simply: muscle, training, recovery">
+    </figure>
+    <div class="cards">
+      <article class="card"><h3>Muscle</h3><p>How hypertrophy actually works: tension, hard sets close to failure, and enough weekly volume.</p></article>
+      <article class="card"><h3>Training</h3><p>Form callouts for bench, squat, deadlift, rows and presses, without the fluff.</p></article>
+      <article class="card"><h3>Recovery</h3><p>Sleep, protein, deloads and rest days. Growth happens between sessions.</p></article>
+    </div>
+    <p class="center"><a class="btn btn-primary" href="https://www.youtube.com/@Reps-Sentinel" target="_blank" rel="noopener">▶ Watch the guides on YouTube</a></p>
+  </section>
+
+  <!-- SENTINEL HUB -->
+  <section id="hub" class="wrap section">
+    <p class="kicker">Sentinel Hub</p>
+    <h2>Plan it. Train it.<br><span class="hl">Track it.</span></h2>
+
+    <div class="phone">
+      <div class="phone-top"><span>●</span> SENTINEL HUB <span id="hubProgram">Push Day</span></div>
+      <div class="tabs" role="tablist" aria-label="Sentinel Hub tabs">
+        <button type="button" role="tab" id="tab-tracker" aria-selected="true" aria-controls="panel-tracker" data-tab="tracker" class="tab active">Workout Tracker</button>
+        <button type="button" role="tab" id="tab-programs" aria-selected="false" aria-controls="panel-programs" data-tab="programs" class="tab">Programs</button>
+        <button type="button" role="tab" id="tab-progress" aria-selected="false" aria-controls="panel-progress" data-tab="progress" class="tab">Progress</button>
+      </div>
+
+      <div id="panel-tracker" role="tabpanel" aria-labelledby="tab-tracker" class="panel active">
+        <label class="field-label" for="exerciseSelect">Exercise</label>
+        <select id="exerciseSelect">
+          <option value="bench">Barbell Bench Press</option>
+          <option value="incline">Incline DB Press</option>
+          <option value="squat">Barbell Squat</option>
+          <option value="rdl">Romanian Deadlift</option>
+          <option value="row">Chest Supported Row</option>
+        </select>
+        <div id="muscleTags" class="tags"></div>
+
+        <div class="set-head"><span>Set</span><span>Weight kg</span><span>Reps</span><span>Done</span></div>
+        <div id="setsBody"></div>
+        <button type="button" id="addSet" class="btn btn-small btn-ghost-dark">+ Add set</button>
+        <p class="volume">Completed volume: <strong id="volumeTotal">0 kg</strong> • Sets done: <strong id="doneCount">0</strong></p>
+
+        <div class="timer">
+          <p class="field-label">Rest timer</p>
+          <div id="timerDisplay" class="timer-display">01:30</div>
+          <div class="timer-track"><div id="timerBar"></div></div>
+          <div class="timer-presets">
+            <button type="button" data-seconds="60">60s</button>
+            <button type="button" data-seconds="90" class="active">90s</button>
+            <button type="button" data-seconds="120">120s</button>
+          </div>
+          <div class="cta-row">
+            <button type="button" id="timerStart" class="btn btn-primary btn-small">Start</button>
+            <button type="button" id="timerReset" class="btn btn-ghost-dark btn-small">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-programs" role="tabpanel" aria-labelledby="tab-programs" class="panel" hidden>
+        <article class="mini-card"><h3>Full Body Foundation</h3><p>3x / week • Beginner</p><button type="button" class="btn btn-small load-program" data-program="fullbody">Start this plan</button></article>
+        <article class="mini-card"><h3>Upper / Lower Sentinel</h3><p>4x / week • Intermediate</p><button type="button" class="btn btn-small load-program" data-program="upperlower">Start this plan</button></article>
+        <article class="mini-card"><h3>Push Pull Legs+</h3><p>5x / week • Advanced</p><button type="button" class="btn btn-small load-program" data-program="ppl">Start this plan</button></article>
+      </div>
+
+      <div id="panel-progress" role="tabpanel" aria-labelledby="tab-progress" class="panel" hidden>
+        <p class="field-label">This week (preview)</p>
+        <div class="bars" aria-hidden="true">
+          <div style="--h:45%"><span>Mon</span></div>
+          <div style="--h:70%"><span>Tue</span></div>
+          <div style="--h:30%"><span>Wed</span></div>
+          <div style="--h:85%"><span>Thu</span></div>
+          <div style="--h:60%"><span>Fri</span></div>
+          <div style="--h:95%"><span>Sat</span></div>
+          <div style="--h:20%"><span>Sun</span></div>
+        </div>
+        <div class="stats">
+          <div><strong>4</strong><span>Workouts</span></div>
+          <div><strong>12.4t</strong><span>Volume</span></div>
+          <div><strong>6 wk</strong><span>Streak</span></div>
+        </div>
+        <p class="note">Preview numbers. Your logged sets above update the tracker volume live.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section id="tools" class="wrap section">
+    <p class="kicker">Calculators &amp; tools</p>
+    <h2>Know your <span class="hl">numbers</span></h2>
+    <div class="cards two">
+      <article class="card calc">
+        <h3>BMI Calculator</h3>
+        <label>Height (cm) <input id="bmiHeight" type="number" inputmode="decimal" placeholder="175"></label>
+        <label>Weight (kg) <input id="bmiWeight" type="number" inputmode="decimal" placeholder="75"></label>
+        <button type="button" id="bmiBtn" class="btn btn-small">Calculate BMI</button>
+        <p id="bmiResult" class="result" aria-live="polite"></p>
+      </article>
+      <article class="card calc">
+        <h3>1RM Calculator</h3>
+        <label>Weight lifted (kg) <input id="ormWeight" type="number" inputmode="decimal" placeholder="80"></label>
+        <label>Reps done <input id="ormReps" type="number" inputmode="numeric" placeholder="8"></label>
+        <button type="button" id="ormBtn" class="btn btn-small">Estimate 1RM</button>
+        <p id="ormResult" class="result" aria-live="polite"></p>
+      </article>
+    </div>
+    <p class="note center">Calorie / Macro and Body Fat calculators are next in the Hub.</p>
+  </section>
+
+  <!-- PRICING -->
+  <section class="wrap section">
+    <p class="kicker">Two paths</p>
+    <h2>Free or <span class="hl">Pro?</span></h2>
+    <div class="cards two">
+      <article class="card price">
+        <h3>Free</h3><p class="price-tag">Build Your Own</p>
+        <ul>
+          <li>Sentinel Hub tracker</li>
+          <li>Rest timer and set logging</li>
+          <li>BMI and 1RM calculators</li>
+          <li>All YouTube guides</li>
+        </ul>
+        <a class="btn btn-ghost-dark" href="#hub">Start Free</a>
+      </article>
+      <article class="card price pro">
+        <span class="badge">Sentinel pick</span>
+        <h3>Pro</h3><p class="price-tag">Follow a Proven Sentinel Plan</p>
+        <ul>
+          <li>Structured 8 to 12 week plans</li>
+          <li>Progression rules done for you</li>
+          <li>Exercise substitutions</li>
+          <li>Priority form check topics</li>
+        </ul>
+        <a class="btn btn-primary" href="https://www.youtube.com/@Reps-Sentinel" target="_blank" rel="noopener">Join on YouTube</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="wrap section">
+    <p class="kicker">FAQ</p>
+    <h2>Questions?<br><span class="hl">Answered.</span></h2>
+    <div class="faq">
+      <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">I am a beginner. Where do I start?<span>+</span></button><div class="faq-a" hidden><p>Start with Full Body Foundation, 3x per week. Learn squat, press, row and hinge with light weight, log every set, and add a little each week.</p></div></div>
+      <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">What equipment do I need?<span>+</span></button><div class="faq-a" hidden><p>A barbell, rack, bench and dumbbells cover almost everything. Dumbbell only swaps are given in the guides for home training.</p></div></div>
+      <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">How often should I train?<span>+</span></button><div class="faq-a" hidden><p>Most lifters grow well on 3 to 5 sessions per week. Pick the number you can repeat every week, not the maximum you can survive once.</p></div></div>
+      <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">Why track sets and reps?<span>+</span></button><div class="faq-a" hidden><p>If you do not log it, you are guessing. Tracking makes progressive overload simple: beat last week by one rep or a small load jump.</p></div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <img src="images/logo.png" alt="REPS SENTINEL logo">
+      <strong>REPS SENTINEL</strong>
+      <p>Train smarter. Build stronger. No shortcuts, just science, explained simply.</p>
+    </div>
+    <nav aria-label="Programs"><h3>Programs</h3><a href="#programs">Full Body</a><a href="#programs">Upper / Lower</a><a href="#programs">Push Pull Legs+</a></nav>
+    <nav aria-label="Guides"><h3>Guides</h3><a href="#guides">Muscle</a><a href="#guides">Training</a><a href="#guides">Recovery</a></nav>
+    <nav aria-label="Exercise library"><h3>Exercise Library</h3><a href="#hub">Bench Press</a><a href="#hub">Squat</a><a href="#hub">Romanian Deadlift</a></nav>
+    <nav aria-label="Tools"><h3>Tools</h3><a href="#tools">BMI Calculator</a><a href="#tools">1RM Calculator</a><a href="#tools">Calorie / Macro</a><a href="#tools">Body Fat</a></nav>
+    <nav aria-label="Socials"><h3>Socials</h3><a href="https://www.youtube.com/@Reps-Sentinel" target="_blank" rel="noopener">▶ YouTube</a><a href="#hub">Sentinel Hub</a></nav>
+  </div>
+  <p class="copyright">© <span id="year"></span> REPS SENTINEL. All rights reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

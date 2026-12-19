@@ -73,6 +73,52 @@ const programs = {
 };
 const setsBody = $('#setsBody'), exerciseSelect = $('#exerciseSelect');
 
+/* Saved tracker data (this device only) */
+const STORE_KEY = 'rs-hub-v1';
+function todayKey(d) {
+  d = d || new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+let hubState = { exercise: 'bench', program: 'Push Day', date: todayKey(), sets: {}, history: {} };
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+  if (saved && typeof saved === 'object') hubState = Object.assign(hubState, saved);
+} catch (e) {}
+if (hubState.date !== todayKey()) {
+  // New day: keep weights and reps, untick yesterday's done sets
+  Object.values(hubState.sets || {}).forEach(rows => rows.forEach(r => { r[2] = false; }));
+  hubState.date = todayKey();
+}
+function saveHub() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(hubState)); } catch (e) {}
+}
+function dayVolume(dateKey) {
+  const day = (hubState.history || {})[dateKey] || {};
+  return Object.values(day).reduce((a, b) => a + (b || 0), 0);
+}
+function renderProgress() {
+  const bars = $('#progressBars');
+  if (!bars) return;
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    days.push({ key: todayKey(d), label: 'SMTWTFS'[d.getDay()], vol: dayVolume(todayKey(d)) });
+  }
+  const max = Math.max(...days.map(d => d.vol), 1);
+  bars.innerHTML = days.map(d =>
+    '<div style="--h:' + Math.max(10, Math.round(d.vol / max * 100)) + '%" title="' + Math.round(d.vol) + ' kg">' +
+    (d.vol ? '<em>' + (d.vol >= 1000 ? (d.vol / 1000).toFixed(1) + 't' : Math.round(d.vol)) + '</em>' : '') +
+    '<span>' + d.label + '</span></div>').join('');
+  const total7 = days.reduce((a, d) => a + d.vol, 0);
+  $('#statWorkouts').textContent = days.filter(d => d.vol > 0).length;
+  $('#statVolume').textContent = total7 >= 1000 ? (total7 / 1000).toFixed(1) + 't' : Math.round(total7) + ' kg';
+  let streak = 0;
+  const cursor = new Date();
+  if (!dayVolume(todayKey(cursor))) cursor.setDate(cursor.getDate() - 1);
+  while (dayVolume(todayKey(cursor)) > 0) { streak++; cursor.setDate(cursor.getDate() - 1); }
+  $('#statStreak').textContent = streak;
+}
+
 function updateVolume() {
   let volume = 0, done = 0;
   $$('.set-row', setsBody).forEach(row => {
@@ -85,15 +131,25 @@ function updateVolume() {
   });
   $('#volumeTotal').textContent = Math.round(volume).toLocaleString() + ' kg';
   $('#doneCount').textContent = done;
+  const key = exerciseSelect.value;
+  hubState.exercise = key;
+  hubState.date = todayKey();
+  hubState.sets[key] = $$('.set-row', setsBody).map(row => [
+    $('.set-weight', row).value, $('.set-reps', row).value, $('.set-done', row).checked
+  ]);
+  hubState.history[todayKey()] = hubState.history[todayKey()] || {};
+  hubState.history[todayKey()][key] = volume;
+  saveHub();
+  renderProgress();
 }
-function addSetRow(weight = '', reps = '') {
+function addSetRow(weight = '', reps = '', done = false) {
   const row = document.createElement('div');
   row.className = 'set-row';
   row.innerHTML =
     '<span class="set-no">' + (setsBody.children.length + 1) + '</span>' +
     '<input class="set-weight" type="number" inputmode="decimal" min="0" step="0.5" value="' + weight + '" aria-label="Weight in kg">' +
     '<input class="set-reps" type="number" inputmode="numeric" min="0" step="1" value="' + reps + '" aria-label="Reps">' +
-    '<input class="set-done" type="checkbox" aria-label="Mark set done">';
+    '<input class="set-done" type="checkbox" aria-label="Mark set done"' + (done ? ' checked' : '') + '>';
   $$('input', row).forEach(i => i.addEventListener('input', updateVolume));
   setsBody.appendChild(row);
   updateVolume();
@@ -104,7 +160,9 @@ function loadExercise(key) {
   exerciseSelect.value = key;
   $('#muscleTags').innerHTML = ex.tags.map(t => '<span>' + t + '</span>').join('');
   setsBody.innerHTML = '';
-  ex.sets.forEach(([w, r]) => addSetRow(w, r));
+  const savedRows = hubState.sets[key];
+  if (savedRows && savedRows.length) savedRows.forEach(([w, r, d]) => addSetRow(w, r, d));
+  else ex.sets.forEach(([w, r]) => addSetRow(w, r));
 }
 exerciseSelect.addEventListener('change', () => loadExercise(exerciseSelect.value));
 $('#addSet').addEventListener('click', () => {
@@ -115,11 +173,22 @@ $$('.load-program').forEach(btn => btn.addEventListener('click', () => {
   const p = programs[btn.dataset.program];
   if (!p) return;
   $('#hubProgram').textContent = p.label;
+  hubState.program = p.label; saveHub();
   loadExercise(p.exercise);
   showTab('tracker');
   $('#hub').scrollIntoView({ behavior: 'smooth' });
 }));
-loadExercise('bench');
+$('#hubProgram').textContent = hubState.program || 'Push Day';
+loadExercise(exercises[hubState.exercise] ? hubState.exercise : 'bench');
+renderProgress();
+$('#clearData').addEventListener('click', () => {
+  if (!confirm('Clear all saved sets and progress on this device?')) return;
+  try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+  hubState = { exercise: 'bench', program: 'Push Day', date: todayKey(), sets: {}, history: {} };
+  $('#hubProgram').textContent = 'Push Day';
+  loadExercise('bench');
+  renderProgress();
+});
 
 /* ---------- Rest timer ---------- */
 let timerTotal = 90, timerLeft = 90, timerId = null;
@@ -174,6 +243,58 @@ $('#ormBtn').addEventListener('click', () => {
   if (!w || !r) { out.textContent = 'Weight ar reps dao age.'; return; }
   const orm = r === 1 ? w : w * (1 + r / 30); // Epley formula
   out.textContent = 'Estimated 1RM: ' + orm.toFixed(1) + ' kg';
+});
+
+/* Calorie and macro calculator (Mifflin-St Jeor estimate) */
+$('#calBtn').addEventListener('click', () => {
+  const sex = $('#calSex').value;
+  const age = parseFloat($('#calAge').value);
+  const h = parseFloat($('#calHeight').value);
+  const w = parseFloat($('#calWeight').value);
+  const activity = parseFloat($('#calActivity').value);
+  const goal = parseFloat($('#calGoal').value);
+  const out = $('#calResult');
+  if (!age || !h || !w) { out.textContent = 'Age, height ar weight dao age.'; return; }
+  if (age < 18) { out.textContent = 'Ei formula ta adult der jonno. 18 er niche hole guardian ba professional er poramorsho nao.'; return; }
+  const bmr = 10 * w + 6.25 * h - 5 * age + (sex === 'male' ? 5 : -161);
+  const maintenance = bmr * activity;
+  const floor = sex === 'male' ? 1500 : 1200;
+  const target = Math.max(floor, Math.round(maintenance + goal));
+  const protein = Math.round(w * 2);
+  const fat = Math.round(target * 0.25 / 9);
+  const carbs = Math.max(0, Math.round((target - protein * 4 - fat * 9) / 4));
+  out.innerHTML = 'Target: ' + target.toLocaleString() + ' kcal/day' +
+    '<small>Maintenance: ' + Math.round(maintenance).toLocaleString() + ' kcal<br>' +
+    'Protein: ' + protein + 'g • Carbs: ' + carbs + 'g • Fat: ' + fat + 'g</small>';
+});
+
+/* Body fat calculator (US Navy tape method estimate) */
+$('#bfSex').addEventListener('change', e => {
+  $('#bfHipWrap').hidden = e.target.value !== 'female';
+});
+$('#bfBtn').addEventListener('click', () => {
+  const sex = $('#bfSex').value;
+  const h = parseFloat($('#bfHeight').value);
+  const neck = parseFloat($('#bfNeck').value);
+  const waist = parseFloat($('#bfWaist').value);
+  const hip = parseFloat($('#bfHip').value);
+  const out = $('#bfResult');
+  if (!h || !neck || !waist || (sex === 'female' && !hip)) { out.textContent = 'Sob measurement dao age.'; return; }
+  let bf;
+  if (sex === 'male') {
+    if (waist <= neck) { out.textContent = 'Waist measurement ta abar check koro.'; return; }
+    bf = 86.010 * Math.log10(waist - neck) - 70.041 * Math.log10(h) + 30.30;
+  } else {
+    if (waist + hip <= neck) { out.textContent = 'Measurement gulo abar check koro.'; return; }
+    bf = 163.205 * Math.log10(waist + hip - neck) - 97.684 * Math.log10(h) - 104.91;
+  }
+  bf = Math.max(2, Math.min(60, bf));
+  const ranges = sex === 'male'
+    ? [[6, 'Essential'], [14, 'Athlete'], [18, 'Fitness'], [25, 'Average'], [999, 'High']]
+    : [[14, 'Essential'], [21, 'Athlete'], [25, 'Fitness'], [32, 'Average'], [999, 'High']];
+  const label = ranges.find(r => bf < r[0])[1];
+  out.innerHTML = 'Body fat: ' + bf.toFixed(1) + '%' +
+    '<small>Range: ' + label + '. Tape measurement e 2-3% edik odik hote pare.</small>';
 });
 
 /* ---------- FAQ accordion ---------- */

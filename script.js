@@ -331,7 +331,7 @@ $('#year').textContent = new Date().getFullYear();
   onScroll();
 
   /* Scroll reveal with stagger */
-  const targets = $$('.hero > *, .section > .kicker, .section > h2, .section > .lead, .myth-pills, .bubble, .comic-panel, .card, .phone, .faq-item, .footer-grid > *, .mock-phone, .trust-bar, .dm-phone, .equation-card, .equation-result, .paths-panel, .path-card');
+  const targets = $$('.hero > *, .section > .kicker, .section > h2, .section > .lead, .myth-pills, .bubble, .comic-panel, .card, .phone, .faq-item, .footer-grid > *, .mock-phone, .trust-bar, .dm-phone, .equation-card, .equation-result, .paths-panel, .path-card, .topic-card, .quiz-card');
   targets.forEach(el => {
     el.classList.add('reveal');
     const siblings = el.parentElement ? [...el.parentElement.children].filter(c => c.classList.contains('reveal')) : [];
@@ -382,4 +382,210 @@ $('#year').textContent = new Date().getFullYear();
       setTimeout(() => timerDisplay.classList.remove('tick'), 160);
     }).observe(timerDisplay, { childList: true, characterData: true, subtree: true });
   }
+})();
+
+
+/* ---------- Phase 2: body check-in ---------- */
+(function () {
+  const KEY = 'rs-body-v1';
+  let entries = [];
+  try { entries = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+  if (!Array.isArray(entries)) entries = [];
+  const fields = [['weight', '#bodyWeight', 'kg'], ['waist', '#bodyWaist', 'cm'],
+    ['chest', '#bodyChest', 'cm'], ['arm', '#bodyArm', 'cm'], ['thigh', '#bodyThigh', 'cm']];
+  function fmt(v) { return (Math.round(v * 10) / 10).toString(); }
+  function render() {
+    const box = $('#bodyHistory');
+    if (!entries.length) {
+      box.innerHTML = '<p class="note">No check-in yet. Your first one becomes your starting point.</p>';
+      return;
+    }
+    box.innerHTML = entries.slice(-5).reverse().map((en, i, arr) => {
+      const prev = entries[entries.length - 1 - i - 1];
+      const parts = fields.filter(([k]) => en[k]).map(([k, , unit]) => {
+        let s = k + ' ' + fmt(en[k]) + unit;
+        if (prev && prev[k]) {
+          const d = en[k] - prev[k];
+          if (Math.abs(d) >= 0.05) s += ' (' + (d > 0 ? '+' : '') + fmt(d) + ')';
+        }
+        return s;
+      });
+      return '<div class="body-entry"><strong>' + en.date + '</strong><span>' + parts.join(' • ') + '</span></div>';
+    }).join('');
+  }
+  $('#bodySave').addEventListener('click', () => {
+    const entry = { date: todayKey() };
+    let any = false;
+    fields.forEach(([k, sel]) => {
+      const v = parseFloat($(sel).value);
+      if (v > 0) { entry[k] = v; any = true; }
+    });
+    const out = $('#bodyResult');
+    if (!any) { out.textContent = 'At least one measurement dao age.'; return; }
+    const todayIdx = entries.findIndex(en => en.date === entry.date);
+    if (todayIdx >= 0) entries[todayIdx] = Object.assign({}, entries[todayIdx], entry);
+    else entries.push(entry);
+    try { localStorage.setItem(KEY, JSON.stringify(entries)); } catch (e) {}
+    out.textContent = 'Check-in saved ✓';
+    render();
+  });
+  render();
+})();
+
+/* ---------- Phase 2: supplements checklist ---------- */
+(function () {
+  const KEY = 'rs-supps-v1';
+  const defaults = [
+    { name: 'Creatine', note: 'Your usual daily amount' },
+    { name: 'Whey Protein', note: 'To hit your protein target' },
+    { name: 'Vitamin D3', note: 'With food, as on the label' },
+    { name: 'Magnesium', note: 'As on the label' },
+    { name: 'Fish Oil', note: 'As on the label' },
+    { name: 'Multivitamin', note: 'As on the label' }
+  ];
+  let state = { date: todayKey(), items: defaults, done: {} };
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (saved && Array.isArray(saved.items)) state = saved;
+  } catch (e) {}
+  if (state.date !== todayKey()) { state.date = todayKey(); state.done = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function render() {
+    const list = $('#suppList');
+    list.innerHTML = '';
+    state.items.forEach(item => {
+      const label = document.createElement('label');
+      label.className = 'supp-row' + (state.done[item.name] ? ' done' : '');
+      const box = document.createElement('input');
+      box.type = 'checkbox';
+      box.checked = !!state.done[item.name];
+      box.addEventListener('change', () => {
+        state.done[item.name] = box.checked;
+        save(); render();
+      });
+      const text = document.createElement('span');
+      const strong = document.createElement('strong');
+      strong.textContent = item.name;
+      const note = document.createElement('span');
+      note.textContent = item.note || 'Your usual amount';
+      text.appendChild(strong); text.appendChild(note);
+      label.appendChild(box); label.appendChild(text);
+      list.appendChild(label);
+    });
+    const doneCount = state.items.filter(i => state.done[i.name]).length;
+    $('#suppCount').textContent = doneCount + ' / ' + state.items.length;
+  }
+  $('#suppAdd').addEventListener('click', () => {
+    const input = $('#suppName');
+    const name = input.value.trim();
+    if (!name) return;
+    if (!state.items.some(i => i.name.toLowerCase() === name.toLowerCase())) {
+      state.items.push({ name: name, note: 'Your usual amount' });
+      save();
+    }
+    input.value = '';
+    render();
+  });
+  save(); render();
+})();
+
+/* ---------- Phase 2: find my program quiz ---------- */
+(function () {
+  const questions = [
+    { kicker: 'Your experience', q: "What's your experience with strength training?", options: [
+      ['New to training', "I've never strength trained", { fullbody: 3 }],
+      ['Beginner', "I've tried strength training before", { fullbody: 3 }],
+      ['Intermediate', "I've trained regularly for 6+ months", { upperlower: 2, ppl: 1 }],
+      ['Advanced', "I've trained for several years", { ppl: 3, upperlower: 1 }]] },
+    { kicker: 'Where you train', q: 'Where do you want to train most of the time?', options: [
+      ['In a fully equipped gym', 'Barbells, cables, machines', { upperlower: 1, ppl: 1 }],
+      ['In a basic or small gym', 'Dumbbells and the essentials', { fullbody: 1, upperlower: 1 }],
+      ['At home', 'Little or no equipment', { fullbody: 2 }],
+      ['Anywhere', 'I want something flexible', { fullbody: 2 }]] },
+    { kicker: 'Your schedule', q: 'How many days a week can you realistically train?', options: [
+      ['2 days', 'Busy schedule', { fullbody: 3 }],
+      ['3 days', 'The classic sweet spot', { fullbody: 2, upperlower: 1 }],
+      ['4 days', 'I can commit', { upperlower: 3 }],
+      ['5+ days', 'Training is my thing', { ppl: 3 }]] },
+    { kicker: 'Your goal', q: "What's your main goal right now?", options: [
+      ['Build muscle', 'Size first', { upperlower: 1, ppl: 1 }],
+      ['Get stronger', 'Bigger numbers on the big lifts', { upperlower: 2 }],
+      ['Lose fat, keep muscle', 'Leaner and stronger', { fullbody: 1, upperlower: 1 }],
+      ['Athletic physique', 'Look like a hero', { ppl: 1, upperlower: 1 }]] },
+    { kicker: 'Session time', q: 'How long can one session be?', options: [
+      ['About 45 minutes', 'In and out', { fullbody: 2 }],
+      ['About 60 minutes', 'Standard session', { fullbody: 1, upperlower: 1 }],
+      ['About 90 minutes', 'I like to take my time', { upperlower: 1, ppl: 1 }],
+      ['No limit', 'Gym is home', { ppl: 2 }]] },
+    { kicker: 'Your priority', q: 'What matters most to you?', options: [
+      ['Learning proper form', 'Technique before load', { fullbody: 3 }],
+      ['Maximizing muscle growth', 'Every set counts', { ppl: 2 }],
+      ['Strength numbers', 'Beat last week', { upperlower: 2 }],
+      ['A simple routine', 'Something I can stick to', { fullbody: 2 }]] }
+  ];
+  const results = {
+    fullbody: ['Full Body Foundation', '3x a week, every muscle trained often, simple progression. Perfect for building the base and learning the big patterns.'],
+    upperlower: ['Upper / Lower Sentinel', '4x a week with the perfect balance of strength and hypertrophy. Enough volume to grow, enough rest to recover.'],
+    ppl: ['Push Pull Legs+', '5x a week for lifters who recover well and log every set. Maximum focused volume, muscle group by muscle group.']
+  };
+  let step = 0, answers = new Array(questions.length).fill(-1), winner = 'fullbody';
+  const startBox = $('#quizStart'), mainBox = $('#quizMain'), resultBox = $('#quizResult');
+  function render() {
+    const item = questions[step];
+    $('#quizStep').textContent = 'Question ' + (step + 1) + ' of ' + questions.length;
+    const pct = Math.round((step + 1) / questions.length * 100);
+    $('#quizPct').textContent = pct + '%';
+    $('#quizBar').style.width = pct + '%';
+    $('#quizKicker').textContent = item.kicker;
+    $('#quizQuestion').textContent = item.q;
+    const box = $('#quizOptions');
+    box.innerHTML = '';
+    item.options.forEach(([title, sub], i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-option' + (answers[step] === i ? ' selected' : '');
+      btn.innerHTML = title + '<small>' + sub + '</small>';
+      btn.addEventListener('click', () => { answers[step] = i; render(); });
+      box.appendChild(btn);
+    });
+    $('#quizBack').disabled = step === 0;
+    $('#quizNext').disabled = answers[step] < 0;
+    $('#quizNext').textContent = step === questions.length - 1 ? 'See my program →' : 'Continue →';
+  }
+  function finish() {
+    const score = { fullbody: 0, upperlower: 0, ppl: 0 };
+    questions.forEach((item, i) => {
+      const pts = item.options[answers[i]][2];
+      Object.keys(pts).forEach(k => { score[k] += pts[k]; });
+    });
+    winner = Object.keys(score).sort((a, b) => score[b] - score[a])[0];
+    $('#quizResultTitle').textContent = results[winner][0];
+    let text = results[winner][1];
+    if (answers[1] >= 2) text += ' Training at home or anywhere? Swap barbell moves for dumbbell versions and keep the same sets and reps.';
+    $('#quizResultText').textContent = text;
+    mainBox.hidden = true;
+    resultBox.hidden = false;
+  }
+  $('#quizBegin').addEventListener('click', () => {
+    startBox.hidden = true; resultBox.hidden = true; mainBox.hidden = false;
+    step = 0; render();
+  });
+  $('#quizBack').addEventListener('click', () => { if (step > 0) { step--; render(); } });
+  $('#quizNext').addEventListener('click', () => {
+    if (answers[step] < 0) return;
+    if (step < questions.length - 1) { step++; render(); } else finish();
+  });
+  $('#quizRestart').addEventListener('click', () => {
+    answers = new Array(questions.length).fill(-1);
+    resultBox.hidden = true; mainBox.hidden = false; step = 0; render();
+  });
+  $('#quizLoad').addEventListener('click', () => {
+    const p = programs[winner];
+    if (!p) return;
+    $('#hubProgram').textContent = p.label;
+    hubState.program = p.label; saveHub();
+    loadExercise(p.exercise);
+    showTab('tracker');
+    $('#hub').scrollIntoView({ behavior: 'smooth' });
+  });
 })();

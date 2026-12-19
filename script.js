@@ -307,3 +307,76 @@ $$('.faq-q').forEach(btn => btn.addEventListener('click', () => {
 }));
 
 $('#year').textContent = new Date().getFullYear();
+
+
+/* ---------- Step 3: animation polish ---------- */
+(function () {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Scroll progress bar + header shadow */
+  const bar = document.createElement('div');
+  bar.id = 'scrollProgress';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+  const header = $('.header');
+  function onScroll() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
+    header.classList.toggle('scrolled', window.scrollY > 24);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* Scroll reveal with stagger */
+  const targets = $$('.hero > *, .section > .kicker, .section > h2, .section > .lead, .myth-pills, .bubble, .comic-panel, .card, .phone, .faq-item, .footer-grid > *');
+  targets.forEach(el => {
+    el.classList.add('reveal');
+    const siblings = el.parentElement ? [...el.parentElement.children].filter(c => c.classList.contains('reveal')) : [];
+    const i = Math.max(0, siblings.indexOf(el));
+    el.style.setProperty('--d', Math.min(i, 5) * 90 + 'ms');
+  });
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    targets.forEach(el => el.classList.add('in', 'done'));
+  } else {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        el.classList.add('in');
+        io.unobserve(el);
+        setTimeout(() => el.classList.add('done'), 900);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    targets.forEach(el => io.observe(el));
+  }
+
+  /* Myth bubble pop on change */
+  const bubble = $('.bubble');
+  $$('.myth-pill').forEach(btn => btn.addEventListener('click', () => {
+    if (!bubble || reduceMotion) return;
+    bubble.classList.remove('pop');
+    void bubble.offsetWidth;
+    bubble.classList.add('pop');
+  }));
+
+  /* Pop numbers when results or volume change */
+  function popOnChange(el) {
+    if (!el || reduceMotion || !('MutationObserver' in window)) return;
+    new MutationObserver(() => {
+      el.classList.remove('pop');
+      void el.offsetWidth;
+      el.classList.add('pop');
+    }).observe(el, { childList: true, characterData: true, subtree: true });
+  }
+  $$('.result').forEach(popOnChange);
+  popOnChange($('#volumeTotal'));
+
+  /* Timer pulse each second while running */
+  const timerDisplay = $('#timerDisplay');
+  if (timerDisplay && !reduceMotion && 'MutationObserver' in window) {
+    new MutationObserver(() => {
+      timerDisplay.classList.add('tick');
+      setTimeout(() => timerDisplay.classList.remove('tick'), 160);
+    }).observe(timerDisplay, { childList: true, characterData: true, subtree: true });
+  }
+})();

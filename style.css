@@ -258,3 +258,94 @@ select,input[type="number"]{
   font-style:normal;font-size:.68rem;font-weight:900;color:var(--muted);white-space:nowrap;
 }
 #clearData{margin-bottom:6px}
+
+
+/* ---------- Step 3: animation polish ---------- */
+/* Scroll progress bar */
+#scrollProgress{
+  position:fixed;top:0;left:0;right:0;height:5px;z-index:90;
+  background:linear-gradient(90deg,var(--yellow),var(--yellow2));
+  transform:scaleX(0);transform-origin:left;pointer-events:none;
+}
+.header{transition:box-shadow .3s ease}
+.header.scrolled{box-shadow:0 8px 24px rgba(17,24,39,.18)}
+
+/* Scroll reveal (class added by JS, so no-JS still shows everything) */
+.reveal{
+  opacity:0;transform:translateY(28px);
+  transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1),box-shadow .35s ease;
+  transition-delay:var(--d,0ms);
+}
+.reveal.in{opacity:1;transform:none}
+.reveal.done{transition-delay:0ms}
+.comic-panel.tilt-r.reveal{transform:translateY(28px) rotate(.6deg)}
+.comic-panel.tilt-r.reveal.in{transform:rotate(.6deg)}
+.comic-panel.tilt-l.reveal{transform:translateY(28px) rotate(-.6deg)}
+.comic-panel.tilt-l.reveal.in{transform:rotate(-.6deg)}
+
+/* Hero life */
+.hero .comic-panel img{animation:heroFloat 7s ease-in-out infinite alternate}
+@keyframes heroFloat{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.05) translateY(-8px)}}
+.comic-panel img{transition:transform .6s ease}
+.hl{background-size:100% 100%}
+
+/* Marquee */
+.marquee{
+  margin:34px 0 6px;background:var(--yellow);color:#111827;overflow:hidden;
+  border-top:3px solid #111827;border-bottom:3px solid #111827;
+  transform:rotate(-1deg) scale(1.02);padding:9px 0;
+}
+.marquee-track{display:flex;width:max-content;animation:marqueeMove 24s linear infinite}
+.marquee-track span{
+  white-space:nowrap;font-weight:900;text-transform:uppercase;letter-spacing:.06em;font-size:.95rem;
+}
+@keyframes marqueeMove{to{transform:translateX(-50%)}}
+
+/* Hover lift, only where hover exists */
+@media (hover:hover){
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #111827}
+  .btn-ghost:hover,.btn-ghost-dark:hover{box-shadow:7px 7px 0 var(--line)}
+  .card:hover{transform:translateY(-5px) rotate(-.3deg);box-shadow:9px 9px 0 var(--line)}
+  .price.pro:hover{box-shadow:9px 9px 0 #111827}
+  .myth-pill:hover{transform:translateY(-2px)}
+  .icon-btn:hover{transform:translateY(-2px)}
+  .comic-panel:hover img{transform:scale(1.03)}
+  .hero .comic-panel:hover img{animation-play-state:paused}
+}
+.btn,.myth-pill,.icon-btn{transition:transform .18s ease,box-shadow .18s ease,background .2s ease}
+.myth-pill.active{animation:pop .35s ease}
+.bubble.pop{animation:pop .4s ease}
+@keyframes pop{0%{transform:scale(.97) translateY(4px)}60%{transform:scale(1.015)}100%{transform:scale(1)}}
+
+/* Hub micro-interactions */
+.panel.active{animation:panelIn .38s cubic-bezier(.22,1,.36,1)}
+@keyframes panelIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.tab{transition:background .2s ease,color .2s ease}
+.set-row{transition:opacity .25s ease}
+.set-row.done .set-no{animation:pop .35s ease}
+.bars div{transition:height .65s cubic-bezier(.22,1,.36,1)}
+.stats strong{transition:transform .2s ease}
+.volume strong{display:inline-block}
+.volume strong.pop,.result.pop{animation:pop .4s ease}
+.timer-display{transition:transform .2s ease}
+.timer-display.tick{transform:scale(1.04)}
+
+/* FAQ + drawer */
+.faq-a{animation:panelIn .32s ease}
+.faq-q span{transition:transform .25s ease;display:inline-block}
+.faq-q[aria-expanded="true"] span{transform:rotate(180deg)}
+.drawer a{transition:transform .3s ease,opacity .3s ease,background .2s ease}
+.drawer:not(.open) a{opacity:0;transform:translateX(18px)}
+.drawer.open a{opacity:1;transform:none}
+.drawer.open a:nth-of-type(1){transition-delay:.05s}
+.drawer.open a:nth-of-type(2){transition-delay:.1s}
+.drawer.open a:nth-of-type(3){transition-delay:.15s}
+.drawer.open a:nth-of-type(4){transition-delay:.2s}
+.drawer.open a:nth-of-type(5){transition-delay:.25s}
+.drawer.open a:nth-of-type(6){transition-delay:.3s}
+
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1!important;transform:none!important}
+  .marquee-track,.hero .comic-panel img{animation:none!important}
+  *{animation:none!important;transition:none!important}
+}

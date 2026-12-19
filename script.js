@@ -589,3 +589,36 @@ $('#year').textContent = new Date().getFullYear();
     $('#hub').scrollIntoView({ behavior: 'smooth' });
   });
 })();
+
+
+/* Rotate exercise scenes inside How It Works */
+(() => {
+  const stage = document.querySelector('.motion-stage');
+  if (!stage) return;
+  const scenes = [...stage.querySelectorAll('.motion-scene')];
+  const dots = [...stage.querySelectorAll('.motion-dots button')];
+  if (scenes.length < 2) return;
+  let current = 0;
+  let timer = null;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function show(index) {
+    current = (index + scenes.length) % scenes.length;
+    scenes.forEach((scene, i) => scene.classList.toggle('active', i === current));
+    dots.forEach((dot, i) => dot.classList.toggle('active', i === current));
+  }
+  function stageVisible() {
+    const r = stage.getBoundingClientRect();
+    return r.bottom > 0 && r.top < window.innerHeight;
+  }
+  function schedule() {
+    window.clearTimeout(timer);
+    if (reduceMotion) return;
+    timer = window.setTimeout(() => {
+      if (!document.hidden && stageVisible()) show(current + 1);
+      schedule();
+    }, 4200);
+  }
+  dots.forEach((dot, i) => dot.addEventListener('click', () => { show(i); schedule(); }));
+  schedule();
+})();

@@ -596,3 +596,16 @@ select,input[type="number"]{
   .motion-frame{animation:none!important}
   .motion-frame.frame-one{opacity:1}
 }
+
+/* Phase 3: programs, videos, pricing */
+.program-meta{color:var(--muted);font-weight:700;font-size:.92rem}
+.program-details{margin:0 0 16px;border:3px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--bg)}
+.program-details summary{cursor:pointer;font-weight:900;text-transform:uppercase;letter-spacing:.03em}
+.program-details ul{margin:10px 0 4px;padding-left:20px;color:var(--muted);font-weight:600}
+.video-hero{margin:22px 0 4px}
+.compare-wrap{overflow-x:auto;margin:6px 0 40px}
+.compare{width:100%;border-collapse:collapse;background:var(--card);border:3px solid var(--line);border-radius:14px;overflow:hidden}
+.compare th,.compare td{padding:12px 14px;text-align:left;border-bottom:2px solid var(--line)}
+.compare th{text-transform:uppercase;letter-spacing:.04em}
+.compare td:nth-child(2),.compare td:nth-child(3),.compare th:nth-child(2),.compare th:nth-child(3){text-align:center;font-weight:900}
+.compare tbody tr:last-child td{border-bottom:0}

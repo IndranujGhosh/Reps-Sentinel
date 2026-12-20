@@ -364,6 +364,60 @@
     </div>
   </section>
 
+
+  <!-- LATEST CONTENT -->
+  <section id="latest" class="wrap section latest-section">
+    <p class="kicker">Fresh from Sentinel</p>
+    <h2>Latest <span class="hl">Content</span></h2>
+    <p class="lead">Videos and articles. Watch. Learn. Apply it.</p>
+
+    <div class="latest-grid">
+      <div class="latest-video latest-tap" id="latestVideo" role="button" tabindex="0" data-video-id="B3Ue6yUJoHI" aria-label="Play video: How To Fix Rounded Shoulders and Slouching Posture FAST">
+        <div class="latest-thumb latest-thumb-real" id="latestThumb">
+          <img class="latest-thumb-img" src="images/latest-video-thumb.webp" alt="How To Fix Rounded Shoulders and Slouching Posture FAST thumbnail">
+          <span class="latest-play" aria-hidden="true">&#9654;</span>
+          <span class="latest-watch">Tap to play here</span>
+        </div>
+        <div class="latest-video-foot">
+          <small>Latest video</small>
+          <strong>How To Fix Rounded Shoulders &amp; Slouching Posture FAST</strong>
+          <span>Watch here &gt;</span>
+        </div>
+      </div>
+
+      <div class="latest-articles">
+        <p class="latest-articles-label">Latest articles</p>
+        <button class="latest-article latest-tap" type="button" data-article="creatine">
+          <span class="latest-article-poster"><img src="images/article-creatine.webp" alt="Creatine Myths Busted poster with Reps Sentinel serious character"></span>
+          <span class="latest-article-body">
+            <strong>Creatine: Fear or Fuel?</strong>
+            <small>Hair loss, kidney, dose. What does the science say?</small>
+            <span>Read the article &gt;</span>
+          </span>
+        </button>
+
+        <button class="latest-article latest-tap" type="button" data-article="whey">
+          <span class="latest-article-poster"><img src="images/article-whey.webp" alt="Whey Protein Timing Myth poster with Reps Sentinel serious character"></span>
+          <span class="latest-article-body">
+            <strong>Whey Protein: Timing Myth</strong>
+            <small>Must you drink it right after training, or is total protein the real key?</small>
+            <span>Read the article &gt;</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="article-modal" id="articleModal" hidden>
+    <div class="article-backdrop" data-close-article></div>
+    <article class="article-box" role="dialog" aria-modal="true" aria-labelledby="articleTitle">
+      <button class="article-close" type="button" data-close-article aria-label="Close article">&times;</button>
+      <p class="kicker" id="articleTag">Article</p>
+      <h3 id="articleTitle"></h3>
+      <div id="articleBody"></div>
+    </article>
+  </div>
+
 <section class="wrap section">
     <div class="paths-panel">
       <p class="kicker paths-kicker">Two paths. One mission.</p>
@@ -904,7 +958,7 @@
 
 <script>
 (function(){
-  var boxes=document.querySelectorAll('.smap-card,.smap-node');
+  var boxes=document.querySelectorAll('.smap-card,.smap-node,.latest-tap');
   var audioCtx=null;
   function popSound(step){
     try{
@@ -954,6 +1008,76 @@
       });
     }
   });
+})();
+</script>
+
+<script>
+(function(){
+  var articles={
+    creatine:{
+      tag:'Myth check',
+      title:'Creatine: Fear or Fuel?',
+      body:'<p><strong>Short answer:</strong> creatine monohydrate is one of the most studied sports supplements. The International Society of Sports Nutrition (ISSN) calls it the most effective ergogenic supplement for high-intensity exercise capacity and lean mass during training, and safe and well tolerated in healthy people at recommended doses.</p>'
+        +'<h4>What it actually does</h4>'
+        +'<p>Creatine increases muscle creatine and phosphocreatine stores. That helps you recycle energy during hard, short efforts, so over weeks you may squeeze out extra reps and train with slightly more volume. It does not build muscle by itself. Training, food and sleep still do the building.</p>'
+        +'<h4>Hair loss: the latest evidence</h4>'
+        +'<p>The fear started with one small 2009 study of 20 college rugby players. Dihydrotestosterone (DHT), a hormone linked to pattern hair loss, rose during loading, but the study never measured hair. In 2025, a 12-week randomised placebo-controlled trial in 45 resistance-trained men taking 5 grams a day measured the real question directly and found no difference from placebo in DHT, hair density, follicular units or hair thickness. Current evidence does not support the claim that standard-dose creatine causes hair loss.</p>'
+        +'<h4>Kidney: read this carefully</h4>'
+        +'<p>In healthy adults, reviews have found no compelling evidence that recommended doses damage kidneys. One trap: creatine can raise blood creatinine, a marker used to estimate kidney function, without meaning the kidney is harmed. Tell your doctor you take creatine before blood tests. If you have kidney disease, are pregnant, or take regular medicine, ask a doctor first.</p>'
+        +'<h4>Dose, simple version</h4>'
+        +'<p>Most people use 3 to 5 grams of creatine monohydrate daily, any time of day. Loading with about 20 grams a day split into four doses for 5 to 7 days fills stores faster, but it is optional. The slow route reaches similar stores in about 3 to 4 weeks. Fancy forms are not needed. Monohydrate is the studied one.</p>'
+        +'<p><strong>Sentinel verdict:</strong> fear is louder than the evidence. If you train hard, eat enough protein and want a small proven edge, creatine monohydrate earns its place. Judge it by your logbook after 8 to 12 weeks.</p>'
+        +'<p class="article-source">Sources: Kreider et al., ISSN position stand on creatine, Journal of the International Society of Sports Nutrition, 2017. Van der Merwe et al., 2009. Lak et al., 12-week randomised trial on creatine, DHT and hair, Journal of the International Society of Sports Nutrition, 2025.</p>'
+    },
+    whey:{
+      tag:'Nutrition',
+      title:'Whey Protein: Timing Myth',
+      body:'<p><strong>Short answer:</strong> whey is a convenient protein source, not a magic window. The anabolic window is real biology, but it is much wider and weaker than supplement marketing says.</p>'
+        +'<h4>What the timing research found</h4>'
+        +'<p>A meta-analysis by Schoenfeld, Aragon and Krieger pooled 23 randomised trials with 525 people. At first glance, protein around training looked slightly better for muscle growth. But once the analysis controlled for total daily protein intake, the timing effect on both muscle size and strength was no longer significant. Total daily protein was the strongest predictor of gains.</p>'
+        +'<h4>How much protein matters</h4>'
+        +'<p>A larger meta-analysis by Morton and colleagues pooled 49 trials with 1,863 people doing resistance training. Adding protein gave modest extra gains in strength and lean mass, and the extra benefit levelled off at around 1.6 grams of protein per kilogram of body weight per day. That is a practical target zone for many lifters, not a law for every body and every goal.</p>'
+        +'<h4>When whey genuinely helps</h4>'
+        +'<p>After training if your next meal is hours away. In the morning if breakfast is almost protein-free. While travelling, at work, or any time hitting your daily target with food is hard. In those moments whey is useful because it is fast and easy, not because the clock struck a magic minute.</p>'
+        +'<h4>Food first, always</h4>'
+        +'<p>Eggs, milk, curd, chicken, fish, soya, paneer and dal can all hit the target. Use whey to fill the gap. If dairy upsets your stomach, try lactose-free options or another protein source instead of forcing it.</p>'
+        +'<p><strong>Sentinel verdict:</strong> total protein first, timing second, supplements last. Do not race for the shake. Win the whole day.</p>'
+        +'<p class="article-source">Sources: Schoenfeld, Aragon and Krieger, protein timing meta-analysis, Journal of the International Society of Sports Nutrition, 2013. Morton et al., protein supplementation meta-analysis, British Journal of Sports Medicine, 2018.</p>'
+    }
+  };
+  var modal=document.getElementById('articleModal');
+  var title=document.getElementById('articleTitle');
+  var tag=document.getElementById('articleTag');
+  var body=document.getElementById('articleBody');
+  function openArticle(key){
+    var a=articles[key]; if(!a)return;
+    tag.textContent=a.tag; title.textContent=a.title; body.innerHTML=a.body;
+    modal.hidden=false; document.body.style.overflow='hidden';
+  }
+  function closeArticle(){modal.hidden=true; document.body.style.overflow='';}
+  document.querySelectorAll('[data-article]').forEach(function(btn){
+    btn.addEventListener('click',function(){openArticle(btn.getAttribute('data-article'));});
+  });
+  document.querySelectorAll('[data-close-article]').forEach(function(el){
+    el.addEventListener('click',closeArticle);
+  });
+  document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!modal.hidden)closeArticle();});
+})();
+</script>
+
+<script>
+(function(){
+  var card=document.getElementById('latestVideo');
+  if(!card)return;
+  function play(){
+    if(card.classList.contains('is-playing'))return;
+    card.classList.add('is-playing');
+    var thumb=document.getElementById('latestThumb');
+    var id=card.getAttribute('data-video-id');
+    thumb.innerHTML='<iframe class="latest-iframe" src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" title="How To Fix Rounded Shoulders and Slouching Posture FAST" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+  }
+  card.addEventListener('click',play);
+  card.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();play();}});
 })();
 </script>
 </body>

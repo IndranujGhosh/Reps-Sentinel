@@ -902,3 +902,25 @@ a.smap-card:hover,button.smap-card:hover{transform:translate(-2px,-3px);box-shad
 .mf-myth{background:#fdf0ec}.mf-myth span{color:#c2410c}
 .mf-fact{background:#dce5fc}.mf-fact span{color:#22314d}
 .mf-box p{margin:6px 0 0}
+
+/* Update 23: Reps Sentinel own background colours */
+.learn-view{background:radial-gradient(circle at 15% 0%,rgba(250,204,21,.35),transparent 320px),linear-gradient(180deg,var(--bg),var(--bg2))}
+.supp-hero2{background:radial-gradient(circle at 88% 0%,rgba(250,204,21,.60),transparent 360px),linear-gradient(160deg,var(--bg),var(--bg2))}
+.supp-eyebrow{color:var(--ink2)}
+.supp-hero2 h2{color:var(--ink)}
+.supp-hero2-text{color:var(--ink2)}
+.supp-btn-dark{background:var(--ink);color:#fff}
+.supp-btn-light{background:#ffffff;color:var(--ink)}
+.supp-library h3{color:var(--ink)}
+.supp-card{background:#ffffff}
+.supp-card-body h4{color:var(--ink)}
+.supp-badge{background:var(--yellow);color:var(--ink)}
+.supp-card-foot button{color:var(--ink);border-bottom-color:var(--yellow2)}
+.article-box h4,.article-box h5{color:var(--ink)}
+.article-toc{background:linear-gradient(160deg,var(--bg),var(--bg2))}
+.article-toc a{color:var(--ink)}
+.article-callout{background:linear-gradient(160deg,var(--bg),var(--bg2));color:var(--ink)}
+.mf-fact{background:var(--bg)}
+.mf-fact span{color:var(--ink)}
+.guide-card,.wip-card{background:#ffffff}
+.learn-dropdown button,.drawer-learn-links button{background:var(--bg)}

@@ -25,6 +25,16 @@
     <img src="images/logo.png" alt="REPS SENTINEL logo">
     <span>REPS<br><strong>SENTINEL</strong></span>
   </a>
+  
+    <nav class="learn-nav" aria-label="Learn">
+      <button class="learn-btn" id="learnBtn" type="button" aria-expanded="false" aria-haspopup="true">Learn <span aria-hidden="true">▾</span></button>
+      <div class="learn-dropdown" id="learnDropdown" hidden>
+        <button type="button" data-learn="training">🏋️ Training <small>Work under progress</small></button>
+        <button type="button" data-learn="exercise">📚 Exercise Library <small>Work under progress</small></button>
+        <button type="button" data-learn="nutrition">🥗 Nutrition <small>Work under progress</small></button>
+        <button type="button" data-learn="supplements" class="learn-hot">🧪 Supplements <small>Evidence before hype</small></button>
+      </div>
+    </nav>
   <div class="header-actions">
     <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle dark theme" aria-pressed="false">🌙</button>
     <button id="menuBtn" class="icon-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">☰</button>
@@ -37,6 +47,14 @@
     <img src="images/logo.png" alt="">
     <strong>REPS SENTINEL</strong>
     <button id="closeDrawer" class="icon-btn" type="button" aria-label="Close menu">✕</button>
+  </div>
+  
+  <button class="drawer-learn-btn" id="drawerLearnBtn" type="button" aria-expanded="false">Learn <span aria-hidden="true">▾</span></button>
+  <div class="drawer-learn-links" id="drawerLearnLinks" hidden>
+    <button type="button" data-learn="training">🏋️ Training <small>WIP</small></button>
+    <button type="button" data-learn="exercise">📚 Exercise Library <small>WIP</small></button>
+    <button type="button" data-learn="nutrition">🥗 Nutrition <small>WIP</small></button>
+    <button type="button" data-learn="supplements">🧪 Supplements</button>
   </div>
   <a href="#programs">Programs</a>
   <a href="#guides">Guides &amp; Exercise Library</a>
@@ -388,7 +406,7 @@
       <div class="latest-articles">
         <p class="latest-articles-label">Latest articles</p>
         <button class="latest-article latest-tap" type="button" data-article="creatine">
-          <span class="latest-article-poster"><img src="images/article-creatine.webp" alt="Creatine Myths Busted poster with Reps Sentinel serious character"></span>
+          <span class="latest-article-poster"><img src="images/article-creatine-bold.webp" alt="Creatine Myths Busted poster with Reps Sentinel serious character"></span>
           <span class="latest-article-body">
             <strong>Creatine: Fear or Fuel?</strong>
             <small>Hair loss, kidney, dose. What does the science say?</small>
@@ -775,6 +793,91 @@
       <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">When does Pro launch, and what will it cost?<span>+</span></button><div class="faq-a" hidden><p>Pro is in the works. The launch date and price will be announced on the REPS SENTINEL YouTube channel first, and everything that is free today stays free.</p></div></div>
     </div>
   </section>
+
+  <!-- LEARN VIEW -->
+  <section id="learnView" class="learn-view" hidden aria-label="Learn">
+    <div class="wrap learn-wrap">
+      <div class="learn-panel" data-learn-panel="supplements" hidden>
+        <button class="learn-back" type="button" data-close-learn>← Back to home</button>
+        <p class="learn-crumb">Learn / Supplements</p>
+        <div class="supp-hero">
+          <div class="supp-hero-text">
+            <p class="kicker supp-kicker">🧪 Supplements</p>
+            <h2>Evidence<br>Before <span>Hype.</span></h2>
+            <p>No bro-science. No misleading shortcuts. Every supplement checked against real research, explained simply, Reps Sentinel way.</p>
+            <ul class="supp-pills">
+              <li>Creatine</li><li>Whey Protein</li><li>Myth Checks</li><li>Real Doses</li>
+            </ul>
+          </div>
+          <img class="supp-hero-img" src="images/article-creatine-bold.webp" alt="Reps Sentinel serious character, Creatine Myths Busted poster">
+        </div>
+
+        <h3 class="learn-guides-title">Latest Guides</h3>
+        <div class="guide-list">
+          <article class="guide-card guide-featured latest-tap">
+            <img src="images/article-creatine-bold.webp" alt="Creatine Myths Busted poster">
+            <div class="guide-body">
+              <span class="guide-tag">Myth check</span>
+              <h4>Creatine: Fear or Fuel?</h4>
+              <p>Hair loss, kidney, dose. The 2025 hair trial, the ISSN position stand, and what the science really says.</p>
+              <button class="guide-read" type="button" data-article="creatine">Read the guide →</button>
+            </div>
+          </article>
+          <article class="guide-card latest-tap">
+            <img src="images/article-whey.webp" alt="Whey Protein Timing Myth poster">
+            <div class="guide-body">
+              <span class="guide-tag">Nutrition</span>
+              <h4>Whey Protein: Timing Myth</h4>
+              <p>Must you drink it right after training? Meta-analyses say total daily protein wins. Here is the proof.</p>
+              <button class="guide-read" type="button" data-article="whey">Read the guide →</button>
+            </div>
+          </article>
+        </div>
+        <p class="learn-note">More guides coming: pre-workout, mass gainers, fat burners. Each one evidence first.</p>
+      </div>
+
+    <div class="learn-panel" data-learn-panel="training" hidden>
+      <button class="learn-back" type="button" data-close-learn>← Back to home</button>
+      <p class="learn-crumb">Learn / Training</p>
+      <div class="wip-card">
+        <img src="images/press-top.webp" alt="Reps Sentinel serious character doing overhead press">
+        <div>
+          <span class="wip-badge">Work under progress</span>
+          <h2>🏋️ Training</h2>
+          <p>Sentinel is building this section properly. No half-baked bro-science. It will open here soon.</p>
+          <button class="btn btn-primary" type="button" data-learn="supplements">Meanwhile, read Supplements →</button>
+        </div>
+      </div>
+    </div>
+    <div class="learn-panel" data-learn-panel="exercise" hidden>
+      <button class="learn-back" type="button" data-close-learn>← Back to home</button>
+      <p class="learn-crumb">Learn / Exercise Library</p>
+      <div class="wip-card">
+        <img src="images/lateral-top.webp" alt="Reps Sentinel serious character doing lateral raise">
+        <div>
+          <span class="wip-badge">Work under progress</span>
+          <h2>📚 Exercise Library</h2>
+          <p>Sentinel is building this section properly. No half-baked bro-science. It will open here soon.</p>
+          <button class="btn btn-primary" type="button" data-learn="supplements">Meanwhile, read Supplements →</button>
+        </div>
+      </div>
+    </div>
+    <div class="learn-panel" data-learn-panel="nutrition" hidden>
+      <button class="learn-back" type="button" data-close-learn>← Back to home</button>
+      <p class="learn-crumb">Learn / Nutrition</p>
+      <div class="wip-card">
+        <img src="images/curl-up.webp" alt="Reps Sentinel serious character doing a curl">
+        <div>
+          <span class="wip-badge">Work under progress</span>
+          <h2>🥗 Nutrition</h2>
+          <p>Sentinel is building this section properly. No half-baked bro-science. It will open here soon.</p>
+          <button class="btn btn-primary" type="button" data-learn="supplements">Meanwhile, read Supplements →</button>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="footer">
@@ -1078,6 +1181,68 @@
   }
   card.addEventListener('click',play);
   card.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();play();}});
+})();
+</script>
+
+<script>
+(function(){
+  var view=document.getElementById('learnView');
+  var dropdown=document.getElementById('learnDropdown');
+  var learnBtn=document.getElementById('learnBtn');
+  var drawerLinks=document.getElementById('drawerLearnLinks');
+  var drawerBtn=document.getElementById('drawerLearnBtn');
+  function closeDropdown(){ if(dropdown){dropdown.hidden=true;} if(learnBtn){learnBtn.setAttribute('aria-expanded','false');} }
+  function openLearn(key){
+    if(!view)return;
+    view.querySelectorAll('[data-learn-panel]').forEach(function(p){
+      p.hidden = p.getAttribute('data-learn-panel')!==key;
+    });
+    view.hidden=false;
+    view.scrollTop=0;
+    document.body.style.overflow='hidden';
+    closeDropdown();
+    var drawer=document.getElementById('drawer');
+    var overlay=document.getElementById('overlay');
+    if(drawer){drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');}
+    if(overlay){overlay.hidden=true;}
+    var menuBtn=document.getElementById('menuBtn');
+    if(menuBtn){menuBtn.setAttribute('aria-expanded','false');}
+  }
+  function closeLearn(){
+    if(!view)return;
+    view.hidden=true;
+    document.body.style.overflow='';
+  }
+  document.querySelectorAll('[data-learn]').forEach(function(el){
+    el.addEventListener('click',function(){openLearn(el.getAttribute('data-learn'));});
+  });
+  document.querySelectorAll('[data-close-learn]').forEach(function(el){
+    el.addEventListener('click',closeLearn);
+  });
+  if(learnBtn&&dropdown){
+    learnBtn.addEventListener('click',function(ev){
+      ev.stopPropagation();
+      var willOpen=dropdown.hidden;
+      dropdown.hidden=!willOpen;
+      learnBtn.setAttribute('aria-expanded',willOpen?'true':'false');
+    });
+    document.addEventListener('click',function(ev){
+      if(!dropdown.hidden&&!dropdown.contains(ev.target))closeDropdown();
+    });
+  }
+  if(drawerBtn&&drawerLinks){
+    drawerBtn.addEventListener('click',function(){
+      var willOpen=drawerLinks.hidden;
+      drawerLinks.hidden=!willOpen;
+      drawerBtn.setAttribute('aria-expanded',willOpen?'true':'false');
+    });
+  }
+  document.addEventListener('keydown',function(ev){
+    if(ev.key==='Escape'&&view&&!view.hidden){
+      var modal=document.getElementById('articleModal');
+      if(!modal||modal.hidden)closeLearn();
+    }
+  });
 })();
 </script>
 </body>

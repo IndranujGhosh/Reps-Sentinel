@@ -901,5 +901,60 @@
   setLang('en',false);
 })();
 </script>
+
+<script>
+(function(){
+  var boxes=document.querySelectorAll('.smap-card,.smap-node');
+  var audioCtx=null;
+  function popSound(step){
+    try{
+      if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();}
+      if(audioCtx.state==='suspended'){audioCtx.resume();}
+      var t=audioCtx.currentTime;
+      var osc=audioCtx.createOscillator();
+      var gain=audioCtx.createGain();
+      var start=560+(step%8)*45;
+      osc.type='sine';
+      osc.frequency.setValueAtTime(start,t);
+      osc.frequency.exponentialRampToValueAtTime(150,t+0.13);
+      gain.gain.setValueAtTime(0.0001,t);
+      gain.gain.exponentialRampToValueAtTime(0.28,t+0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001,t+0.16);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(t); osc.stop(t+0.18);
+    }catch(e){}
+  }
+  boxes.forEach(function(box,index){
+    box.addEventListener('pointerdown',function(ev){
+      popSound(index);
+      if(navigator.vibrate){navigator.vibrate(12);}
+      var rect=box.getBoundingClientRect();
+      var ripple=document.createElement('span');
+      var size=Math.max(rect.width,rect.height)*2.1;
+      ripple.className='smap-ripple';
+      ripple.style.width=size+'px'; ripple.style.height=size+'px';
+      ripple.style.left=((ev.clientX-rect.left)||rect.width/2)+'px';
+      ripple.style.top=((ev.clientY-rect.top)||rect.height/2)+'px';
+      box.appendChild(ripple);
+      setTimeout(function(){ripple.remove();},600);
+      box.classList.remove('smap-pop');
+      void box.offsetWidth;
+      box.classList.add('smap-pop');
+      setTimeout(function(){box.classList.remove('smap-pop');},520);
+    });
+    if(box.tagName==='A' && box.getAttribute('href') && box.getAttribute('href').charAt(0)==='#'){
+      box.addEventListener('click',function(ev){
+        ev.preventDefault();
+        var target=box.getAttribute('href');
+        setTimeout(function(){
+          var el=document.querySelector(target);
+          if(el){el.scrollIntoView({behavior:'smooth',block:'start'});}
+          history.replaceState(null,'',target);
+        },280);
+      });
+    }
+  });
+})();
+</script>
 </body>
 </html>

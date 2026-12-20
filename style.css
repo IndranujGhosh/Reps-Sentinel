@@ -716,3 +716,33 @@ a.smap-card:hover,button.smap-card:hover{transform:translate(-2px,-2px)}
   .smap-help{grid-template-columns:1fr}
   .smap-node strong,.smap-card strong{font-size:17px}
 }
+
+
+/* Map tap glow + pop interaction */
+.smap{background:linear-gradient(180deg,#eef2fd 0%,#dce5fc 100%);border:3px solid #111827;border-radius:26px;box-shadow:7px 7px 0 #111827;padding:26px 20px 30px}
+.smap-card,.smap-node{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:transform .16s ease,box-shadow .16s ease,filter .16s ease}
+.smap-card{cursor:pointer}
+.smap-card::after,.smap-node::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-18deg);pointer-events:none}
+.smap-card:hover::after,.smap-node:hover::after{animation:smapShine .7s ease}
+@keyframes smapShine{to{left:130%}}
+a.smap-card:hover,button.smap-card:hover{transform:translate(-2px,-3px);box-shadow:7px 8px 0 #111827,0 0 22px rgba(250,204,21,.65);filter:brightness(1.05)}
+.smap-start{animation:smapPulse 2.4s ease-in-out infinite}
+@keyframes smapPulse{0%,100%{box-shadow:5px 5px 0 #111827,0 0 0 rgba(250,204,21,0)}50%{box-shadow:5px 5px 0 #111827,0 0 30px rgba(250,204,21,.85)}}
+.smap-yes{animation:smapPulse 2.4s ease-in-out infinite;animation-delay:1.2s}
+.smap-arrow{animation:smapBounce 1.4s ease-in-out infinite}
+@keyframes smapBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.smap-side-arrow{animation:smapSide 1.4s ease-in-out infinite}
+@keyframes smapSide{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+@media (max-width:720px){.smap-side-arrow{animation:smapBounce 1.4s ease-in-out infinite}}
+.smap-pop{animation:smapPop .48s ease !important;z-index:2}
+@keyframes smapPop{
+  0%{transform:scale(1);filter:brightness(1)}
+  25%{transform:scale(.93);filter:brightness(1.45);box-shadow:5px 5px 0 #111827,0 0 0 7px rgba(250,204,21,.9),0 0 42px 16px rgba(250,204,21,.95)}
+  55%{transform:scale(1.07);filter:brightness(1.3);box-shadow:5px 5px 0 #111827,0 0 0 4px rgba(250,204,21,.65),0 0 34px 10px rgba(250,204,21,.8)}
+  100%{transform:scale(1);filter:brightness(1)}
+}
+.smap-ripple{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(250,204,21,.75) 45%,rgba(250,204,21,0) 72%);transform:translate(-50%,-50%) scale(0);pointer-events:none;animation:smapRipple .55s ease-out forwards}
+@keyframes smapRipple{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .smap-start,.smap-yes,.smap-arrow,.smap-side-arrow{animation:none}
+}

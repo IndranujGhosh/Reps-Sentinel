@@ -677,3 +677,42 @@ select,input[type="number"]{
   #sentinelChatBtn{right:12px;bottom:12px}
   .sc-title span{display:none}
 }
+
+
+/* Website map reference diagram */
+.sentinel-map-section .lead{max-width:640px}
+.smap{max-width:860px;margin:28px auto 0;display:flex;flex-direction:column;align-items:center;gap:14px;font-family:Arial,Helvetica,sans-serif}
+.smap-node,.smap-card{background:#fff;border:3px solid #111827;border-radius:18px;box-shadow:5px 5px 0 #111827;color:#111827;text-decoration:none;text-align:center;padding:16px 18px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.smap-node strong,.smap-card strong{font-size:19px;line-height:1.2}
+.smap-node small,.smap-card small{font-size:13px;line-height:1.4;color:#475569}
+.smap-start{background:#111827;color:#fff;width:min(100%,440px);padding:20px 18px}
+.smap-start strong{font-size:26px;letter-spacing:.04em;color:#facc15}
+.smap-start small{color:#c8d4f4}
+.smap-tag{background:#facc15;border:2px solid #111827;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#111827}
+.smap-start .smap-tag{border-color:#facc15}
+.smap-question{background:#dce5fc;width:min(100%,440px)}
+.smap-arrow{font-size:30px;font-weight:900;color:#111827;line-height:1}
+.smap-branch{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
+.smap-card{transition:transform .15s ease}
+a.smap-card:hover,button.smap-card:hover{transform:translate(-2px,-2px)}
+.smap-yes{background:#facc15}
+.smap-yes small{color:#111827}
+.smap-path{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:10px;width:100%}
+.smap-side-arrow{align-self:center;font-size:26px;font-weight:900;color:#111827}
+.smap-num{width:34px;height:34px;border-radius:50%;background:#111827;color:#facc15;font-weight:900;font-size:17px;line-height:34px}
+.smap-help-label{margin:8px 0 0;font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:#111827}
+.smap-help{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;width:100%}
+.smap-chat{cursor:pointer;font-family:inherit;background:#eef2fd}
+.smap-free{background:#111827;color:#fff;width:min(100%,440px)}
+.smap-free strong{color:#facc15}
+.smap-free small{color:#c8d4f4}
+@media (max-width:720px){
+  .smap-help{grid-template-columns:1fr 1fr}
+  .smap-path{grid-template-columns:1fr}
+  .smap-side-arrow{transform:rotate(90deg);justify-self:center}
+}
+@media (max-width:480px){
+  .smap-branch{grid-template-columns:1fr}
+  .smap-help{grid-template-columns:1fr}
+  .smap-node strong,.smap-card strong{font-size:17px}
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://indranujghosh.github.io/Reps-Sentinel/sitemap.xml

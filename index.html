@@ -17,6 +17,7 @@
 {"@context":"https://schema.org","@type":"Organization","name":"REPS SENTINEL","slogan":"Train smarter. Build stronger. Become stronger than yesterday.","logo":"images/logo.png","sameAs":["https://www.youtube.com/@Reps-Sentinel"]}
 </script>
 <link rel="stylesheet" href="style.css">
+<!-- GOOGLE_ANALYTICS_ID: Measurement ID pele ekhane GA code bosbe -->
 </head>
 <body>
 
@@ -923,7 +924,17 @@
       <button data-lang="bn">বাং</button>
       <button data-lang="hi">हिं</button>
     </div>
+    <button id="scMemoryBtn" aria-label="Saved memory" title="Saved memory">&#129504;</button>
     <button id="sentinelChatClose" aria-label="Close chatbot">&times;</button>
+  </div>
+  <div id="scMemoryPanel" hidden>
+    <strong>&#129504; Saved Memory</strong>
+    <div id="scMemoryList">No memory saved yet. Tell me your name, weight, goal, like: amar weight 62 kg, goal muscle gain.</div>
+    <div class="sc-mem-actions">
+      <button type="button" id="scClearChat">Clear chat</button>
+      <button type="button" id="scClearMemory">Clear memory</button>
+    </div>
+    <small>Memory and chat history save on this device only.</small>
   </div>
   <div id="sentinelChatMsgs"></div>
   <div class="sc-chips" id="scChips"></div>
@@ -944,11 +955,17 @@
   var chipsBox=document.getElementById('scChips');
   var opened=false, lang='en';
   var AI_URL='https://sentinel-coach.debasreeghosh78.workers.dev';
-  var aiHistory=[];
+  var LS_CHAT='rs_sc_chat_v1',LS_MEM='rs_sc_memory_v1',LS_LANG='rs_sc_lang_v1';
+  function loadJSON(k,fallback){try{var v=localStorage.getItem(k);return v?JSON.parse(v):fallback;}catch(e){return fallback;}}
+  function saveJSON(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  var chatLog=loadJSON(LS_CHAT,[]);
+  var profile=loadJSON(LS_MEM,{});
+  var aiHistory=chatLog.slice(-16).map(function(m){return {role:m.who==='user'?'user':'model',text:m.text};});
+  function trackEvent(name){try{if(window.gtag)gtag('event',name);}catch(e){}}
   var YT='https://www.youtube.com/@Reps-Sentinel';
   var UI={
-   en:{sub:'Fitness, nutrition and website guide',ph:'Ask anything... protein, calorie, program',note:'General fitness info. For illness or medicine, ask a doctor.',
-       welcome:'Hello! I am Sentinel Coach.\nI am now a real AI coach. Ask me anything about muscle, fat loss, cardio, recovery or nutrition, in English, Bangla or Hindi.',
+   en:{sub:'Fitness, nutrition and website guide',ph:'Ask anything... protein, calorie, program',note:'Chat and memory save on this device only. General fitness info, for illness or medicine ask a doctor.',
+       welcome:'Hello! I am Sentinel Coach.\nI am now a real AI coach with memory on this device. Tell me your name, weight and goal once, I will remember. Ask me anything in English, Bangla or Hindi.',
        fallback:'I do not understand that yet. Try asking about progressive overload, belly fat, cardio, soreness, protein, creatine or supplements. For bigger doubts, comment on a YouTube video.',
        chips:[['Progressive overload?','What is progressive overload?'],['Lose belly fat?','How do I lose belly fat?'],['Cardio before/after?','Cardio before or after weights?'],['Not sore, still worked?','If I am not sore, did my workout still work?'],['Supplements','Show me the supplements guides'],['Latest video','What is the latest video?']]},
    bn:{sub:'ফিটনেস, নিউট্রিশন আর ওয়েবসাইট গাইড',ph:'প্রশ্ন লেখো... প্রোটিন, ক্যালোরি, প্রোগ্রাম',note:'সাধারণ ফিটনেস তথ্য। রোগ বা ওষুধ নিয়ে ডাক্তারের পরামর্শ নাও।',
@@ -1049,7 +1066,12 @@
    {k:['hello','hey','assalamu','nomoskar','হ্যালো','हेलो','नमस्ते'],a:{en:'Hello! I am Sentinel Coach.\nWhat do you want to know about fitness, nutrition or this website? Tap a button below or type your question.',bn:'হ্যালো! আমি Sentinel Coach।\nফিটনেস, নিউট্রিশন বা ওয়েবসাইট নিয়ে কী জানতে চাও? নিচের বাটন চাপ দাও বা প্রশ্ন লেখো।',hi:'हेलो! मैं Sentinel Coach हूँ।\nफिटनेस, न्यूट्रिशन या वेबसाइट के बारे में क्या जानना है? नीचे बटन दबाओ या सवाल लिखो।'},l:[]}
   ];
   function scrollToMsg(){msgs.scrollTop=msgs.scrollHeight;}
-  function addMsg(text,who,links){
+  function addMsg(text,who,links,save){
+    if(save!==false&&(who==='user'||who==='bot')){
+      chatLog.push({who:who,text:text,t:Date.now()});
+      if(chatLog.length>120)chatLog=chatLog.slice(-120);
+      saveJSON(LS_CHAT,chatLog);
+    }
     var d=document.createElement('div');
     d.className='sc-msg '+who; d.textContent=text; msgs.appendChild(d);
     if(links&&links.length){
@@ -1068,13 +1090,70 @@
     }
     scrollToMsg();
   }
+
+  function profileLines(){
+    var labels={name:'Name',age:'Age',weight:'Weight',height:'Height',goal:'Goal',experience:'Experience',diet:'Diet',days:'Training days',pain:'Pain or injury'};
+    var out=[];
+    Object.keys(labels).forEach(function(k){if(profile[k])out.push(labels[k]+': '+profile[k]);});
+    if(profile.notes&&profile.notes.length)profile.notes.forEach(function(n){out.push('Note: '+n);});
+    return out;
+  }
+  function renderMemory(){
+    var box=document.getElementById('scMemoryList');
+    if(!box)return;
+    var lines=profileLines();
+    box.textContent=lines.length?lines.join('\n'):'No memory saved yet. Tell me your name, weight, goal, like: amar weight 62 kg, goal muscle gain.';
+  }
+  function memoryContext(){
+    var lines=profileLines();
+    if(!lines.length)return '';
+    return '[Saved profile memory of this user on this device: '+lines.join('; ')+'. Use it to personalize the answer. Do not repeat it unless relevant.]\n\nUser message: ';
+  }
+  function extractMemory(q){
+    var s=' '+q.toLowerCase()+' ';
+    var changed=[];
+    function set(k,label,val){if(val&&profile[k]!==val){profile[k]=val;changed.push(label+' '+val);}}
+    var noteMatch=q.match(/(?:mone rakho|note kore rakho|remember that|remember)\s*[:,-]?\s*(.+)/i);
+    if(noteMatch&&noteMatch[1]&&noteMatch[1].trim().length>2){
+      profile.notes=profile.notes||[];
+      var note=noteMatch[1].trim().slice(0,160);
+      if(profile.notes.indexOf(note)===-1){profile.notes.push(note);profile.notes=profile.notes.slice(-10);changed.push('Note saved');}
+    }
+    var personal=/(amar|ami|my|i am|i'm|mone rakho|remember)/.test(s);
+    if(!personal){if(changed.length){saveJSON(LS_MEM,profile);renderMemory();}return changed;}
+    var m=q.match(/(?:amar naam|amar nam|my name is|naam|name is)\s+([A-Za-z]{2,20})/i);
+    if(m&&!/^(beginner|advanced|intermediate)$/i.test(m[1]))set('name','Name',m[1].charAt(0).toUpperCase()+m[1].slice(1).toLowerCase());
+    m=s.match(/(\d{2,3}(?:\.\d+)?)\s*(?:kg|kgs|kilo)/);
+    if(m){var w=parseFloat(m[1]);if(w>=30&&w<=250)set('weight','Weight',w+' kg');}
+    m=s.match(/(\d{3})\s*cm/);
+    if(m){var cm=parseInt(m[1],10);if(cm>=120&&cm<=220)set('height','Height',cm+' cm');}
+    else{m=s.match(/(\d)\s*(?:'|ft|feet)\s*(\d{1,2})?/);if(m)set('height','Height',m[1]+"'"+(m[2]||'0')+'"');}
+    m=s.match(/(?:boyos|age)\D{0,10}(\d{1,2})/)||s.match(/(\d{1,2})\s*(?:bochor|years old|yrs old|yr old)/);
+    if(m){var age=parseInt(m[1],10);if(age>=10&&age<=90)set('age','Age',age+' years');}
+    if(/(muscle gain|bulk|weight gain|ojon barate|weight barate|muscle barate)/.test(s))set('goal','Goal','Muscle gain');
+    else if(/(fat loss|weight loss|ojon komate|weight komate|belly fat komate|med komate)/.test(s))set('goal','Goal','Fat loss');
+    else if(/(strength barate|strong hote|powerlifting)/.test(s))set('goal','Goal','Strength');
+    else if(/(hyrox|marathon|endurance|stamina barate)/.test(s))set('goal','Goal','Endurance / Hyrox');
+    if(/beginner|notun start|new to gym/.test(s))set('experience','Experience','Beginner');
+    else if(/intermediate/.test(s))set('experience','Experience','Intermediate');
+    else if(/advanced/.test(s))set('experience','Experience','Advanced');
+    if(/non[ -]?veg/.test(s))set('diet','Diet','Non-veg');
+    else if(/\bvegan\b/.test(s))set('diet','Diet','Vegan');
+    else if(/vegetarian|\bveg\b|shakahaari/.test(s))set('diet','Diet','Vegetarian');
+    m=s.match(/(?:week e|soptahe|per week)\s*(\d)\s*(?:din|days?)/)||s.match(/(\d)\s*(?:din|days?)\s*(?:per week|week e|soptahe)/);
+    if(m)set('days','Training days',m[1]+' days/week');
+    var pain=s.match(/(knee|shoulder|back|elbow|wrist|ankle|hatu|kandh|komor)\s*(?:te\s*)?(pain|betha|injury)/);
+    if(pain)set('pain','Pain or injury',pain[1]+' '+pain[2]);
+    if(changed.length){saveJSON(LS_MEM,profile);renderMemory();}
+    return changed;
+  }
   function detect(q){
     if(/[\u0980-\u09FF]/.test(q))return 'bn';
     if(/[\u0900-\u097F]/.test(q))return 'hi';
     return null;
   }
   function setLang(l,announce){
-    lang=l;
+    lang=l;try{localStorage.setItem(LS_LANG,l);}catch(e){}
     document.getElementById('scSubtitle').textContent=UI[l].sub;
     input.placeholder=UI[l].ph;
     document.getElementById('scNote').textContent=UI[l].note;
@@ -1086,7 +1165,7 @@
       b.onclick=function(){ask(c[1]);};
       chipsBox.appendChild(b);
     });
-    if(announce&&opened)addMsg(UI[l].welcome,'bot');
+    if(announce&&opened)addMsg(UI[l].welcome,'bot',null,false);
   }
   function answer(q){
     var s=' '+q.toLowerCase()+' ';
@@ -1112,7 +1191,7 @@
     var ctrl=('AbortController' in window)?new AbortController():null;
     var timer=ctrl?setTimeout(function(){ctrl.abort();},25000):null;
     fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({message:q,lang:lang,history:aiHistory.slice(-8)}),
+      body:JSON.stringify({message:memoryContext()+q,lang:lang,history:aiHistory.slice(-8)}),
       signal:ctrl?ctrl.signal:undefined})
     .then(function(r){return r.json().catch(function(){return {};}).then(function(data){
       if(!r.ok)throw new Error((data.detail||data.error||r.status)+'');
@@ -1131,7 +1210,11 @@
   function ask(q){
     var d=detect(q);
     if(d&&d!==lang)setLang(d,false);
-    addMsg(q,'user');answer(q);
+    addMsg(q,'user');
+    trackEvent('chat_question');
+    var learned=extractMemory(q);
+    if(learned.length)addMsg('\uD83E\uDDE0 Memory te save korlam: '+learned.join(', '),'bot',null,false);
+    answer(q);
   }
   function toggle(open){
     panel.classList.toggle('sc-open',open);
@@ -1139,8 +1222,15 @@
     btn.classList.toggle('sc-hide',open);
     if(open&&!opened){
       opened=true;
+      trackEvent('chat_open');
       var badge=btn.querySelector('.sc-badge');if(badge)badge.remove();
-      addMsg(UI[lang].welcome,'bot');
+      renderMemory();
+      if(chatLog.length){
+        chatLog.forEach(function(m){addMsg(m.text,m.who,null,false);});
+        addMsg('Welcome back'+(profile.name?', '+profile.name:'')+'! Tomar ager chat ar memory ei device theke restore hoyeche.','bot',null,false);
+      }else{
+        addMsg(UI[lang].welcome,'bot',null,false);
+      }
     }
     if(open)setTimeout(function(){input.focus();},250);
   }
@@ -1149,7 +1239,25 @@
   form.onsubmit=function(e){e.preventDefault();var q=input.value.trim();if(!q)return;input.value='';ask(q);};
   var langBtns=panel.querySelectorAll('.sc-lang button');
   langBtns.forEach(function(b){b.onclick=function(){setLang(b.getAttribute('data-lang'),true);};});
-  setLang('en',false);
+  var memBtn=document.getElementById('scMemoryBtn');
+  var memPanel=document.getElementById('scMemoryPanel');
+  if(memBtn&&memPanel)memBtn.onclick=function(){renderMemory();memPanel.hidden=!memPanel.hidden;};
+  var clearChatBtn=document.getElementById('scClearChat');
+  if(clearChatBtn)clearChatBtn.onclick=function(){
+    if(!confirm('Clear all chat history on this device?'))return;
+    chatLog=[];aiHistory=[];saveJSON(LS_CHAT,chatLog);msgs.innerHTML='';
+    addMsg(UI[lang].welcome,'bot',null,false);
+  };
+  var clearMemBtn=document.getElementById('scClearMemory');
+  if(clearMemBtn)clearMemBtn.onclick=function(){
+    if(!confirm('Clear saved memory on this device?'))return;
+    profile={};saveJSON(LS_MEM,profile);renderMemory();
+    addMsg('Memory clear kore diyechi. Notun kore naam, weight, goal bolle abar mone rakhbo.','bot',null,false);
+  };
+  renderMemory();
+  var savedLang='en';try{savedLang=localStorage.getItem(LS_LANG)||'en';}catch(e){}
+  if(!UI[savedLang])savedLang='en';
+  setLang(savedLang,false);
 })();
 </script>
 

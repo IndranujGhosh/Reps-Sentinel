@@ -997,3 +997,13 @@ a.smap-card:hover,button.smap-card:hover{transform:translate(-2px,-3px);box-shad
 @keyframes sentinelScan{from{top:14%}to{top:86%}}
 @keyframes sentinelBlink{from{opacity:.45}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.sentinel-stage,.sentinel-stage img,.sentinel-scan,.sentinel-status i{animation:none!important}}
+
+/* Update 33: Sentinel Coach memory */
+#scMemoryBtn{background:transparent;border:0;color:#facc15;font-size:19px;cursor:pointer;padding:2px 4px;flex:0 0 auto}
+#scMemoryPanel{background:#dce5fc;border-bottom:3px solid #111827;padding:12px;font-size:13px;color:#111827}
+#scMemoryPanel strong{display:block;margin-bottom:6px}
+#scMemoryList{white-space:pre-line;line-height:1.5;background:#fff;border:2px solid #111827;border-radius:12px;padding:9px 11px}
+.sc-mem-actions{display:flex;gap:8px;margin:10px 0 6px}
+.sc-mem-actions button{flex:1;background:#111827;color:#facc15;border:2px solid #111827;border-radius:999px;padding:8px;font-weight:700;cursor:pointer}
+#scClearMemory{background:#fff;color:#111827}
+#scMemoryPanel small{color:#475569}

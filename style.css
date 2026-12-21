@@ -1080,3 +1080,19 @@ body.rs-chat-open{overflow:hidden}
   .rs-gate-card h2{font-size:27px}
 }
 
+/* Update 39: dark mode Learn menu text fix */
+body.dark .learn-dropdown{background:#111827;border-color:#facc15;box-shadow:7px 7px 0 rgba(250,204,21,.85)}
+body.dark .learn-dropdown button,
+body.dark .drawer-learn-links button{background:#1e293b;color:#f8fafc;border-color:#475569}
+body.dark .learn-dropdown button:hover,
+body.dark .drawer-learn-links button:hover{background:#273449;color:#ffffff;border-color:#facc15}
+body.dark .learn-dropdown button small{color:#cbd5e1}
+body.dark .learn-dropdown button.learn-hot{background:#facc15;color:#111827;border-color:#111827}
+body.dark .learn-dropdown button.learn-hot small{color:#111827}
+body.dark .drawer-learn-links small{background:#facc15;color:#111827}
+body.dark .learn-guides-title{color:#f8fafc}
+body.dark .learn-crumb,
+body.dark .learn-note{color:#cbd5e1}
+body.dark .latest-articles-label{color:#facc15}
+body.dark .ex-card-body{background:linear-gradient(180deg,#ffffff,#eef2fd)}
+

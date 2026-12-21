@@ -981,3 +981,19 @@ a.smap-card:hover,button.smap-card:hover{transform:translate(-2px,-3px);box-shad
 .ex-motion.n3 img{animation-name:exMotion3}
 @keyframes exMotion3{0%{opacity:0}8%{opacity:1}30%{opacity:1}40%{opacity:0}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.ex-motion img{animation:none}.ex-motion img:first-child{opacity:1}}
+
+/* Update 30: Sentinel hero stage */
+.sentinel-stage{position:relative;margin:0;background:#050505;border:3px solid #111827;border-radius:26px;overflow:hidden;box-shadow:8px 8px 0 #111827,0 0 44px rgba(250,204,21,.45);animation:sentinelGlow 3.2s ease-in-out infinite alternate}
+.sentinel-title{padding:18px 16px 6px;text-align:center;color:#facc15;font-size:clamp(1.9rem,8vw,3rem);font-weight:900;letter-spacing:.04em;line-height:1;background:linear-gradient(180deg,#000,#0a0a0a)}
+.sentinel-title span{color:#fff}
+.sentinel-title small{display:block;margin-top:7px;color:#e5e7eb;font-size:.72rem;font-weight:800;letter-spacing:.34em}
+.sentinel-stage img{display:block;width:100%;aspect-ratio:7/10;object-fit:cover;object-position:50% 100%;animation:sentinelZoom 9s ease-in-out infinite alternate}
+.sentinel-scan{position:absolute;left:0;right:0;top:12%;height:3px;background:linear-gradient(90deg,transparent,rgba(250,204,21,.95),transparent);box-shadow:0 0 18px rgba(250,204,21,.9);pointer-events:none;animation:sentinelScan 4.5s ease-in-out infinite alternate}
+.sentinel-status{position:absolute;right:14px;bottom:52px;display:flex;align-items:center;gap:7px;background:rgba(0,0,0,.72);color:#fde68a;border:1px solid rgba(250,204,21,.7);border-radius:999px;padding:6px 11px;font-size:.68rem;font-weight:900;letter-spacing:.14em}
+.sentinel-status i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80;animation:sentinelBlink 1.4s ease-in-out infinite alternate}
+.sentinel-stage figcaption{padding:12px 16px;text-align:center;color:#111827;background:#facc15;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+@keyframes sentinelGlow{from{box-shadow:8px 8px 0 #111827,0 0 26px rgba(250,204,21,.35)}to{box-shadow:8px 8px 0 #111827,0 0 58px rgba(250,204,21,.65)}}
+@keyframes sentinelZoom{from{transform:scale(1)}to{transform:scale(1.045)}}
+@keyframes sentinelScan{from{top:14%}to{top:86%}}
+@keyframes sentinelBlink{from{opacity:.45}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.sentinel-stage,.sentinel-stage img,.sentinel-scan,.sentinel-status i{animation:none!important}}

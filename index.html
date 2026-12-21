@@ -943,10 +943,12 @@
   var input=document.getElementById('sentinelChatInput');
   var chipsBox=document.getElementById('scChips');
   var opened=false, lang='en';
+  var AI_URL='https://sentinel-coach.debasreeghosh78.workers.dev';
+  var aiHistory=[];
   var YT='https://www.youtube.com/@Reps-Sentinel';
   var UI={
    en:{sub:'Fitness, nutrition and website guide',ph:'Ask anything... protein, calorie, program',note:'General fitness info. For illness or medicine, ask a doctor.',
-       welcome:'Hello! I am Sentinel Coach.\nNow with 50 fitness answers: muscle, fat loss, cardio, recovery and nutrition. Ask me anything, or tap a button below.',
+       welcome:'Hello! I am Sentinel Coach.\nI am now a real AI coach. Ask me anything about muscle, fat loss, cardio, recovery or nutrition, in English, Bangla or Hindi.',
        fallback:'I do not understand that yet. Try asking about progressive overload, belly fat, cardio, soreness, protein, creatine or supplements. For bigger doubts, comment on a YouTube video.',
        chips:[['Progressive overload?','What is progressive overload?'],['Lose belly fat?','How do I lose belly fat?'],['Cardio before/after?','Cardio before or after weights?'],['Not sore, still worked?','If I am not sore, did my workout still work?'],['Supplements','Show me the supplements guides'],['Latest video','What is the latest video?']]},
    bn:{sub:'ফিটনেস, নিউট্রিশন আর ওয়েবসাইট গাইড',ph:'প্রশ্ন লেখো... প্রোটিন, ক্যালোরি, প্রোগ্রাম',note:'সাধারণ ফিটনেস তথ্য। রোগ বা ওষুধ নিয়ে ডাক্তারের পরামর্শ নাও।',
@@ -1100,11 +1102,27 @@
     var typing=document.createElement('div');
     typing.className='sc-msg bot sc-typing';typing.textContent='...';
     msgs.appendChild(typing);scrollToMsg();
-    setTimeout(function(){
+    function ruleReply(){
       typing.remove();
       if(best)addMsg(best.a[lang],'bot',best.l);
       else addMsg(UI[lang].fallback,'bot',[['Website guide','#how'],['YouTube channel',YT]]);
-    },550);
+    }
+    if(AI_URL.indexOf('https://')!==0){setTimeout(ruleReply,550);return;}
+    var ctrl=('AbortController' in window)?new AbortController():null;
+    var timer=ctrl?setTimeout(function(){ctrl.abort();},25000):null;
+    fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({message:q,lang:lang,history:aiHistory.slice(-8)}),
+      signal:ctrl?ctrl.signal:undefined})
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+    .then(function(data){
+      if(timer)clearTimeout(timer);
+      if(!data||!data.reply)throw new Error('empty');
+      typing.remove();
+      addMsg(data.reply,'bot',best?best.l:null);
+      aiHistory.push({role:'user',text:q});
+      aiHistory.push({role:'model',text:data.reply});
+    })
+    .catch(function(){if(timer)clearTimeout(timer);ruleReply();});
   }
   function ask(q){
     var d=detect(q);

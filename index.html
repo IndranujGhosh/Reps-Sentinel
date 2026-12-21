@@ -948,7 +948,7 @@
       <button type="button" id="scClearChat">Clear chat</button>
       <button type="button" id="scClearMemory">Clear memory</button>
     </div>
-    <small>Memory and chat history save on this device only.</small>
+    <small id="scSyncNote">Sign in with Google to save memory and chat history in the cloud, on every device. Without sign-in, it stays on this device only.</small>
   </div>
   <div id="sentinelChatMsgs"></div>
   <div class="sc-chips" id="scChips"></div>
@@ -978,8 +978,8 @@
   function trackEvent(name){try{if(window.gtag)gtag('event',name);}catch(e){}}
   var YT='https://www.youtube.com/@Reps-Sentinel';
   var UI={
-   en:{sub:'Fitness, nutrition and website guide',ph:'Ask anything... protein, calorie, program',note:'Chat and memory save on this device only. General fitness info, for illness or medicine ask a doctor.',
-       welcome:'Hello! I am Sentinel Coach.\nI am now a real AI coach with memory on this device. Tell me your name, weight and goal once, I will remember. Ask me anything in English, Bangla or Hindi.',
+   en:{sub:'Fitness, nutrition and website guide',ph:'Ask anything... protein, calorie, program',note:'Sign in with Google to sync memory and chat on every device. General fitness info, for illness or medicine ask a doctor.',
+       welcome:'Hello! I am Sentinel Coach.\nI am now a real AI coach with memory. Sign in with Google and I will remember you on every device. Tell me your name, weight and goal once, I will remember. Ask me anything in English, Bangla or Hindi.',
        fallback:'I do not understand that yet. Try asking about progressive overload, belly fat, cardio, soreness, protein, creatine or supplements. For bigger doubts, comment on a YouTube video.',
        chips:[['Progressive overload?','What is progressive overload?'],['Lose belly fat?','How do I lose belly fat?'],['Cardio before/after?','Cardio before or after weights?'],['Not sore, still worked?','If I am not sore, did my workout still work?'],['Supplements','Show me the supplements guides'],['Latest video','What is the latest video?']]},
    bn:{sub:'ফিটনেস, নিউট্রিশন আর ওয়েবসাইট গাইড',ph:'প্রশ্ন লেখো... প্রোটিন, ক্যালোরি, প্রোগ্রাম',note:'সাধারণ ফিটনেস তথ্য। রোগ বা ওষুধ নিয়ে ডাক্তারের পরামর্শ নাও।',
@@ -1085,6 +1085,7 @@
       chatLog.push({who:who,text:text,t:Date.now()});
       if(chatLog.length>120)chatLog=chatLog.slice(-120);
       saveJSON(LS_CHAT,chatLog);
+      if(window.__rsCloudMsg)window.__rsCloudMsg(who,text);
     }
     var d=document.createElement('div');
     d.className='sc-msg '+who; d.textContent=text; msgs.appendChild(d);
@@ -1121,7 +1122,7 @@
   function memoryContext(){
     var lines=profileLines();
     if(!lines.length)return '';
-    return '[Saved profile memory of this user on this device: '+lines.join('; ')+'. Use it to personalize the answer. Do not repeat it unless relevant.]\n\nUser message: ';
+    return '[Saved profile memory of this user: '+lines.join('; ')+'. Use it to personalize the answer. Do not repeat it unless relevant.]\n\nUser message: ';
   }
   function extractMemory(q){
     var s=' '+q.toLowerCase()+' ';
@@ -1134,7 +1135,7 @@
       if(profile.notes.indexOf(note)===-1){profile.notes.push(note);profile.notes=profile.notes.slice(-10);changed.push('Note saved');}
     }
     var personal=/(amar|ami|my|i am|i'm|mone rakho|remember)/.test(s);
-    if(!personal){if(changed.length){saveJSON(LS_MEM,profile);renderMemory();}return changed;}
+    if(!personal){if(changed.length){saveJSON(LS_MEM,profile);renderMemory();if(window.__rsCloudProfile)window.__rsCloudProfile(profile);}return changed;}
     var m=q.match(/(?:amar naam|amar nam|my name is|naam|name is)\s+([A-Za-z]{2,20})/i);
     if(m&&!/^(beginner|advanced|intermediate)$/i.test(m[1]))set('name','Name',m[1].charAt(0).toUpperCase()+m[1].slice(1).toLowerCase());
     m=s.match(/(\d{2,3}(?:\.\d+)?)\s*(?:kg|kgs|kilo)/);
@@ -1158,7 +1159,7 @@
     if(m)set('days','Training days',m[1]+' days/week');
     var pain=s.match(/(knee|shoulder|back|elbow|wrist|ankle|hatu|kandh|komor)\s*(?:te\s*)?(pain|betha|injury)/);
     if(pain)set('pain','Pain or injury',pain[1]+' '+pain[2]);
-    if(changed.length){saveJSON(LS_MEM,profile);renderMemory();}
+    if(changed.length){saveJSON(LS_MEM,profile);renderMemory();if(window.__rsCloudProfile)window.__rsCloudProfile(profile);}
     return changed;
   }
   function detect(q){
@@ -1241,7 +1242,7 @@
       renderMemory();
       if(chatLog.length){
         chatLog.forEach(function(m){addMsg(m.text,m.who,null,false);});
-        addMsg('Welcome back'+(profile.name?', '+profile.name:'')+'! Tomar ager chat ar memory ei device theke restore hoyeche.','bot',null,false);
+        addMsg('Welcome back'+(profile.name?', '+profile.name:'')+'! Tomar ager chat ar memory restore hoyeche.','bot',null,false);
       }else{
         addMsg(UI[lang].welcome,'bot',null,false);
       }
@@ -1258,15 +1259,22 @@
   if(memBtn&&memPanel)memBtn.onclick=function(){renderMemory();memPanel.hidden=!memPanel.hidden;};
   var clearChatBtn=document.getElementById('scClearChat');
   if(clearChatBtn)clearChatBtn.onclick=function(){
-    if(!confirm('Clear all chat history on this device?'))return;
-    chatLog=[];aiHistory=[];saveJSON(LS_CHAT,chatLog);msgs.innerHTML='';
+    if(!confirm('Clear all chat history? Login thakle cloud thekeo clear hobe.'))return;
+    chatLog=[];aiHistory=[];saveJSON(LS_CHAT,chatLog);if(window.__rsCloudClearChat)window.__rsCloudClearChat();msgs.innerHTML='';
     addMsg(UI[lang].welcome,'bot',null,false);
   };
   var clearMemBtn=document.getElementById('scClearMemory');
   if(clearMemBtn)clearMemBtn.onclick=function(){
-    if(!confirm('Clear saved memory on this device?'))return;
-    profile={};saveJSON(LS_MEM,profile);renderMemory();
+    if(!confirm('Clear saved memory? Login thakle cloud thekeo clear hobe.'))return;
+    profile={};saveJSON(LS_MEM,profile);renderMemory();if(window.__rsCloudProfile)window.__rsCloudProfile(profile);
     addMsg('Memory clear kore diyechi. Notun kore naam, weight, goal bolle abar mone rakhbo.','bot',null,false);
+  };
+  window.__rsCoach={
+    getProfile:function(){return profile;},
+    setProfile:function(p){profile=p||{};saveJSON(LS_MEM,profile);renderMemory();},
+    getChat:function(){return chatLog;},
+    setChat:function(c){chatLog=c||[];aiHistory=chatLog.slice(-16).map(function(m){return {role:m.who==='user'?'user':'model',text:m.text};});saveJSON(LS_CHAT,chatLog);if(opened){msgs.innerHTML='';chatLog.forEach(function(m){addMsg(m.text,m.who,null,false);});}},
+    getLang:function(){return lang;}
   };
   renderMemory();
   var savedLang='en';try{savedLang=localStorage.getItem(LS_LANG)||'en';}catch(e){}
@@ -1483,5 +1491,298 @@ opts('exMuscleOpts',muscles,muscle,function(v){muscle=v});opts('exEquipOpts',equ
 render();
 })();
 </script>
+
+<!-- REPS SENTINEL Update 35: Google login, cloud memory, Admin mode -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+(function(){
+  var firebaseConfig = {
+    apiKey: "AIzaSyD2vPIDGCc3h5hYT05cV1G_dXCab8JrcRE",
+    authDomain: "reps-sentinel.firebaseapp.com",
+    projectId: "reps-sentinel",
+    storageBucket: "reps-sentinel.firebasestorage.app",
+    messagingSenderId: "757027885001",
+    appId: "1:757027885001:web:d90de91c750a92f7a16218"
+  };
+  var ADMIN_EMAIL='debasreeghosh78@gmail.com';
+  if(!window.firebase)return;
+  firebase.initializeApp(firebaseConfig);
+  var auth=firebase.auth();
+  var db=firebase.firestore();
+  var user=null, loggingOut=false, profileTimer=null;
+
+  function el(tag,cls,html){var d=document.createElement(tag);if(cls)d.className=cls;if(html!=null)d.innerHTML=html;return d;}
+  function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+  function toast(msg){
+    var t=document.getElementById('rsToast');
+    if(!t){t=el('div','rs-toast');t.id='rsToast';document.body.appendChild(t);}
+    t.textContent=msg;t.classList.add('rs-toast-on');
+    clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('rs-toast-on');},3600);
+  }
+
+  /* Header login button */
+  var actions=document.querySelector('.header-actions');
+  var authBtn=el('button','rs-auth-btn','<span class="rs-g">G</span><span class="rs-auth-label">Login</span>');
+  authBtn.type='button';authBtn.id='rsAuthBtn';
+  authBtn.setAttribute('aria-label','Sign in with Google');
+  if(actions)actions.insertBefore(authBtn,actions.firstChild);
+
+  /* Account + Admin modal */
+  var modal=el('div','rs-modal');
+  modal.id='rsAccountModal';modal.hidden=true;
+  modal.innerHTML='<div class="rs-modal-card" role="dialog" aria-label="Account">'
+    +'<button type="button" class="rs-modal-x" id="rsModalX" aria-label="Close">&times;</button>'
+    +'<div id="rsAccountBody"></div></div>';
+  document.body.appendChild(modal);
+  modal.addEventListener('click',function(e){if(e.target===modal)modal.hidden=true;});
+  document.getElementById('rsModalX').onclick=function(){modal.hidden=true;};
+
+  /* Login row inside chat memory panel */
+  var memPanel=document.getElementById('scMemoryPanel');
+  var syncRow=null;
+  if(memPanel){
+    syncRow=el('div','rs-sync-row');
+    var note=document.getElementById('scSyncNote');
+    if(note)memPanel.insertBefore(syncRow,note);else memPanel.appendChild(syncRow);
+  }
+
+  function isAdmin(){return !!(user&&user.email===ADMIN_EMAIL);}
+  function firstName(){return user&&user.displayName?user.displayName.split(' ')[0]:'Account';}
+
+  function renderAuth(){
+    if(user){
+      authBtn.innerHTML=(user.photoURL?'<img class="rs-avatar" src="'+esc(user.photoURL)+'" alt="">':'<span class="rs-g">G</span>')
+        +'<span class="rs-auth-label">'+esc(firstName())+'</span>';
+      authBtn.setAttribute('aria-label','Open account');
+    }else{
+      authBtn.innerHTML='<span class="rs-g">G</span><span class="rs-auth-label">Login</span>';
+      authBtn.setAttribute('aria-label','Sign in with Google');
+    }
+    if(syncRow){
+      if(user){
+        syncRow.innerHTML='<span class="rs-sync-on">&#9729; Cloud sync ON: '+esc(user.email||'')+'</span>';
+      }else{
+        syncRow.innerHTML='';
+        var b=el('button','rs-sync-login','<span class="rs-g">G</span> Google diye login koro, cloud sync on hobe');
+        b.type='button';b.onclick=signIn;
+        syncRow.appendChild(b);
+      }
+    }
+  }
+
+  function signIn(){
+    var provider=new firebase.auth.GoogleAuthProvider();
+    auth.signInWithPopup(provider).catch(function(err){
+      if(err&&(err.code==='auth/popup-blocked'||err.code==='auth/cancelled-popup-request'||err.code==='auth/operation-not-supported-in-this-environment')){
+        auth.signInWithRedirect(provider);
+      }else if(err&&err.code!=='auth/popup-closed-by-user'){
+        toast('Login hoyni: '+(err.message||err.code||'try again'));
+      }
+    });
+  }
+  auth.getRedirectResult().catch(function(){});
+
+  function openAccount(){
+    var body=document.getElementById('rsAccountBody');
+    if(!user){signIn();return;}
+    body.innerHTML='<p class="rs-eyebrow">SENTINEL ACCOUNT</p>'
+      +'<div class="rs-account-head">'
+      +(user.photoURL?'<img class="rs-account-avatar" src="'+esc(user.photoURL)+'" alt="">':'')
+      +'<div><strong>'+esc(user.displayName||'Sentinel User')+'</strong><span>'+esc(user.email||'')+'</span></div></div>'
+      +'<p class="rs-sync-line">&#9729; Cloud sync ON. Memory ar chat history sob device e pabe.</p>'
+      +(isAdmin()?'<button type="button" class="rs-admin-open" id="rsAdminOpen">&#128737; Admin Panel kholo</button>':'')
+      +'<button type="button" class="rs-logout" id="rsLogout">Logout</button>'
+      +'<small class="rs-account-small">Logout korle ei device theke chat ar memory clear hoye jabe, cloud e safe thakbe. Abar login korlei fire asbe.</small>';
+    modal.hidden=false;
+    var ab=document.getElementById('rsAdminOpen');
+    if(ab)ab.onclick=openAdmin;
+    document.getElementById('rsLogout').onclick=function(){
+      loggingOut=true;
+      auth.signOut().then(function(){
+        modal.hidden=true;
+        toast('Logout hoyeche. Cloud e memory safe ache.');
+      });
+    };
+  }
+  authBtn.onclick=openAccount;
+
+  function usage(type){
+    if(!user)return;
+    db.collection('usage').add({
+      uid:user.uid,type:type,day:today(),t:Date.now(),
+      lang:(window.__rsCoach?window.__rsCoach.getLang():'en')
+    }).catch(function(){});
+  }
+
+  /* Cloud sync hooks called from chatbot */
+  window.__rsCloudMsg=function(who,text){
+    if(!user)return;
+    db.collection('users').doc(user.uid).collection('messages').add({
+      role:who==='user'?'user':'model',text:String(text).slice(0,3900),t:Date.now()
+    }).catch(function(){});
+    if(who==='user'){
+      usage('question');
+      db.collection('userMeta').doc(user.uid).set({
+        questionCount:firebase.firestore.FieldValue.increment(1),
+        lastSeen:Date.now()
+      },{merge:true}).catch(function(){});
+    }
+  };
+  window.__rsCloudProfile=function(profile){
+    if(!user)return;
+    clearTimeout(profileTimer);
+    profileTimer=setTimeout(function(){
+      if(!user)return;
+      db.collection('users').doc(user.uid).set({
+        profile:profile||{},profileUpdatedAt:Date.now()
+      },{merge:true}).catch(function(){});
+    },600);
+  };
+  window.__rsCloudClearChat=function(){
+    if(!user)return;
+    var ref=db.collection('users').doc(user.uid);
+    ref.set({chatClearedAt:Date.now()},{merge:true}).catch(function(){});
+    ref.collection('messages').limit(500).get().then(function(snap){
+      var batch=db.batch();
+      snap.forEach(function(d){batch.delete(d.ref);});
+      return batch.commit();
+    }).catch(function(){});
+  };
+
+  var chatBtn=document.getElementById('sentinelChatBtn');
+  if(chatBtn)chatBtn.addEventListener('click',function(){
+    if(user&&!sessionStorage.getItem('rs_chat_open_logged')){
+      sessionStorage.setItem('rs_chat_open_logged','1');
+      usage('chat_open');
+    }
+  });
+
+  function syncFromCloud(u){
+    var coach=window.__rsCoach;
+    var userRef=db.collection('users').doc(u.uid);
+    var metaRef=db.collection('userMeta').doc(u.uid);
+    metaRef.get().then(function(snap){
+      var data={name:u.displayName||'',email:u.email||'',photo:u.photoURL||'',lastSeen:Date.now()};
+      if(!snap.exists){data.createdAt=Date.now();data.questionCount=0;}
+      return metaRef.set(data,{merge:true});
+    }).catch(function(){});
+    if(!sessionStorage.getItem('rs_login_logged_'+u.uid)){
+      sessionStorage.setItem('rs_login_logged_'+u.uid,'1');
+      usage('login');
+    }
+    userRef.get().then(function(snap){
+      var cloud=snap.exists?snap.data():null;
+      if(coach){
+        if(cloud&&cloud.profile){
+          coach.setProfile(cloud.profile);
+        }else{
+          var local=coach.getProfile()||{};
+          if(Object.keys(local).length){
+            userRef.set({profile:local,profileUpdatedAt:Date.now()},{merge:true}).catch(function(){});
+          }
+        }
+      }
+      var clearedAt=(cloud&&cloud.chatClearedAt)||0;
+      return userRef.collection('messages').orderBy('t').limitToLast(120).get()
+        .then(function(msnap){
+          if(!coach)return;
+          var cloudMsgs=[];
+          msnap.forEach(function(d){
+            var m=d.data();
+            cloudMsgs.push({who:m.role==='user'?'user':'bot',text:m.text,t:m.t||0});
+          });
+          var seen={};
+          cloudMsgs.forEach(function(m){seen[m.t+'|'+m.who+'|'+m.text]=1;});
+          var localOnly=(coach.getChat()||[]).filter(function(m){
+            return (m.t||0)>clearedAt&&!seen[m.t+'|'+m.who+'|'+m.text];
+          });
+          localOnly.forEach(function(m){
+            userRef.collection('messages').add({
+              role:m.who==='user'?'user':'model',
+              text:String(m.text).slice(0,3900),t:m.t||Date.now()
+            }).catch(function(){});
+          });
+          var merged=cloudMsgs.concat(localOnly)
+            .sort(function(a,b){return (a.t||0)-(b.t||0);}).slice(-120);
+          coach.setChat(merged);
+        });
+    }).then(function(){
+      toast('Welcome, '+firstName()+'! Cloud sync on hoyeche.');
+    }).catch(function(){
+      toast('Login hoyeche, kintu cloud sync e problem. Internet check kore refresh koro.');
+    });
+  }
+
+  auth.onAuthStateChanged(function(u){
+    var was=user;
+    user=u;
+    renderAuth();
+    if(u){
+      syncFromCloud(u);
+    }else if(was&&loggingOut){
+      loggingOut=false;
+      if(window.__rsCoach){window.__rsCoach.setChat([]);window.__rsCoach.setProfile({});}
+    }
+  });
+
+  /* Admin panel: counts only, no private chat or memory */
+  function countOf(query){
+    if(query.count){
+      return query.count().get().then(function(s){return s.data().count;})
+        .catch(function(){return query.get().then(function(s){return s.size;});});
+    }
+    return query.get().then(function(s){return s.size;});
+  }
+  function openAdmin(){
+    if(!isAdmin())return;
+    var body=document.getElementById('rsAccountBody');
+    body.innerHTML='<p class="rs-eyebrow">ADMIN MODE</p><h3 class="rs-admin-title">REPS SENTINEL Admin</h3>'
+      +'<p class="rs-sync-line">Ekhane sudhu count ar user list dekhabe. Karo private chat ba memory ekhane pora jabe na.</p>'
+      +'<div class="rs-admin-grid" id="rsAdminGrid"><div class="rs-admin-card"><strong>...</strong><span>Loading</span></div></div>'
+      +'<h4 class="rs-admin-sub">Recent users</h4><div id="rsAdminUsers" class="rs-admin-users">Loading...</div>'
+      +'<div class="rs-admin-links">'
+      +'<a href="https://analytics.google.com/" target="_blank" rel="noopener">Google Analytics</a>'
+      +'<a href="https://console.firebase.google.com/project/reps-sentinel/overview" target="_blank" rel="noopener">Firebase Console</a>'
+      +'<a href="https://www.youtube.com/@Reps-Sentinel" target="_blank" rel="noopener">YouTube Channel</a></div>'
+      +'<button type="button" class="rs-logout" id="rsAdminBack">Back</button>';
+    modal.hidden=false;
+    document.getElementById('rsAdminBack').onclick=openAccount;
+    var usageCol=db.collection('usage');
+    Promise.all([
+      countOf(db.collection('userMeta')),
+      countOf(usageCol.where('type','==','question')),
+      countOf(usageCol.where('type','==','question').where('day','==',today())),
+      countOf(usageCol.where('type','==','login')),
+      countOf(usageCol.where('type','==','chat_open'))
+    ]).then(function(n){
+      var cards=[['Total users',n[0]],['Total questions',n[1]],['Questions today',n[2]],['Total logins',n[3]],['Chat opens',n[4]]];
+      document.getElementById('rsAdminGrid').innerHTML=cards.map(function(c){
+        return '<div class="rs-admin-card"><strong>'+c[1]+'</strong><span>'+c[0]+'</span></div>';
+      }).join('');
+    }).catch(function(){
+      document.getElementById('rsAdminGrid').innerHTML='<div class="rs-admin-card"><strong>!</strong><span>Count load hoyni, refresh kore abar kholo</span></div>';
+    });
+    db.collection('userMeta').orderBy('lastSeen','desc').limit(20).get().then(function(snap){
+      if(snap.empty){document.getElementById('rsAdminUsers').textContent='Ekhono keu login koreni.';return;}
+      var rows='';
+      snap.forEach(function(d){
+        var m=d.data();
+        var when=m.lastSeen?new Date(m.lastSeen).toLocaleDateString():'';
+        rows+='<div class="rs-admin-user"><div><strong>'+esc(m.name||'User')+'</strong><span>'+esc(m.email||'')+'</span></div>'
+          +'<div class="rs-admin-user-meta"><b>'+(m.questionCount||0)+' Q</b><span>'+esc(when)+'</span></div></div>';
+      });
+      document.getElementById('rsAdminUsers').innerHTML=rows;
+    }).catch(function(){
+      document.getElementById('rsAdminUsers').textContent='User list load hoyni.';
+    });
+  }
+
+  renderAuth();
+})();
+</script>
+
 </body>
 </html>

@@ -1007,3 +1007,43 @@ a.smap-card:hover,button.smap-card:hover{transform:translate(-2px,-3px);box-shad
 .sc-mem-actions button{flex:1;background:#111827;color:#facc15;border:2px solid #111827;border-radius:999px;padding:8px;font-weight:700;cursor:pointer}
 #scClearMemory{background:#fff;color:#111827}
 #scMemoryPanel small{color:#475569}
+
+/* Update 35: Google login, cloud sync, Admin mode */
+.rs-auth-btn{display:flex;align-items:center;gap:7px;background:#facc15;color:#111827;border:3px solid #111827;border-radius:999px;padding:6px 13px 6px 8px;font-weight:900;font-size:14px;cursor:pointer;box-shadow:3px 3px 0 #111827;transition:transform .15s ease}
+.rs-auth-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #111827}
+.rs-g{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#fff;color:#111827;border:2px solid #111827;font-weight:900;font-size:13px;flex:0 0 auto}
+.rs-avatar{width:24px;height:24px;border-radius:50%;border:2px solid #111827;object-fit:cover}
+@media (max-width:520px){.rs-auth-label{display:none}.rs-auth-btn{padding:6px 8px}}
+.rs-toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,16px);background:#111827;color:#facc15;border:3px solid #facc15;border-radius:14px;padding:11px 16px;font-weight:800;font-size:14px;z-index:9999;opacity:0;pointer-events:none;transition:all .25s ease;max-width:90vw;text-align:center;box-shadow:5px 5px 0 rgba(17,24,39,.45)}
+.rs-toast-on{opacity:1;transform:translate(-50%,0)}
+.rs-sync-row{margin:10px 0 6px}
+.rs-sync-login{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#facc15;color:#111827;border:2px solid #111827;border-radius:999px;padding:9px;font-weight:900;cursor:pointer}
+.rs-sync-on{display:block;background:#dcfce7;border:2px solid #111827;border-radius:12px;padding:8px 11px;font-weight:800;font-size:13px;word-break:break-all}
+.rs-modal{position:fixed;inset:0;background:rgba(17,24,39,.62);z-index:9998;display:flex;align-items:flex-end;justify-content:center;padding:14px}
+.rs-modal[hidden]{display:none}
+.rs-modal-card{position:relative;background:#fff;color:#111827;border:3px solid #111827;border-radius:22px;box-shadow:7px 7px 0 #111827;width:100%;max-width:460px;max-height:88vh;overflow:auto;padding:22px}
+.rs-modal-x{position:absolute;top:10px;right:12px;background:#facc15;border:2px solid #111827;border-radius:50%;width:34px;height:34px;font-size:20px;font-weight:900;cursor:pointer;line-height:1}
+.rs-eyebrow{letter-spacing:.14em;font-weight:900;font-size:12px;color:#b45309;margin:0 0 10px}
+.rs-account-head{display:flex;align-items:center;gap:13px}
+.rs-account-head strong{display:block;font-size:20px}
+.rs-account-head span{color:#475569;word-break:break-all}
+.rs-account-avatar{width:56px;height:56px;border-radius:50%;border:3px solid #111827;object-fit:cover}
+.rs-sync-line{background:#dce5fc;border:2px solid #111827;border-radius:12px;padding:10px 12px;font-weight:700;line-height:1.45}
+.rs-admin-open{display:block;width:100%;background:#111827;color:#facc15;border:3px solid #111827;border-radius:999px;padding:12px;font-weight:900;font-size:16px;cursor:pointer;margin:12px 0 10px;box-shadow:4px 4px 0 rgba(17,24,39,.35)}
+.rs-logout{display:block;width:100%;background:#fff;color:#111827;border:3px solid #111827;border-radius:999px;padding:11px;font-weight:900;cursor:pointer;margin-top:10px}
+.rs-account-small{display:block;color:#475569;margin-top:10px;line-height:1.45}
+.rs-admin-title{margin:0 0 8px;font-size:24px}
+.rs-admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin:14px 0}
+.rs-admin-card{background:#facc15;border:3px solid #111827;border-radius:16px;padding:13px;box-shadow:4px 4px 0 #111827}
+.rs-admin-card strong{display:block;font-size:28px;line-height:1}
+.rs-admin-card span{font-weight:800;font-size:13px}
+.rs-admin-sub{margin:16px 0 8px}
+.rs-admin-users{display:grid;gap:8px}
+.rs-admin-user{display:flex;justify-content:space-between;gap:10px;background:#f8fafc;border:2px solid #111827;border-radius:13px;padding:9px 11px}
+.rs-admin-user strong{display:block}
+.rs-admin-user span{color:#475569;font-size:13px;word-break:break-all}
+.rs-admin-user-meta{text-align:right;flex:0 0 auto}
+.rs-admin-user-meta b{display:block}
+.rs-admin-links{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.rs-admin-links a{background:#111827;color:#fff;border-radius:999px;padding:8px 13px;font-weight:800;text-decoration:none;font-size:13px}
+

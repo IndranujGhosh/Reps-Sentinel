@@ -927,7 +927,6 @@
 <!-- REPS SENTINEL chatbot -->
 <button id="sentinelChatBtn" aria-label="Open Sentinel Coach chatbot">
   <img src="images/logo.png" alt="">
-  <span class="sc-badge">1</span>
 </button>
 <div id="sentinelChat" role="dialog" aria-label="Sentinel Coach chatbot" aria-hidden="true">
   <div class="sc-head">
@@ -939,7 +938,7 @@
       <button data-lang="hi">हिं</button>
     </div>
     <button id="scMemoryBtn" aria-label="Saved memory" title="Saved memory">&#129504;</button>
-    <button id="sentinelChatClose" aria-label="Close chatbot">&times;</button>
+    <button id="sentinelChatClose" aria-label="Back to website">&#8592; Back</button>
   </div>
   <div id="scMemoryPanel" hidden>
     <strong>&#129504; Saved Memory</strong>
@@ -948,7 +947,7 @@
       <button type="button" id="scClearChat">Clear chat</button>
       <button type="button" id="scClearMemory">Clear memory</button>
     </div>
-    <small id="scSyncNote">Sign in with Google to save memory and chat history in the cloud, on every device. Without sign-in, it stays on this device only.</small>
+    <small id="scSyncNote">Memory and chat history are saved in the cloud and follow you on every device.</small>
   </div>
   <div id="sentinelChatMsgs"></div>
   <div class="sc-chips" id="scChips"></div>
@@ -978,8 +977,8 @@
   function trackEvent(name){try{if(window.gtag)gtag('event',name);}catch(e){}}
   var YT='https://www.youtube.com/@Reps-Sentinel';
   var UI={
-   en:{sub:'Fitness, nutrition and website guide',ph:'Ask anything... protein, calorie, program',note:'Sign in with Google to sync memory and chat on every device. General fitness info, for illness or medicine ask a doctor.',
-       welcome:'Hello! I am Sentinel Coach.\nI am now a real AI coach with memory. Sign in with Google and I will remember you on every device. Tell me your name, weight and goal once, I will remember. Ask me anything in English, Bangla or Hindi.',
+   en:{sub:'Fitness, nutrition and website guide',ph:'Ask anything... protein, calorie, program',note:'Memory and chat sync across every device. General fitness info, for illness or medicine ask a doctor.',
+       welcome:'Hello! I am Sentinel Coach.\nI am now a real AI coach with memory. I remember your name, weight and goal on every device. Tell me your name, weight and goal once, I will remember. Ask me anything in English, Bangla or Hindi.',
        fallback:'I do not understand that yet. Try asking about progressive overload, belly fat, cardio, soreness, protein, creatine or supplements. For bigger doubts, comment on a YouTube video.',
        chips:[['Progressive overload?','What is progressive overload?'],['Lose belly fat?','How do I lose belly fat?'],['Cardio before/after?','Cardio before or after weights?'],['Not sore, still worked?','If I am not sore, did my workout still work?'],['Supplements','Show me the supplements guides'],['Latest video','What is the latest video?']]},
    bn:{sub:'ফিটনেস, নিউট্রিশন আর ওয়েবসাইট গাইড',ph:'প্রশ্ন লেখো... প্রোটিন, ক্যালোরি, প্রোগ্রাম',note:'সাধারণ ফিটনেস তথ্য। রোগ বা ওষুধ নিয়ে ডাক্তারের পরামর্শ নাও।',
@@ -1047,10 +1046,10 @@
    {k:["supplements guide", "supplement guide", "evidence before hype", "supplements section", "supplement section", "সাপ্লিমেন্ট গাইড", "সাপ্লিমেন্ট সেকশন", "सप्लीमेंट गाइड", "सप्लीमेंट सेक्शन"],a:{en:"New: Learn menu te Supplements section is live.\nEvidence Before Hype: two full guides with posters.\n1. Is Creatine Bad For You? (12 min read)\n2. When To Take Whey Protein (10 min read)\nTap below, I will open it for you.",bn:"নতুন: Learn মেনুতে Supplements সেকশন লাইভ।\nEvidence Before Hype: পোস্টারসহ দুটো ফুল গাইড।\n1. Is Creatine Bad For You? (12 min read)\n2. When To Take Whey Protein (10 min read)\nনিচে ট্যাপ করো, আমি খুলে দিচ্ছি।",hi:"नया: Learn मेनू में Supplements सेक्शन लाइव है।\nEvidence Before Hype: पोस्टर के साथ दो फुल गाइड।\n1. Is Creatine Bad For You? (12 min read)\n2. When To Take Whey Protein (10 min read)\nनीचे टैप करो, मैं खोल देता हूँ।"},l:[["Open Supplements", "learn:supplements"], ["Creatine guide", "article:creatine"], ["Whey guide", "article:whey"]]},
    {k:["hair loss", "chul pore", "chul pora", "kidney", "creatine dose", "creatine safe", "চুল পড়ে", "চুল পড়া", "কিডনি", "बाल झड़", "किडनी"],a:{en:"Short answer from our full creatine guide:\nHair loss: a 2025 trial measured hair directly and found no difference from placebo at 5g daily.\nKidney: in healthy adults, recommended doses show no kidney damage. Creatinine in blood tests can rise without harm, tell your doctor you take creatine.\nDose: 3-5g monohydrate daily, loading optional.\nRead the full 12 minute guide below.",bn:"আমাদের ফুল ক্রিয়েটিন গাইড থেকে সংক্ষেপে:\nচুল পড়া: 2025 সালের ট্রায়ালে সরাসরি চুল মেপে দেখা গেছে, প্রতিদিন 5g এ প্লাসিবোর সঙ্গে কোনো পার্থক্য নেই।\nকিডনি: সুস্থ প্রাপ্তবয়স্কদের ক্ষেত্রে ঠিক ডোজে কিডনির ক্ষতির প্রমাণ নেই। ব্লাড টেস্টে ক্রিয়েটিনিন বাড়তে পারে ক্ষতি ছাড়াই, ডাক্তারকে জানিয়ে দিও।\nডোজ: প্রতিদিন 3-5g মনোহাইড্রেট, লোডিং বাধ্যতামূলক নয়।\nনিচে ফুল 12 মিনিটের গাইডটা পড়ো।",hi:"हमारी फुल क्रिएटिन गाइड से संक्षेप में:\nबाल झड़ना: 2025 के ट्रायल में सीधे बाल मापे गए और रोज़ 5g पर प्लेसिबो से कोई फर्क नहीं मिला।\nकिडनी: स्वस्थ वयस्कों में सही डोज़ पर किडनी नुकसान का सबूत नहीं है। ब्लड टेस्ट में क्रिएटिनिन बिना नुकसान के बढ़ सकता है, डॉक्टर को बता देना।\nडोज़: रोज़ 3-5g मोनोहाइड्रेट, लोडिंग ज़रूरी नहीं।\nनीचे फुल 12 मिनट की गाइड पढ़ो।"},l:[["Read creatine guide", "article:creatine"], ["Supplements", "learn:supplements"]]},
    {k:["whey timing", "when to take whey", "whey kokhon", "whey when", "হুই কখন", "হুই প্রোটিন কখন", "व्हे कब", "व्हे प्रोटीन कब"],a:{en:"From our full whey guide:\nTotal daily protein matters more than timing.\nAim 1.6-2.2g protein per kg bodyweight, spread over 3-5 meals.\nShake within 2-3 hours after training is a good window, but no 30 minute panic.\nBefore bed, casein beats whey.\nRead the full 10 minute guide below.",bn:"আমাদের ফুল হুই গাইড থেকে:\nটাইমিংয়ের চেয়ে সারাদিনের মোট প্রোটিন বেশি গুরুত্বপূর্ণ।\nওজনের প্রতি কেজিতে 1.6-2.2g প্রোটিন, 3-5 বেলায় ভাগ করে খাও।\nট্রেনিংয়ের 2-3 ঘণ্টার মধ্যে শেক ভালো উইন্ডো, কিন্তু 30 মিনিটের আতঙ্ক নেই।\nঘুমানোর আগে হুইয়ের চেয়ে ক্যাসিন ভালো।\nনিচে ফুল 10 মিনিটের গাইডটা পড়ো।",hi:"हमारी फुल व्हे गाइड से:\nटाइमिंग से ज़्यादा पूरे दिन का कुल प्रोटीन मायने रखता है।\nवजन के प्रति किलो 1.6-2.2g प्रोटीन, 3-5 मील में बाँटकर लो।\nट्रेनिंग के 2-3 घंटे के अंदर शेक अच्छा विंडो है, लेकिन 30 मिनट की घबराहट नहीं।\nसोने से पहले व्हे से केसिन बेहतर है।\nनीचे फुल 10 मिनट की गाइड पढ़ो।"},l:[["Read whey guide", "article:whey"], ["Supplements", "learn:supplements"]]},
-   {k:["learn menu", "learn section", "training section", "exercise library", "nutrition section", "work under progress", "wip", "লার্ন", "এক্সারসাইজ লাইব্রেরি", "लर्न", "एक्सरसाइज़ लाइब्रेरी"],a:{en:"Tap Learn in the top menu. Inside are 4 sections:\nSupplements: live, full guides ready.\nExercise Library: live, 65 exercises with search and filters. Training and Nutrition: Work Under Progress.\nTap a button below to open one.",bn:"উপরে Learn বাটন আছে। ভিতরে 4টা সেকশন:\nSupplements: লাইভ, ফুল গাইড রেডি।\nExercise Library: লাইভ, সার্চ আর ফিল্টারসহ 65টা এক্সারসাইজ। Training আর Nutrition: Work Under Progress।\nনিচে ট্যাপ করে যেকোনোটা খোলো।",hi:"ऊपर Learn बटन है। अंदर 4 सेक्शन:\nSupplements: लाइव, फुल गाइड तैयार।\nExercise Library: लाइव, सर्च और फिल्टर के साथ 65 एक्सरसाइज़। Training और Nutrition: Work Under Progress।\nनीचे टैप करके कोई भी खोलो।"},l:[["Supplements", "learn:supplements"], ["Training", "learn:training"], ["Exercise Library", "learn:exercise"], ["Nutrition", "learn:nutrition"]]},
-   {k:["how it works", "exercise motion", "animation", "dips", "lateral raise", "lunge", "deadlift form", "bench press form", "মোশন", "অ্যানিমেশন", "मोशन", "एनिमेशन"],a:{en:"The How It Works section has 11 exercise motions with the Serious Sentinel character:\nCurl, Push-up, Squat, Overhead Press, Pull-up, Deadlift, Barbell Row, Bench Press, Lateral Raise, Lunge, Dips.\nTap below to watch the form.",bn:"How It Works সেকশনে সিরিয়াস Sentinel ক্যারেক্টার দিয়ে 11টা এক্সারসাইজ মোশন আছে:\nCurl, Push-up, Squat, Overhead Press, Pull-up, Deadlift, Barbell Row, Bench Press, Lateral Raise, Lunge, Dips।\nফর্ম বুঝতে নিচে ট্যাপ করে দেখো।",hi:"How It Works सेक्शन में सीरियस Sentinel कैरेक्टर के साथ 11 एक्सरसाइज़ मोशन हैं:\nCurl, Push-up, Squat, Overhead Press, Pull-up, Deadlift, Barbell Row, Bench Press, Lateral Raise, Lunge, Dips।\nफॉर्म समझने के लिए नीचे टैप करके देखो।"},l:[["How It Works", "#how"], ["Videos", "#videos"]]},
-   {k:["website map", "follow the map", "new here", "kotha theke shuru", "ওয়েবসাইট ম্যাপ", "নতুন এখানে", "वेबसाइट मैप", "नया हूँ"],a:{en:"New here? Follow the map section on the homepage, step by step.\nShort route: take the Quiz to get your program, track it in the Hub, read Supplements under Learn, and watch the Latest video.",bn:"নতুন এখানে? হোমপেজের map সেকশনটা ধাপে ধাপে ফলো করো।\nসংক্ষেপে: Quiz দিয়ে প্রোগ্রাম নাও, Hub এ ট্র্যাক করো, Learn থেকে Supplements পড়ো, Latest ভিডিও দেখো।",hi:"नए हो? होमपेज के map सेक्शन को स्टेप बाय स्टेप फॉलो करो।\nसंक्षेप में: Quiz से प्रोग्राम लो, Hub में ट्रैक करो, Learn से Supplements पढ़ो, Latest वीडियो देखो।"},l:[["Website map", "#map"], ["Quiz", "#quiz"], ["Supplements", "learn:supplements"]]},
-   {k:["dark mode", "light mode", "theme", "ডার্ক মোড", "থিম", "डार्क मोड", "थीम"],a:{en:"Tap the moon button in the top right corner to switch between dark and light theme.",bn:"উপরে ডানদিকে চাঁদের বাটন আছে, ওটা ট্যাপ করলেই dark/light থিম বদলে যাবে।",hi:"ऊपर दाईं तरफ चाँद का बटन है, उसे टैप करते ही dark/light थीम बदल जाएगी।"},l:[]},
+   {k:["learn menu", "learn section", "training section", "exercise library", "nutrition section", "work under progress", "wip", "লার্ন", "এক্সারসাইজ লাইব্রেরি", "लर्न", "एक्सरसाइज़ लाइब्रेरी"],a:{en:"Top menu te Learn button ache. Inside 4 sections:\nSupplements: live, full guides ready.\nExercise Library: live, 65 exercises with search and filters. Training and Nutrition: Work Under Progress.\nTap below to open any one.",bn:"উপরে Learn বাটন আছে। ভিতরে 4টা সেকশন:\nSupplements: লাইভ, ফুল গাইড রেডি।\nExercise Library: লাইভ, সার্চ আর ফিল্টারসহ 65টা এক্সারসাইজ। Training আর Nutrition: Work Under Progress।\nনিচে ট্যাপ করে যেকোনোটা খোলো।",hi:"ऊपर Learn बटन है। अंदर 4 सेक्शन:\nSupplements: लाइव, फुल गाइड तैयार।\nExercise Library: लाइव, सर्च और फिल्टर के साथ 65 एक्सरसाइज़। Training और Nutrition: Work Under Progress।\nनीचे टैप करके कोई भी खोलो।"},l:[["Supplements", "learn:supplements"], ["Training", "learn:training"], ["Exercise Library", "learn:exercise"], ["Nutrition", "learn:nutrition"]]},
+   {k:["how it works", "exercise motion", "animation", "dips", "lateral raise", "lunge", "deadlift form", "bench press form", "মোশন", "অ্যানিমেশন", "मोशन", "एनिमेशन"],a:{en:"How It Works section e serious Sentinel character diye 11 ta exercise motion ache:\nCurl, Push-up, Squat, Overhead Press, Pull-up, Deadlift, Barbell Row, Bench Press, Lateral Raise, Lunge, Dips.\nForm bujhte niche tap kore dekho.",bn:"How It Works সেকশনে সিরিয়াস Sentinel ক্যারেক্টার দিয়ে 11টা এক্সারসাইজ মোশন আছে:\nCurl, Push-up, Squat, Overhead Press, Pull-up, Deadlift, Barbell Row, Bench Press, Lateral Raise, Lunge, Dips।\nফর্ম বুঝতে নিচে ট্যাপ করে দেখো।",hi:"How It Works सेक्शन में सीरियस Sentinel कैरेक्टर के साथ 11 एक्सरसाइज़ मोशन हैं:\nCurl, Push-up, Squat, Overhead Press, Pull-up, Deadlift, Barbell Row, Bench Press, Lateral Raise, Lunge, Dips।\nफॉर्म समझने के लिए नीचे टैप करके देखो।"},l:[["How It Works", "#how"], ["Videos", "#videos"]]},
+   {k:["website map", "follow the map", "new here", "kotha theke shuru", "ওয়েবসাইট ম্যাপ", "নতুন এখানে", "वेबसाइट मैप", "नया हूँ"],a:{en:"New here? Follow the map section on the homepage, step by step.\nShort route: Quiz diye program nao, Hub e track koro, Learn theke Supplements poro, Latest video dekho.",bn:"নতুন এখানে? হোমপেজের map সেকশনটা ধাপে ধাপে ফলো করো।\nসংক্ষেপে: Quiz দিয়ে প্রোগ্রাম নাও, Hub এ ট্র্যাক করো, Learn থেকে Supplements পড়ো, Latest ভিডিও দেখো।",hi:"नए हो? होमपेज के map सेक्शन को स्टेप बाय स्टेप फॉलो करो।\nसंक्षेप में: Quiz से प्रोग्राम लो, Hub में ट्रैक करो, Learn से Supplements पढ़ो, Latest वीडियो देखो।"},l:[["Website map", "#map"], ["Quiz", "#quiz"], ["Supplements", "learn:supplements"]]},
+   {k:["dark mode", "light mode", "theme", "ডার্ক মোড", "থিম", "डार्क मोड", "थीम"],a:{en:"Upar right corner e moon button ache, ota tap korlei dark/light theme change hobe.",bn:"উপরে ডানদিকে চাঁদের বাটন আছে, ওটা ট্যাপ করলেই dark/light থিম বদলে যাবে।",hi:"ऊपर दाईं तरफ चाँद का बटन है, उसे टैप करते ही dark/light थीम बदल जाएगी।"},l:[]},
    {k:['website guide','guide dao','navigate','menu','section','গাইড','ওয়েবসাইট','गाइड','वेबसाइट'],a:{en:'Here is the latest website map:\nLearn: Supplements guides live, Training/Exercise Library/Nutrition coming soon\nLatest Content: newest video and articles\nPrograms + Quiz: find your plan\nHub: tracker, progress, body and supplements tabs\nTools: calorie, body fat, BMI, 1RM calculators\nHow It Works: 11 exercise motions\nTap a button, I will take you there.',bn:'ওয়েবসাইটটা এমনভাবে সাজানো:\nPrograms: ওয়ার্কআউট প্ল্যান\nQuiz: তোমার প্রোগ্রাম খুঁজে দেবে\nHub: ট্র্যাকার, প্রোগ্রেস, সাপ্লিমেন্ট\nTools: ক্যালোরি, BMI, বডি ফ্যাট ক্যালকুলেটর\nVideos: YouTube লেসন\nযেখানে যেতে চাও বাটন চাপ দাও।',hi:'वेबसाइट इस तरह बनी है:\nPrograms: वर्कआउट प्लान\nQuiz: तुम्हारा प्रोग्राम खोजेगा\nHub: ट्रैकर, प्रोग्रेस, सप्लीमेंट\nTools: कैलोरी, BMI, बॉडी फैट कैलकुलेटर\nVideos: YouTube लेसन\nजहाँ जाना है बटन दबाओ।'},l:[['Supplements','learn:supplements'],['Latest','#latest'],['Programs','#programs'],['Quiz','#quiz'],['Hub','#hub'],['Tools','#tools']]},
    {k:['beginner','notun','start','shuru','first time','বিগিনার','নতুন','শুরু','बिगिनर','नया','शुरू'],a:{en:'Beginner? Keep it simple:\nFull body workout 3 days a week\nForm first, weight later\nHit your protein, sleep 7-9 hours\nStay consistent 2-3 months, results will come.\nTake the quiz to find your program.',bn:'বিগিনার হলে সহজ রাখো:\nসপ্তাহে ৩ দিন ফুল বডি ওয়ার্কআউট\nআগে ফর্ম, পরে ওজন\nপ্রোটিন ঠিক রাখো, ঘুম ৭-৯ ঘণ্টা\n২-৩ মাস নিয়মিত থাকো, রেজাল্ট আসবেই।\nপ্রোগ্রাম খুঁজতে কুইজটা দাও।',hi:'बिगिनर हो तो आसान रखो:\nहफ्ते में 3 दिन फुल बॉडी वर्कआउट\nपहले फॉर्म, बाद में वजन\nप्रोटीन पूरा करो, नींद 7-9 घंटे\n2-3 महीने नियमित रहो, रिजल्ट आएगा।\nप्रोग्राम खोजने के लिए क्विज़ दो।'},l:[['Find My Program','#quiz'],['Programs','#programs']]},
    {k:['protein','প্রোটিন','प्रोटीन'],a:{en:'For muscle, aim for 1.6-2.2 grams of protein per kg of bodyweight daily.\nExample: at 70 kg, that is 112-154 grams.\nSources: eggs, chicken, fish, milk, curd, paneer, soy, dal.\nSpread it across the day.',bn:'মাংসপেশির জন্য প্রতিদিন শরীরের ওজনের প্রতি কেজিতে ১.৬-২.২ গ্রাম প্রোটিন ভালো টার্গেট।\nযেমন: ৭০ কেজি হলে ১১২-১৫৪ গ্রাম।\nউৎস: ডিম, মুরগি, মাছ, দুধ, দই, পনির, সয়, ডাল।\nসারা দিনে ভাগ করে খাও।',hi:'मसल के लिए रोज़ शरीर के वजन के प्रति किलो 1.6-2.2 ग्राम प्रोटीन अच्छा टारगेट है।\nजैसे: 70 किलो पर 112-154 ग्राम।\nस्रोत: अंडा, चिकन, मछली, दूध, दही, पनीर, सोय, दाल।\nपूरे दिन में बाँटकर खाओ।'},l:[['Calorie calculator','#tools']]},
@@ -1088,7 +1087,9 @@
       if(window.__rsCloudMsg)window.__rsCloudMsg(who,text);
     }
     var d=document.createElement('div');
-    d.className='sc-msg '+who; d.textContent=text; msgs.appendChild(d);
+    d.className='sc-msg '+who;
+    d.textContent=String(text).replace(/\*\*([^*]+)\*\*/g,'$1').replace(/\*([^*\n]+)\*/g,'$1').replace(/^#{1,6}\s+/gm,'').replace(/`([^`]+)`/g,'$1');
+    msgs.appendChild(d);
     if(links&&links.length){
       var row=document.createElement('div');row.className='sc-links';
       links.forEach(function(L){
@@ -1233,6 +1234,7 @@
   }
   function toggle(open){
     panel.classList.toggle('sc-open',open);
+    document.body.classList.toggle('rs-chat-open',open);
     panel.setAttribute('aria-hidden',open?'false':'true');
     btn.classList.toggle('sc-hide',open);
     if(open&&!opened){
@@ -1274,7 +1276,9 @@
     setProfile:function(p){profile=p||{};saveJSON(LS_MEM,profile);renderMemory();},
     getChat:function(){return chatLog;},
     setChat:function(c){chatLog=c||[];aiHistory=chatLog.slice(-16).map(function(m){return {role:m.who==='user'?'user':'model',text:m.text};});saveJSON(LS_CHAT,chatLog);if(opened){msgs.innerHTML='';chatLog.forEach(function(m){addMsg(m.text,m.who,null,false);});}},
-    getLang:function(){return lang;}
+    getLang:function(){return lang;},
+    open:function(){toggle(true);},
+    close:function(){toggle(false);}
   };
   renderMemory();
   var savedLang='en';try{savedLang=localStorage.getItem(LS_LANG)||'en';}catch(e){}
@@ -1722,7 +1726,18 @@ render();
     renderAuth();
     if(u){
       syncFromCloud(u);
+      if(wantChat){
+        wantChat=false;
+        var g=document.getElementById('rsChatGate');
+        if(g)g.hidden=true;
+        if(!sessionStorage.getItem('rs_chat_open_logged')){
+          sessionStorage.setItem('rs_chat_open_logged','1');
+          usage('chat_open');
+        }
+        setTimeout(function(){if(window.__rsCoach)window.__rsCoach.open();},350);
+      }
     }else if(was&&loggingOut){
+      if(window.__rsCoach)window.__rsCoach.close();
       loggingOut=false;
       if(window.__rsCoach){window.__rsCoach.setChat([]);window.__rsCoach.setProfile({});}
     }
@@ -1779,6 +1794,44 @@ render();
       document.getElementById('rsAdminUsers').textContent='User list could not load.';
     });
   }
+
+
+  /* Update 37: login gate + full screen chat */
+  var wantChat=false;
+  var gate=el('div','rs-gate');
+  gate.id='rsChatGate';gate.hidden=true;
+  gate.innerHTML='<div class="rs-gate-card">'
+    +'<img class="rs-gate-logo" src="images/logo.png" alt="REPS SENTINEL logo">'
+    +'<p class="rs-eyebrow">SENTINEL COACH</p>'
+    +'<h2>Sign in to chat</h2>'
+    +'<p class="rs-gate-text">Sentinel Coach is for signed-in members. Sign in with Google and your coach will remember you.</p>'
+    +'<ul class="rs-gate-list">'
+    +'<li>Personal memory: name, weight, goal and more</li>'
+    +'<li>Chat history saved in the cloud, on every device</li>'
+    +'<li>Chat in English, Bangla or Hindi</li>'
+    +'</ul>'
+    +'<button type="button" class="rs-gate-login" id="rsGateLogin"><span class="rs-g">G</span> Sign in with Google</button>'
+    +'<button type="button" class="rs-gate-back" id="rsGateBack">&#8592; Back to website</button>'
+    +'</div>';
+  document.body.appendChild(gate);
+  document.getElementById('rsGateLogin').onclick=function(){wantChat=true;signIn();};
+  document.getElementById('rsGateBack').onclick=function(){wantChat=false;gate.hidden=true;document.body.classList.remove('rs-chat-open');};
+  if(chatBtn){
+    chatBtn.onclick=function(){
+      if(user){
+        if(window.__rsCoach)window.__rsCoach.open();
+      }else{
+        wantChat=true;
+        gate.hidden=false;
+        document.body.classList.add('rs-chat-open');
+      }
+    };
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape')return;
+    if(!gate.hidden){wantChat=false;gate.hidden=true;document.body.classList.remove('rs-chat-open');}
+    else if(window.__rsCoach)window.__rsCoach.close();
+  });
 
   renderAuth();
 })();

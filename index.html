@@ -1102,10 +1102,11 @@
     var typing=document.createElement('div');
     typing.className='sc-msg bot sc-typing';typing.textContent='...';
     msgs.appendChild(typing);scrollToMsg();
-    function ruleReply(){
+    function ruleReply(debug){
       typing.remove();
-      if(best)addMsg(best.a[lang],'bot',best.l);
-      else addMsg(UI[lang].fallback,'bot',[['Website guide','#how'],['YouTube channel',YT]]);
+      var extra=debug?('\n\n[AI debug: '+debug+']'):'';
+      if(best)addMsg(best.a[lang]+extra,'bot',best.l);
+      else addMsg(UI[lang].fallback+extra,'bot',[['Website guide','#how'],['YouTube channel',YT]]);
     }
     if(AI_URL.indexOf('https://')!==0){setTimeout(ruleReply,550);return;}
     var ctrl=('AbortController' in window)?new AbortController():null;
@@ -1113,7 +1114,10 @@
     fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({message:q,lang:lang,history:aiHistory.slice(-8)}),
       signal:ctrl?ctrl.signal:undefined})
-    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+    .then(function(r){return r.json().catch(function(){return {};}).then(function(data){
+      if(!r.ok)throw new Error((data.detail||data.error||r.status)+'');
+      return data;
+    });})
     .then(function(data){
       if(timer)clearTimeout(timer);
       if(!data||!data.reply)throw new Error('empty');
@@ -1122,7 +1126,7 @@
       aiHistory.push({role:'user',text:q});
       aiHistory.push({role:'model',text:data.reply});
     })
-    .catch(function(){if(timer)clearTimeout(timer);ruleReply();});
+    .catch(function(err){if(timer)clearTimeout(timer);ruleReply(err&&err.message?err.message:'network');});
   }
   function ask(q){
     var d=detect(q);

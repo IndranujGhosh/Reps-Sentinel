@@ -23,7 +23,7 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://indranujghosh.github.io/Reps-Sentinel/#organization", "name": "REPS SENTINEL", "url": "https://indranujghosh.github.io/Reps-Sentinel/", "slogan": "Train smarter. Build stronger. Become stronger than yesterday.", "logo": "https://indranujghosh.github.io/Reps-Sentinel/images/logo.png", "sameAs": ["https://www.youtube.com/@Reps-Sentinel"]}, {"@type": "WebSite", "@id": "https://indranujghosh.github.io/Reps-Sentinel/#website", "url": "https://indranujghosh.github.io/Reps-Sentinel/", "name": "REPS SENTINEL", "description": "Science-based muscle building by REPS SENTINEL. Free programs, 65-exercise library, calculators, supplement guides and Sentinel Hub tracker. No bro-science.", "publisher": {"@id": "https://indranujghosh.github.io/Reps-Sentinel/#organization"}, "inLanguage": "en"}, {"@type": "FAQPage", "@id": "https://indranujghosh.github.io/Reps-Sentinel/#faq", "mainEntity": [{"@type": "Question", "name": "I am a beginner. Where do I start?", "acceptedAnswer": {"@type": "Answer", "text": "Start with Full Body Foundation, 3x per week. Learn squat, press, row and hinge with light weight, log every set, and add a little each week."}}, {"@type": "Question", "name": "What equipment do I need?", "acceptedAnswer": {"@type": "Answer", "text": "A barbell, rack, bench and dumbbells cover almost everything. Dumbbell only swaps are given in the guides for home training."}}, {"@type": "Question", "name": "How often should I train?", "acceptedAnswer": {"@type": "Answer", "text": "Most lifters grow well on 3 to 5 sessions per week. Pick the number you can repeat every week, not the maximum you can survive once."}}, {"@type": "Question", "name": "Why track sets and reps?", "acceptedAnswer": {"@type": "Answer", "text": "If you do not log it, you are guessing. Tracking makes progressive overload simple: beat last week by one rep or a small load jump."}}, {"@type": "Question", "name": "Where is my workout data saved?", "acceptedAnswer": {"@type": "Answer", "text": "Sign in with Google and your Sentinel Hub logs, memory and chat history are saved in the cloud, so they follow you on every device."}}, {"@type": "Question", "name": "When does Pro launch, and what will it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Pro is in the works. The launch date and price will be announced on the REPS SENTINEL YouTube channel first, and everything that is free today stays free."}}]}]}
 </script>
-<link rel="stylesheet" href="style.css?v=41.2">
+<link rel="stylesheet" href="style.css?v=42">
 <!-- Google Analytics (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z6LZWR7WYZ"></script>
 <script>
@@ -51,7 +51,7 @@
     <nav class="learn-nav" aria-label="Learn">
       <button class="learn-btn" id="learnBtn" type="button" aria-expanded="false" aria-haspopup="true">Learn <span aria-hidden="true">▾</span></button>
       <div class="learn-dropdown" id="learnDropdown" hidden>
-        <button type="button" data-learn="training">🏋️ Training <small>Work under progress</small></button>
+        <button type="button" data-learn="training">🏋️ Training <small>Splits and progression</small></button>
         <button type="button" data-learn="exercise">📚 Exercise Library <small>65 exercises</small></button>
         <button type="button" data-learn="nutrition">🥗 Nutrition <small>Work under progress</small></button>
         <button type="button" data-learn="supplements" class="learn-hot">🧪 Supplements <small>Evidence before hype</small></button>
@@ -73,7 +73,7 @@
   
   <button class="drawer-learn-btn" id="drawerLearnBtn" type="button" aria-expanded="false">Learn <span aria-hidden="true">▾</span></button>
   <div class="drawer-learn-links" id="drawerLearnLinks" hidden>
-    <button type="button" data-learn="training">🏋️ Training <small>WIP</small></button>
+    <button type="button" data-learn="training">🏋️ Training <small>Live</small></button>
     <button type="button" data-learn="exercise">📚 Exercise Library <small>65</small></button>
     <button type="button" data-learn="nutrition">🥗 Nutrition <small>WIP</small></button>
     <button type="button" data-learn="supplements">🧪 Supplements</button>
@@ -855,19 +855,202 @@
         </div>
       </div>
 
-    <div class="learn-panel" data-learn-panel="training" hidden>
+    <div class="learn-panel train-page" data-learn-panel="training" hidden>
       <button class="learn-back" type="button" data-close-learn>← Back to home</button>
       <p class="learn-crumb">Learn / Training</p>
-      <div class="wip-card">
-        <img src="images/press-top.webp" alt="Reps Sentinel serious character doing overhead press">
-        <div>
-          <span class="wip-badge">Work under progress</span>
-          <h2>🏋️ Training</h2>
-          <p>Sentinel is building this section properly. No half-baked bro-science. It will open here soon.</p>
-          <button class="btn btn-primary" type="button" data-learn="supplements">Meanwhile, read Supplements →</button>
+
+      <div class="train-hero">
+        <div class="train-hero-copy">
+          <p class="train-eyebrow">LEARN • TRAINING</p>
+          <h2>TRAIN WITH<br>A SYSTEM.<br><span>NOT GUESSWORK.</span></h2>
+          <p>Pick your split, set your weekly volume, train close enough to failure, then add reps or weight over time. That is the whole game.</p>
+          <div class="train-hero-btns">
+            <button class="train-btn-yellow" type="button" data-train-jump="trainFinder">Find my split ↓</button>
+            <button class="train-btn-ghost" type="button" data-train-route="programs">See programs</button>
+          </div>
+          <div class="train-stats">
+            <div><strong>2–5</strong><span>days / week</span></div>
+            <div><strong>10–20</strong><span>hard sets / muscle</span></div>
+            <div><strong>1–3</strong><span>reps in reserve</span></div>
+          </div>
+        </div>
+        <div class="train-hero-art">
+          <img src="images/press-top.webp?v=42" alt="Serious Sentinel pressing a barbell overhead">
+          <span>NO BRO-SCIENCE</span>
+        </div>
+      </div>
+
+      <nav class="train-nav" aria-label="Training sections">
+        <button type="button" data-train-jump="trainFinder">Split Finder</button>
+        <button type="button" data-train-jump="trainRules">The Rules</button>
+        <button type="button" data-train-jump="trainSplits">Splits</button>
+        <button type="button" data-train-jump="trainProgress">Progression</button>
+        <button type="button" data-train-jump="trainRecovery">Recovery</button>
+        <button type="button" data-train-jump="trainFaq">FAQ</button>
+      </nav>
+
+      <section class="train-section" id="trainFinder">
+        <p class="train-kicker">START HERE</p>
+        <h3>Split Finder</h3>
+        <p class="train-sub">Answer three things. Sentinel will point you to the split that fits your week.</p>
+        <div class="train-finder">
+          <div class="train-finder-controls">
+            <p>Days per week</p>
+            <div class="train-choice" data-train-group="days">
+              <button type="button" data-value="2">2</button>
+              <button type="button" data-value="3" class="active">3</button>
+              <button type="button" data-value="4">4</button>
+              <button type="button" data-value="5">5</button>
+            </div>
+            <p>Experience</p>
+            <div class="train-choice" data-train-group="level">
+              <button type="button" data-value="beginner" class="active">Beginner</button>
+              <button type="button" data-value="intermediate">Intermediate</button>
+              <button type="button" data-value="advanced">Advanced</button>
+            </div>
+            <p>Main goal</p>
+            <div class="train-choice" data-train-group="goal">
+              <button type="button" data-value="muscle" class="active">Muscle</button>
+              <button type="button" data-value="strength">Strength</button>
+              <button type="button" data-value="both">Both</button>
+            </div>
+          </div>
+          <div class="train-result" aria-live="polite">
+            <span id="trainResultTag">YOUR MATCH</span>
+            <h4 id="trainResultTitle">Full Body Foundation</h4>
+            <p id="trainResultText"></p>
+            <div class="train-result-grid">
+              <div><small>Weekly volume</small><strong id="trainResultVolume"></strong></div>
+              <div><small>Rep focus</small><strong id="trainResultReps"></strong></div>
+              <div><small>Effort</small><strong id="trainResultEffort"></strong></div>
+            </div>
+            <div class="train-result-btns">
+              <button type="button" data-train-route="programs">See matching program →</button>
+              <button type="button" data-train-route="quiz">Take the quiz</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="train-section" id="trainRules">
+        <p class="train-kicker">THE SENTINEL RULES</p>
+        <h3>Six numbers that run your training</h3>
+        <div class="train-rule-grid">
+          <article><span>01</span><strong>10–20</strong><h4>Hard sets per muscle, per week</h4><p>Beginners grow on less, often 6–10. Start at the low end and add sets only when recovery and performance stay good.</p></article>
+          <article><span>02</span><strong>1–3 RIR</strong><h4>Stop 1 to 3 reps before failure</h4><p>RIR means reps in reserve. Close to failure grows muscle. Failure on every set mostly grows fatigue.</p></article>
+          <article><span>03</span><strong>6–15</strong><h4>Most working reps live here</h4><p>Muscle can grow across a wide rep range. Use heavier work for strength and moderate reps for most hypertrophy work.</p></article>
+          <article><span>04</span><strong>2–3 min</strong><h4>Rest for big lifts</h4><p>Squat, press, row and hinge need real rest. Isolation work usually needs 60–90 seconds.</p></article>
+          <article><span>05</span><strong>2x</strong><h4>Train each muscle twice weekly</h4><p>Twice weekly is a practical default. It spreads volume out and gives you more chances to practise the lifts.</p></article>
+          <article><span>06</span><strong>+1 rep</strong><h4>Progress in small steps</h4><p>Add a rep, then another. When every set hits the top of the range, add the smallest weight jump.</p></article>
+        </div>
+      </section>
+
+      <section class="train-section" id="trainSplits">
+        <p class="train-kicker">PICK YOUR WEEK</p>
+        <h3>Three splits. No confusion.</h3>
+        <div class="train-split-grid">
+          <article class="train-split featured">
+            <span>3 DAYS • BEGINNER</span><h4>Full Body Foundation</h4>
+            <p>Best first year split. Every session trains the whole body and teaches the big patterns.</p>
+            <ul><li><b>Day A</b> Squat, Bench Press, Row</li><li><b>Day B</b> Romanian Deadlift, Overhead Press, Lat Pulldown</li><li><b>Day C</b> Leg Press, Incline Press, Cable Row</li></ul>
+            <button type="button" data-train-route="programs">Open program →</button>
+          </article>
+          <article class="train-split">
+            <span>4 DAYS • INTERMEDIATE</span><h4>Upper / Lower Sentinel</h4>
+            <p>The sweet spot for most lifters. More volume than full body, still easy to recover from.</p>
+            <ul><li><b>Upper A</b> Bench, Row, Lateral Raise, Arms</li><li><b>Lower A</b> Squat, Romanian Deadlift, Leg Curl, Calves</li><li><b>Upper B</b> Overhead Press, Pull-Up, Incline Press, Arms</li><li><b>Lower B</b> Deadlift variation, Leg Press, Split Squat, Calves</li></ul>
+            <button type="button" data-train-route="programs">Open program →</button>
+          </article>
+          <article class="train-split">
+            <span>5 DAYS • ADVANCED</span><h4>Push Pull Legs+</h4>
+            <p>Higher volume for lifters who sleep, eat and log properly. The plus day attacks weak points.</p>
+            <ul><li><b>Push</b> Chest, Shoulders, Triceps</li><li><b>Pull</b> Back, Rear Delts, Biceps</li><li><b>Legs</b> Quads, Hamstrings, Glutes, Calves</li><li><b>Plus</b> Arms and weak-point work</li></ul>
+            <button type="button" data-train-route="programs">Open program →</button>
+          </article>
+        </div>
+        <p class="train-note"><b>Only 2 days?</b> Do Full Body twice. Keep the big lifts, use 2–3 hard sets each, and protect consistency. Two good days beat five planned days you skip.</p>
+      </section>
+
+      <section class="train-section">
+        <p class="train-kicker">BUILD A SESSION</p>
+        <h3>The order that works</h3>
+        <div class="train-flow">
+          <div><span>1</span><div><h4>Warm up with purpose</h4><p>5 minutes easy cardio, then lighter ramp-up sets for the first lift. Warm-up sets do not count as hard sets.</p></div></div>
+          <div><span>2</span><div><h4>Main compound lift</h4><p>Squat, press, row, pull-up or hinge. Fresh muscles, best technique, longest rest.</p></div></div>
+          <div><span>3</span><div><h4>Secondary compound</h4><p>A second angle or pattern for the same muscle group. Moderate reps, controlled tempo.</p></div></div>
+          <div><span>4</span><div><h4>Isolation work</h4><p>Lateral raises, curls, extensions, leg curls, calves. Chase the target muscle, not the weight.</p></div></div>
+          <div><span>5</span><div><h4>Log it before you leave</h4><p>Weight, reps and RIR. If it is not logged, next week is a guess.</p></div></div>
+        </div>
+        <div class="train-cta-row">
+          <button type="button" data-learn="exercise">Open Exercise Library →</button>
+          <button type="button" data-train-route="hub">Open Sentinel Hub tracker</button>
+        </div>
+      </section>
+
+      <section class="train-section" id="trainProgress">
+        <p class="train-kicker">PROGRESSION</p>
+        <h3>Double progression, explained</h3>
+        <p class="train-sub">Pick a rep range, for example 8–10. Earn the weight increase with reps first.</p>
+        <div class="train-table-wrap">
+          <table class="train-table">
+            <thead><tr><th>Week</th><th>Weight</th><th>Set 1</th><th>Set 2</th><th>Set 3</th><th>Next step</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>20 kg</td><td>8</td><td>8</td><td>7</td><td>Stay</td></tr>
+              <tr><td>2</td><td>20 kg</td><td>9</td><td>8</td><td>8</td><td>Stay</td></tr>
+              <tr><td>3</td><td>20 kg</td><td>10</td><td>10</td><td>10</td><td><b>Add weight</b></td></tr>
+              <tr><td>4</td><td>22.5 kg</td><td>8</td><td>7</td><td>7</td><td>Build again</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="train-two">
+          <article><h4>Stuck for 2–3 weeks?</h4><ul><li>Check sleep, food and bodyweight trend</li><li>Check effort. Were sets really 1–3 RIR?</li><li>Add 1–2 weekly sets to that muscle</li><li>Swap one exercise for a better-fitting variation</li><li>Deload if performance is falling everywhere</li></ul></article>
+          <article><h4>When to add sets</h4><ul><li>Performance is stable or rising</li><li>Soreness clears before the next session</li><li>Joints feel fine</li><li>You have run the current volume for 3–4 weeks</li><li>Add small. One set is a real change</li></ul></article>
+        </div>
+      </section>
+
+      <section class="train-section" id="trainRecovery">
+        <p class="train-kicker">RECOVERY</p>
+        <h3>Growth happens between sessions</h3>
+        <div class="train-recovery-grid">
+          <article><span>😴</span><h4>Sleep is a training input</h4><p>Poor sleep makes the same workout feel harder and progress slower. Protect it like a session.</p></article>
+          <article><span>🍗</span><h4>Eat enough to grow</h4><p>Training is the signal. Food is the building material. Nutrition page is next in Learn.</p></article>
+          <article><span>📉</span><h4>Deload before you break</h4><p>Every 4–8 hard weeks, or when performance drops twice in a row, cut sets in half for one week. Keep moving.</p></article>
+          <article><span>⚠️</span><h4>Soreness is not the score</h4><p>Being sore does not prove growth. Rising performance over weeks is the score that matters.</p></article>
+        </div>
+        <p class="train-note">Sharp pain, dizziness or a medical condition is not a training problem to push through. Stop and get qualified professional advice.</p>
+      </section>
+
+      <section class="train-section">
+        <p class="train-kicker">AVOID THESE</p>
+        <h3>Five ways lifters waste months</h3>
+        <div class="train-mistakes">
+          <span>Changing program every week</span><span>Ego lifting with broken form</span><span>No training log</span>
+          <span>Failure on every set</span><span>Copying advanced volume as a beginner</span><span>Skipping legs and back</span>
+        </div>
+      </section>
+
+      <section class="train-section" id="trainFaq">
+        <p class="train-kicker">FAQ</p>
+        <h3>Quick answers</h3>
+        <div class="train-faq">
+          <details><summary>How many sets should a beginner do?</summary><p>Start around 6–10 hard sets per muscle per week. Beginners respond to less volume and need time to learn technique.</p></details>
+          <details><summary>Should every set go to failure?</summary><p>No. Most sets should stop 1–3 reps before failure. Save true failure for the last set of safe isolation exercises.</p></details>
+          <details><summary>Is 3 days enough to build muscle?</summary><p>Yes. A good 3-day full body plan trains everything often enough and is easy to stay consistent with.</p></details>
+          <details><summary>How long should I rest between sets?</summary><p>Use 2–3 minutes for big compound lifts and 60–90 seconds for isolation work. Rest enough to repeat performance.</p></details>
+          <details><summary>When should I change exercises?</summary><p>Keep main lifts for a full block, usually 8–12 weeks. Change an exercise when it hurts, stalls for weeks, or no longer fits your equipment.</p></details>
+        </div>
+        <p class="train-refs"><b>Evidence base:</b> ACSM progression models for resistance training, 2009. Schoenfeld et al. weekly volume dose-response meta-analysis, 2017. Robinson et al. proximity to failure meta-regressions, 2024. Singer et al. inter-set rest meta-analysis, 2024.</p>
+      </section>
+
+      <div class="train-final">
+        <div><p class="train-eyebrow">YOUR NEXT STEP</p><h3>Pick a split.<br>Log the first session.</h3><p>Motivation starts. The logbook keeps you moving.</p></div>
+        <div class="train-final-btns">
+          <button type="button" data-train-route="quiz">Find my program →</button>
+          <button type="button" id="trainCoachBtn">Ask Sentinel Coach</button>
         </div>
       </div>
     </div>
+
     <div class="learn-panel" data-learn-panel="exercise" hidden>
       <button class="learn-back" type="button" data-close-learn>← Back to home</button>
       <p class="learn-crumb">Learn / Exercise Library</p>
@@ -1053,11 +1236,11 @@
    {k:["supplements guide", "supplement guide", "evidence before hype", "supplements section", "supplement section", "সাপ্লিমেন্ট গাইড", "সাপ্লিমেন্ট সেকশন", "सप्लीमेंट गाइड", "सप्लीमेंट सेक्शन"],a:{en:"New: Learn menu te Supplements section is live.\nEvidence Before Hype: two full guides with posters.\n1. Is Creatine Bad For You? (12 min read)\n2. When To Take Whey Protein (10 min read)\nTap below, I will open it for you.",bn:"নতুন: Learn মেনুতে Supplements সেকশন লাইভ।\nEvidence Before Hype: পোস্টারসহ দুটো ফুল গাইড।\n1. Is Creatine Bad For You? (12 min read)\n2. When To Take Whey Protein (10 min read)\nনিচে ট্যাপ করো, আমি খুলে দিচ্ছি।",hi:"नया: Learn मेनू में Supplements सेक्शन लाइव है।\nEvidence Before Hype: पोस्टर के साथ दो फुल गाइड।\n1. Is Creatine Bad For You? (12 min read)\n2. When To Take Whey Protein (10 min read)\nनीचे टैप करो, मैं खोल देता हूँ।"},l:[["Open Supplements", "learn:supplements"], ["Creatine guide", "article:creatine"], ["Whey guide", "article:whey"]]},
    {k:["hair loss", "chul pore", "chul pora", "kidney", "creatine dose", "creatine safe", "চুল পড়ে", "চুল পড়া", "কিডনি", "बाल झड़", "किडनी"],a:{en:"Short answer from our full creatine guide:\nHair loss: a 2025 trial measured hair directly and found no difference from placebo at 5g daily.\nKidney: in healthy adults, recommended doses show no kidney damage. Creatinine in blood tests can rise without harm, tell your doctor you take creatine.\nDose: 3-5g monohydrate daily, loading optional.\nRead the full 12 minute guide below.",bn:"আমাদের ফুল ক্রিয়েটিন গাইড থেকে সংক্ষেপে:\nচুল পড়া: 2025 সালের ট্রায়ালে সরাসরি চুল মেপে দেখা গেছে, প্রতিদিন 5g এ প্লাসিবোর সঙ্গে কোনো পার্থক্য নেই।\nকিডনি: সুস্থ প্রাপ্তবয়স্কদের ক্ষেত্রে ঠিক ডোজে কিডনির ক্ষতির প্রমাণ নেই। ব্লাড টেস্টে ক্রিয়েটিনিন বাড়তে পারে ক্ষতি ছাড়াই, ডাক্তারকে জানিয়ে দিও।\nডোজ: প্রতিদিন 3-5g মনোহাইড্রেট, লোডিং বাধ্যতামূলক নয়।\nনিচে ফুল 12 মিনিটের গাইডটা পড়ো।",hi:"हमारी फुल क्रिएटिन गाइड से संक्षेप में:\nबाल झड़ना: 2025 के ट्रायल में सीधे बाल मापे गए और रोज़ 5g पर प्लेसिबो से कोई फर्क नहीं मिला।\nकिडनी: स्वस्थ वयस्कों में सही डोज़ पर किडनी नुकसान का सबूत नहीं है। ब्लड टेस्ट में क्रिएटिनिन बिना नुकसान के बढ़ सकता है, डॉक्टर को बता देना।\nडोज़: रोज़ 3-5g मोनोहाइड्रेट, लोडिंग ज़रूरी नहीं।\nनीचे फुल 12 मिनट की गाइड पढ़ो।"},l:[["Read creatine guide", "article:creatine"], ["Supplements", "learn:supplements"]]},
    {k:["whey timing", "when to take whey", "whey kokhon", "whey when", "হুই কখন", "হুই প্রোটিন কখন", "व्हे कब", "व्हे प्रोटीन कब"],a:{en:"From our full whey guide:\nTotal daily protein matters more than timing.\nAim 1.6-2.2g protein per kg bodyweight, spread over 3-5 meals.\nShake within 2-3 hours after training is a good window, but no 30 minute panic.\nBefore bed, casein beats whey.\nRead the full 10 minute guide below.",bn:"আমাদের ফুল হুই গাইড থেকে:\nটাইমিংয়ের চেয়ে সারাদিনের মোট প্রোটিন বেশি গুরুত্বপূর্ণ।\nওজনের প্রতি কেজিতে 1.6-2.2g প্রোটিন, 3-5 বেলায় ভাগ করে খাও।\nট্রেনিংয়ের 2-3 ঘণ্টার মধ্যে শেক ভালো উইন্ডো, কিন্তু 30 মিনিটের আতঙ্ক নেই।\nঘুমানোর আগে হুইয়ের চেয়ে ক্যাসিন ভালো।\nনিচে ফুল 10 মিনিটের গাইডটা পড়ো।",hi:"हमारी फुल व्हे गाइड से:\nटाइमिंग से ज़्यादा पूरे दिन का कुल प्रोटीन मायने रखता है।\nवजन के प्रति किलो 1.6-2.2g प्रोटीन, 3-5 मील में बाँटकर लो।\nट्रेनिंग के 2-3 घंटे के अंदर शेक अच्छा विंडो है, लेकिन 30 मिनट की घबराहट नहीं।\nसोने से पहले व्हे से केसिन बेहतर है।\nनीचे फुल 10 मिनट की गाइड पढ़ो।"},l:[["Read whey guide", "article:whey"], ["Supplements", "learn:supplements"]]},
-   {k:["learn menu", "learn section", "training section", "exercise library", "nutrition section", "work under progress", "wip", "লার্ন", "এক্সারসাইজ লাইব্রেরি", "लर्न", "एक्सरसाइज़ लाइब्रेरी"],a:{en:"Top menu te Learn button ache. Inside 4 sections:\nSupplements: live, full guides ready.\nExercise Library: live, 65 exercises with search and filters. Training and Nutrition: Work Under Progress.\nTap below to open any one.",bn:"উপরে Learn বাটন আছে। ভিতরে 4টা সেকশন:\nSupplements: লাইভ, ফুল গাইড রেডি।\nExercise Library: লাইভ, সার্চ আর ফিল্টারসহ 65টা এক্সারসাইজ। Training আর Nutrition: Work Under Progress।\nনিচে ট্যাপ করে যেকোনোটা খোলো।",hi:"ऊपर Learn बटन है। अंदर 4 सेक्शन:\nSupplements: लाइव, फुल गाइड तैयार।\nExercise Library: लाइव, सर्च और फिल्टर के साथ 65 एक्सरसाइज़। Training और Nutrition: Work Under Progress।\nनीचे टैप करके कोई भी खोलो।"},l:[["Supplements", "learn:supplements"], ["Training", "learn:training"], ["Exercise Library", "learn:exercise"], ["Nutrition", "learn:nutrition"]]},
+   {k:["learn menu", "learn section", "training section", "exercise library", "nutrition section", "work under progress", "wip", "লার্ন", "এক্সারসাইজ লাইব্রেরি", "लर्न", "एक्सरसाइज़ लाइब्रेरी"],a:{en:"Top menu te Learn button ache. Inside 4 sections:\nSupplements: live, full guides ready.\nTraining: live, splits, sets, reps and progression. Exercise Library: live, 65 exercises with search and filters. Nutrition: Work Under Progress.\nTap below to open any one.",bn:"উপরে Learn বাটন আছে। ভিতরে 4টা সেকশন:\nSupplements: লাইভ, ফুল গাইড রেডি।\nTraining: লাইভ, split, sets, reps আর progression। Exercise Library: লাইভ, সার্চ আর ফিল্টারসহ 65টা এক্সারসাইজ। Nutrition: Work Under Progress।\nনিচে ট্যাপ করে যেকোনোটা খোলো।",hi:"ऊपर Learn बटन है। अंदर 4 सेक्शन:\nSupplements: लाइव, फुल गाइड तैयार।\nTraining: लाइव, split, sets, reps और progression। Exercise Library: लाइव, सर्च और फिल्टर के साथ 65 एक्सरसाइज़। Nutrition: Work Under Progress।\nनीचे टैप करके कोई भी खोलो।"},l:[["Supplements", "learn:supplements"], ["Training", "learn:training"], ["Exercise Library", "learn:exercise"], ["Nutrition", "learn:nutrition"]]},
    {k:["how it works", "exercise motion", "animation", "dips", "lateral raise", "lunge", "deadlift form", "bench press form", "মোশন", "অ্যানিমেশন", "मोशन", "एनिमेशन"],a:{en:"How It Works section e serious Sentinel character diye 11 ta exercise motion ache:\nCurl, Push-up, Squat, Overhead Press, Pull-up, Deadlift, Barbell Row, Bench Press, Lateral Raise, Lunge, Dips.\nForm bujhte niche tap kore dekho.",bn:"How It Works সেকশনে সিরিয়াস Sentinel ক্যারেক্টার দিয়ে 11টা এক্সারসাইজ মোশন আছে:\nCurl, Push-up, Squat, Overhead Press, Pull-up, Deadlift, Barbell Row, Bench Press, Lateral Raise, Lunge, Dips।\nফর্ম বুঝতে নিচে ট্যাপ করে দেখো।",hi:"How It Works सेक्शन में सीरियस Sentinel कैरेक्टर के साथ 11 एक्सरसाइज़ मोशन हैं:\nCurl, Push-up, Squat, Overhead Press, Pull-up, Deadlift, Barbell Row, Bench Press, Lateral Raise, Lunge, Dips।\nफॉर्म समझने के लिए नीचे टैप करके देखो।"},l:[["How It Works", "#how"], ["Videos", "#videos"]]},
    {k:["website map", "follow the map", "new here", "kotha theke shuru", "ওয়েবসাইট ম্যাপ", "নতুন এখানে", "वेबसाइट मैप", "नया हूँ"],a:{en:"New here? Follow the map section on the homepage, step by step.\nShort route: Quiz diye program nao, Hub e track koro, Learn theke Supplements poro, Latest video dekho.",bn:"নতুন এখানে? হোমপেজের map সেকশনটা ধাপে ধাপে ফলো করো।\nসংক্ষেপে: Quiz দিয়ে প্রোগ্রাম নাও, Hub এ ট্র্যাক করো, Learn থেকে Supplements পড়ো, Latest ভিডিও দেখো।",hi:"नए हो? होमपेज के map सेक्शन को स्टेप बाय स्टेप फॉलो करो।\nसंक्षेप में: Quiz से प्रोग्राम लो, Hub में ट्रैक करो, Learn से Supplements पढ़ो, Latest वीडियो देखो।"},l:[["Website map", "#map"], ["Quiz", "#quiz"], ["Supplements", "learn:supplements"]]},
    {k:["dark mode", "light mode", "theme", "ডার্ক মোড", "থিম", "डार्क मोड", "थीम"],a:{en:"Upar right corner e moon button ache, ota tap korlei dark/light theme change hobe.",bn:"উপরে ডানদিকে চাঁদের বাটন আছে, ওটা ট্যাপ করলেই dark/light থিম বদলে যাবে।",hi:"ऊपर दाईं तरफ चाँद का बटन है, उसे टैप करते ही dark/light थीम बदल जाएगी।"},l:[]},
-   {k:['website guide','guide dao','navigate','menu','section','গাইড','ওয়েবসাইট','गाइड','वेबसाइट'],a:{en:'Here is the latest website map:\nLearn: Supplements guides live, Training/Exercise Library/Nutrition coming soon\nLatest Content: newest video and articles\nPrograms + Quiz: find your plan\nHub: tracker, progress, body and supplements tabs\nTools: calorie, body fat, BMI, 1RM calculators\nHow It Works: 11 exercise motions\nTap a button, I will take you there.',bn:'ওয়েবসাইটটা এমনভাবে সাজানো:\nPrograms: ওয়ার্কআউট প্ল্যান\nQuiz: তোমার প্রোগ্রাম খুঁজে দেবে\nHub: ট্র্যাকার, প্রোগ্রেস, সাপ্লিমেন্ট\nTools: ক্যালোরি, BMI, বডি ফ্যাট ক্যালকুলেটর\nVideos: YouTube লেসন\nযেখানে যেতে চাও বাটন চাপ দাও।',hi:'वेबसाइट इस तरह बनी है:\nPrograms: वर्कआउट प्लान\nQuiz: तुम्हारा प्रोग्राम खोजेगा\nHub: ट्रैकर, प्रोग्रेस, सप्लीमेंट\nTools: कैलोरी, BMI, बॉडी फैट कैलकुलेटर\nVideos: YouTube लेसन\nजहाँ जाना है बटन दबाओ।'},l:[['Supplements','learn:supplements'],['Latest','#latest'],['Programs','#programs'],['Quiz','#quiz'],['Hub','#hub'],['Tools','#tools']]},
+   {k:['website guide','guide dao','navigate','menu','section','গাইড','ওয়েবসাইট','गाइड','वेबसाइट'],a:{en:'Here is the latest website map:\nLearn: Training live, Supplements guides live, Exercise Library with 65 exercises, Nutrition coming soon\nLatest Content: newest video and articles\nPrograms + Quiz: find your plan\nHub: tracker, progress, body and supplements tabs\nTools: calorie, body fat, BMI, 1RM calculators\nHow It Works: 11 exercise motions\nTap a button, I will take you there.',bn:'ওয়েবসাইটটা এমনভাবে সাজানো:\nPrograms: ওয়ার্কআউট প্ল্যান\nQuiz: তোমার প্রোগ্রাম খুঁজে দেবে\nHub: ট্র্যাকার, প্রোগ্রেস, সাপ্লিমেন্ট\nTools: ক্যালোরি, BMI, বডি ফ্যাট ক্যালকুলেটর\nVideos: YouTube লেসন\nযেখানে যেতে চাও বাটন চাপ দাও।',hi:'वेबसाइट इस तरह बनी है:\nPrograms: वर्कआउट प्लान\nQuiz: तुम्हारा प्रोग्राम खोजेगा\nHub: ट्रैकर, प्रोग्रेस, सप्लीमेंट\nTools: कैलोरी, BMI, बॉडी फैट कैलकुलेटर\nVideos: YouTube लेसन\nजहाँ जाना है बटन दबाओ।'},l:[['Supplements','learn:supplements'],['Latest','#latest'],['Programs','#programs'],['Quiz','#quiz'],['Hub','#hub'],['Tools','#tools']]},
    {k:['beginner','notun','start','shuru','first time','বিগিনার','নতুন','শুরু','बिगिनर','नया','शुरू'],a:{en:'Beginner? Keep it simple:\nFull body workout 3 days a week\nForm first, weight later\nHit your protein, sleep 7-9 hours\nStay consistent 2-3 months, results will come.\nTake the quiz to find your program.',bn:'বিগিনার হলে সহজ রাখো:\nসপ্তাহে ৩ দিন ফুল বডি ওয়ার্কআউট\nআগে ফর্ম, পরে ওজন\nপ্রোটিন ঠিক রাখো, ঘুম ৭-৯ ঘণ্টা\n২-৩ মাস নিয়মিত থাকো, রেজাল্ট আসবেই।\nপ্রোগ্রাম খুঁজতে কুইজটা দাও।',hi:'बिगिनर हो तो आसान रखो:\nहफ्ते में 3 दिन फुल बॉडी वर्कआउट\nपहले फॉर्म, बाद में वजन\nप्रोटीन पूरा करो, नींद 7-9 घंटे\n2-3 महीने नियमित रहो, रिजल्ट आएगा।\nप्रोग्राम खोजने के लिए क्विज़ दो।'},l:[['Find My Program','#quiz'],['Programs','#programs']]},
    {k:['protein','প্রোটিন','प्रोटीन'],a:{en:'For muscle, aim for 1.6-2.2 grams of protein per kg of bodyweight daily.\nExample: at 70 kg, that is 112-154 grams.\nSources: eggs, chicken, fish, milk, curd, paneer, soy, dal.\nSpread it across the day.',bn:'মাংসপেশির জন্য প্রতিদিন শরীরের ওজনের প্রতি কেজিতে ১.৬-২.২ গ্রাম প্রোটিন ভালো টার্গেট।\nযেমন: ৭০ কেজি হলে ১১২-১৫৪ গ্রাম।\nউৎস: ডিম, মুরগি, মাছ, দুধ, দই, পনির, সয়, ডাল।\nসারা দিনে ভাগ করে খাও।',hi:'मसल के लिए रोज़ शरीर के वजन के प्रति किलो 1.6-2.2 ग्राम प्रोटीन अच्छा टारगेट है।\nजैसे: 70 किलो पर 112-154 ग्राम।\nस्रोत: अंडा, चिकन, मछली, दूध, दही, पनीर, सोय, दाल।\nपूरे दिन में बाँटकर खाओ।'},l:[['Calorie calculator','#tools']]},
    {k:['calorie','maintenance','deficit','surplus','tdee','ক্যালোরি','कैलोरी'],a:{en:'Calories run the game:\nFat loss: 300-500 below maintenance\nMuscle gain: 250-300 above maintenance\nFirst find your maintenance calories with the calculator.',bn:'ক্যালোরিই মূল খেলা:\nফ্যাট লস: মেইনটেন্যান্স থেকে ৩০০-৫০০ কম\nমাসল গেইন: মেইনটেন্যান্স থেকে ২৫০-৩০০ বেশি\nআগে ক্যালকুলেটর দিয়ে মেইনটেন্যান্স ক্যালোরি বের করো।',hi:'कैलोरी ही असली खेल है:\nफैट लॉस: मेंटेनेंस से 300-500 कम\nमसल गेन: मेंटेनेंस से 250-300 ज़्यादा\nपहले कैलकुलेटर से मेंटेनेंस कैलोरी निकालो।'},l:[['Calorie calculator','#tools']]},
@@ -2104,6 +2287,79 @@ render();
     if(fallbackTries>=24||active)clearInterval(fallback);
   },500);
   window.__rsTour={start:start};
+})();
+</script>
+
+
+<!-- Update 42: Training page -->
+<script id="trainScript">
+(function(){
+  var state={days:'3',level:'beginner',goal:'muscle'};
+  var splits={
+    '2':{title:'Full Body x2',text:'Two full body days. Squat or leg press, press, row, hinge and arms each session. Consistency is your superpower here.'},
+    '3':{title:'Full Body Foundation',text:'Three full body days from the Programs section. Best default for your first year and busy schedules.'},
+    '4':{title:'Upper / Lower Sentinel',text:'Two upper days and two lower days. The sweet spot for volume, recovery and steady progression.'},
+    '5':{title:'Push Pull Legs+',text:'Push, Pull, Legs plus a weak-point day. Only choose this if sleep, food and logging are already solid.'}
+  };
+  var volumes={
+    beginner:'6–10 sets / muscle',
+    intermediate:'10–16 sets / muscle',
+    advanced:'12–20 sets / muscle'
+  };
+  var goals={
+    muscle:{reps:'6–15 reps',effort:'1–2 RIR',note:' Keep most work in moderate rep ranges and chase clean hard sets.'},
+    strength:{reps:'3–6 main, 6–12 accessories',effort:'2–3 RIR main lifts',note:' Rest 3–5 minutes on main lifts and protect technique.'},
+    both:{reps:'4–8 main, 8–15 accessories',effort:'1–3 RIR',note:' Heavy first, hypertrophy work after. Best of both worlds.'}
+  };
+  function render(){
+    var s=splits[state.days],g=goals[state.goal];
+    var title=document.getElementById('trainResultTitle');
+    if(!title)return;
+    title.textContent=s.title;
+    document.getElementById('trainResultText').textContent=s.text+g.note;
+    document.getElementById('trainResultVolume').textContent=volumes[state.level];
+    document.getElementById('trainResultReps').textContent=g.reps;
+    document.getElementById('trainResultEffort').textContent=g.effort;
+    document.getElementById('trainResultTag').textContent=state.days+' DAYS • '+state.level.toUpperCase()+' • '+state.goal.toUpperCase();
+  }
+  document.querySelectorAll('[data-train-group]').forEach(function(group){
+    group.addEventListener('click',function(e){
+      var btn=e.target.closest?e.target.closest('button[data-value]'):null;
+      if(!btn)return;
+      group.querySelectorAll('button').forEach(function(b){b.classList.remove('active');});
+      btn.classList.add('active');
+      state[group.getAttribute('data-train-group')]=btn.getAttribute('data-value');
+      render();
+    });
+  });
+  document.querySelectorAll('[data-train-jump]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var view=document.getElementById('learnView');
+      var el=document.getElementById(btn.getAttribute('data-train-jump'));
+      if(!view||!el)return;
+      var top=el.getBoundingClientRect().top-view.getBoundingClientRect().top+view.scrollTop-92;
+      view.scrollTo({top:top,behavior:'smooth'});
+    });
+  });
+  function closeLearn(){
+    var view=document.getElementById('learnView');
+    if(view)view.hidden=true;
+    document.body.style.overflow='';
+  }
+  document.querySelectorAll('[data-train-route]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var target=document.getElementById(btn.getAttribute('data-train-route'));
+      closeLearn();
+      if(target)setTimeout(function(){target.scrollIntoView({behavior:'smooth',block:'start'});},60);
+    });
+  });
+  var coach=document.getElementById('trainCoachBtn');
+  if(coach)coach.addEventListener('click',function(){
+    closeLearn();
+    var chatBtn=document.getElementById('sentinelChatBtn');
+    if(chatBtn)setTimeout(function(){chatBtn.click();},80);
+  });
+  render();
 })();
 </script>
 

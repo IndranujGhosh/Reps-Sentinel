@@ -23,7 +23,7 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://indranujghosh.github.io/Reps-Sentinel/#organization", "name": "REPS SENTINEL", "url": "https://indranujghosh.github.io/Reps-Sentinel/", "slogan": "Train smarter. Build stronger. Become stronger than yesterday.", "logo": "https://indranujghosh.github.io/Reps-Sentinel/images/logo.png", "sameAs": ["https://www.youtube.com/@Reps-Sentinel"]}, {"@type": "WebSite", "@id": "https://indranujghosh.github.io/Reps-Sentinel/#website", "url": "https://indranujghosh.github.io/Reps-Sentinel/", "name": "REPS SENTINEL", "description": "Science-based muscle building by REPS SENTINEL. Free programs, 65-exercise library, calculators, supplement guides and Sentinel Hub tracker. No bro-science.", "publisher": {"@id": "https://indranujghosh.github.io/Reps-Sentinel/#organization"}, "inLanguage": "en"}, {"@type": "FAQPage", "@id": "https://indranujghosh.github.io/Reps-Sentinel/#faq", "mainEntity": [{"@type": "Question", "name": "I am a beginner. Where do I start?", "acceptedAnswer": {"@type": "Answer", "text": "Start with Full Body Foundation, 3x per week. Learn squat, press, row and hinge with light weight, log every set, and add a little each week."}}, {"@type": "Question", "name": "What equipment do I need?", "acceptedAnswer": {"@type": "Answer", "text": "A barbell, rack, bench and dumbbells cover almost everything. Dumbbell only swaps are given in the guides for home training."}}, {"@type": "Question", "name": "How often should I train?", "acceptedAnswer": {"@type": "Answer", "text": "Most lifters grow well on 3 to 5 sessions per week. Pick the number you can repeat every week, not the maximum you can survive once."}}, {"@type": "Question", "name": "Why track sets and reps?", "acceptedAnswer": {"@type": "Answer", "text": "If you do not log it, you are guessing. Tracking makes progressive overload simple: beat last week by one rep or a small load jump."}}, {"@type": "Question", "name": "Where is my workout data saved?", "acceptedAnswer": {"@type": "Answer", "text": "Sign in with Google and your Sentinel Hub logs, memory and chat history are saved in the cloud, so they follow you on every device."}}, {"@type": "Question", "name": "When does Pro launch, and what will it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Pro is in the works. The launch date and price will be announced on the REPS SENTINEL YouTube channel first, and everything that is free today stays free."}}]}]}
 </script>
-<link rel="stylesheet" href="style.css?v=41.1">
+<link rel="stylesheet" href="style.css?v=41.2">
 <!-- Google Analytics (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z6LZWR7WYZ"></script>
 <script>
@@ -1851,7 +1851,7 @@ render();
   <div id="rsTourShade" class="rs-tour-shade"></div>
   <div id="rsTourSpot" class="rs-tour-spot" hidden></div>
   <div id="rsTourCard" class="rs-tour-card">
-    <img class="rs-tour-char" src="images/tour-sentinel.webp?v=41.1" alt="Serious Reps Sentinel pointing at the highlighted feature">
+    <img class="rs-tour-char" src="images/tour-sentinel.webp?v=41.2" alt="Serious Reps Sentinel pointing at the highlighted feature">
     <div class="rs-tour-bubble">
       <p class="rs-tour-kicker" id="rsTourStep">Step 1 of 9</p>
       <h2 class="rs-tour-title" id="rsTourTitle">Welcome</h2>
@@ -1956,7 +1956,7 @@ render();
   }
 
   var steps=[
-    {title:'Welcome to REPS SENTINEL',text:'I am Serious Sentinel. Let me show you around in less than one minute.',before:closeMenus,scrollTop:true},
+    {title:'Welcome to REPS SENTINEL',text:'Your training ground is ready. Let me show you where everything is, in less than one minute.',before:closeMenus,scrollTop:true},
     {title:'Learn Menu',text:'Training, Exercise Library, Nutrition and Supplements live here. Start here when you want to learn.',target:learnMenuTarget,before:openLearnMenu,scrollTop:true},
     {title:'Exercise Library',text:'Find 65 exercises by muscle and equipment, with proper form guidance.',target:function(){return learnItem('exercise');},before:openLearnMenu,scrollTop:true},
     {title:'Supplements',text:'Science-backed supplement guides, without the hype. Evidence before marketing.',target:function(){return learnItem('supplements');},before:openLearnMenu,scrollTop:true},
@@ -1991,6 +1991,10 @@ render();
     closeMenus();
     var chat=document.getElementById('sentinelChat');
     if(chat)chat.classList.remove('sc-open');
+    document.body.classList.remove('rs-chat-open');
+    var learnView=document.getElementById('learnView');
+    if(learnView&&!learnView.hidden)learnView.hidden=true;
+    document.body.style.overflow='';
     active=true; root.hidden=false;
     document.body.classList.add('rs-tour-open');
     show(0);
@@ -2012,6 +2016,26 @@ render();
     if(e.key==='ArrowRight')nextBtn.click();
     if(e.key==='ArrowLeft'&&index>0)show(index-1);
   });
+
+  root.addEventListener('wheel',function(e){
+    if(!active)return;
+    if(e.target&&e.target.closest&&e.target.closest('.rs-tour-card'))return;
+    window.scrollBy({top:e.deltaY,left:e.deltaX,behavior:'auto'});
+    requestAnimationFrame(positionSpot);
+  },{passive:true});
+  var lastTouchY=null;
+  root.addEventListener('touchstart',function(e){
+    if(e.target&&e.target.closest&&e.target.closest('.rs-tour-card')){lastTouchY=null;return;}
+    lastTouchY=e.touches&&e.touches[0]?e.touches[0].clientY:null;
+  },{passive:true});
+  root.addEventListener('touchmove',function(e){
+    if(!active||lastTouchY===null||!e.touches||!e.touches[0])return;
+    var y=e.touches[0].clientY;
+    window.scrollBy({top:lastTouchY-y,behavior:'auto'});
+    lastTouchY=y;
+    requestAnimationFrame(positionSpot);
+  },{passive:true});
+  root.addEventListener('touchend',function(){lastTouchY=null;},{passive:true});
   window.addEventListener('resize',positionSpot);
   window.addEventListener('scroll',function(){if(active)positionSpot();},{passive:true});
 
@@ -2022,8 +2046,11 @@ render();
     replay.type='button'; replay.id='rsTourReplay'; replay.className='drawer-tour-btn';
     replay.textContent='▶ Website Tour';
     replay.addEventListener('click',function(){closeMenus();setTimeout(start,180);});
+    var links=document.getElementById('drawerLearnLinks');
     var cta=drawer.querySelector('.drawer-cta');
-    if(cta)drawer.insertBefore(replay,cta);else drawer.appendChild(replay);
+    if(links&&links.parentNode===drawer)drawer.insertBefore(replay,links.nextSibling);
+    else if(cta)drawer.insertBefore(replay,cta);
+    else drawer.appendChild(replay);
   }
 
   function busy(){

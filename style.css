@@ -1138,3 +1138,23 @@ body.dark .ex-card-body{background:linear-gradient(180deg,#ffffff,#eef2fd)}
   .rs-tour-spot{transition:none!important}
 }
 
+/* Update 41.2: drawer + tour scroll fix */
+.drawer{
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-gutter:stable;
+  padding-bottom:30px;
+}
+.drawer>*{flex:0 0 auto}
+.drawer p{margin-top:18px}
+.drawer-head{
+  position:sticky;
+  top:-18px;
+  z-index:3;
+  background:var(--card);
+  padding-top:18px;
+  padding-bottom:8px;
+}
+.rs-tour{overscroll-behavior:contain}
+

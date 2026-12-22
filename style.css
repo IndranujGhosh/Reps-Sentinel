@@ -1158,7 +1158,7 @@ body.dark .ex-card-body{background:linear-gradient(180deg,#ffffff,#eef2fd)}
 }
 .rs-tour{overscroll-behavior:contain}
 
-/* Update 42: Training page */
+/* Update 42.1: Training page, static section nav fix */
 .train-page{color:#111827}
 .train-hero{display:grid;grid-template-columns:1.15fr .85fr;background:linear-gradient(130deg,#111827,#1e293b 60%,#334155);border:3px solid #111827;border-radius:28px;box-shadow:8px 8px 0 #111827;overflow:hidden;color:#fff}
 .train-hero-copy{padding:38px 34px}
@@ -1176,10 +1176,10 @@ body.dark .ex-card-body{background:linear-gradient(180deg,#ffffff,#eef2fd)}
 .train-hero-art{position:relative;display:grid;place-items:end center;background:radial-gradient(circle at 50% 42%,rgba(250,204,21,.55),rgba(250,204,21,.08) 58%,transparent 72%);min-height:460px;padding:24px 18px 0}
 .train-hero-art img{max-height:500px;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
 .train-hero-art span{position:absolute;top:22px;right:22px;background:#facc15;color:#111827;border:3px solid #111827;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:900;transform:rotate(3deg)}
-.train-nav{position:sticky;top:84px;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:14px 2px 6px;scrollbar-width:none}
+.train-nav{position:static;display:flex;gap:8px;overflow-x:auto;margin-top:18px;padding:4px 2px 8px;scrollbar-width:none}
 .train-nav::-webkit-scrollbar{display:none}
 .train-nav button{flex:0 0 auto;background:#fff;border:3px solid #111827;border-radius:999px;padding:9px 16px;font-weight:900;cursor:pointer;box-shadow:3px 3px 0 #111827}
-.train-section{scroll-margin-top:150px;margin-top:34px}
+.train-section{scroll-margin-top:110px;margin-top:28px}
 .train-kicker{color:#b45309;font-weight:900;letter-spacing:.14em;font-size:12px;text-transform:uppercase;margin:0 0 8px}
 .train-section h3{font-size:clamp(30px,4.5vw,44px);line-height:1.05;text-transform:uppercase;margin:0 0 12px}
 .train-sub{color:#475569;line-height:1.65;max-width:68ch}
@@ -1250,7 +1250,6 @@ body.dark .ex-card-body{background:linear-gradient(180deg,#ffffff,#eef2fd)}
   .train-hero-copy{padding:28px 22px}
   .train-stats,.train-result-grid{grid-template-columns:1fr}
   .train-rule-grid,.train-split-grid,.train-recovery-grid{grid-template-columns:1fr}
-  .train-nav{top:76px}
   .train-final{padding:26px 22px}
 }
 

@@ -1253,3 +1253,129 @@ body.dark .ex-card-body{background:linear-gradient(180deg,#ffffff,#eef2fd)}
   .train-final{padding:26px 22px}
 }
 
+/* Update 43: Nutrition page, US + India kitchens */
+.footer-learn-btn{display:block;background:none;border:0;padding:0;margin:0 0 8px;color:inherit;font:inherit;font-weight:700;cursor:pointer;text-align:left}
+.footer-learn-btn:hover{text-decoration:underline}
+.nut-page{color:#111827}
+.nut-hero{display:grid;grid-template-columns:1.15fr .85fr;background:linear-gradient(130deg,#111827,#1e293b 58%,#14532d);border:3px solid #111827;border-radius:28px;box-shadow:8px 8px 0 #111827;overflow:hidden;color:#fff}
+.nut-hero-copy{padding:38px 34px}
+.nut-eyebrow{color:#facc15;font-weight:900;letter-spacing:.14em;font-size:12px;text-transform:uppercase;margin:0 0 14px}
+.nut-hero h2{font-size:clamp(42px,6vw,68px);line-height:1.02;text-transform:uppercase;margin:0 0 16px}
+.nut-hero h2 span{color:#facc15}
+.nut-hero-copy>p:not(.nut-eyebrow):not(.nut-region-line){color:#dbeafe;line-height:1.65;max-width:58ch}
+.nut-region-line{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.nut-region-line span{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 12px;font-weight:900;font-size:13px}
+.nut-hero-btns,.nut-result-btns,.nut-cta-row,.nut-final-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.nut-btn-yellow,.nut-result-btns button:first-child,.nut-cta-row button:first-child,.nut-final-btns button:first-child{background:#facc15;color:#111827;border:3px solid #111827;border-radius:999px;padding:12px 20px;font-weight:900;cursor:pointer;box-shadow:4px 4px 0 #111827}
+.nut-btn-ghost,.nut-result-btns button:last-child,.nut-cta-row button:last-child,.nut-final-btns button:last-child{background:#fff;color:#111827;border:3px solid #111827;border-radius:999px;padding:12px 20px;font-weight:900;cursor:pointer}
+.nut-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px}
+.nut-stats div{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.22);border-radius:16px;padding:12px}
+.nut-stats strong{display:block;color:#facc15;font-size:23px;line-height:1.05}
+.nut-stats span{font-size:12px;font-weight:800;color:#dbeafe;text-transform:uppercase;letter-spacing:.05em}
+.nut-hero-art{position:relative;display:grid;place-items:end center;background:radial-gradient(circle at 50% 42%,rgba(250,204,21,.55),rgba(34,197,94,.18) 52%,transparent 74%);min-height:460px;padding:24px 18px 0;overflow:hidden}
+.nut-hero-art img{max-height:500px;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
+.nut-hero-art>span{position:absolute;top:22px;right:22px;background:#facc15;color:#111827;border:3px solid #111827;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:900;transform:rotate(3deg);z-index:2}
+.nut-chip{position:absolute;background:#fff;color:#111827;border:3px solid #111827;border-radius:999px;padding:7px 12px;font-style:normal;font-size:12px;font-weight:900;box-shadow:3px 3px 0 #111827;z-index:2}
+.nut-chip-a{left:18px;top:92px;transform:rotate(-5deg)}
+.nut-chip-b{right:18px;top:170px;transform:rotate(4deg)}
+.nut-chip-c{left:24px;bottom:92px;transform:rotate(3deg)}
+.nut-nav{position:static;display:flex;gap:8px;overflow-x:auto;margin-top:18px;padding:4px 2px 8px;scrollbar-width:none}
+.nut-nav::-webkit-scrollbar{display:none}
+.nut-nav button{flex:0 0 auto;background:#fff;color:#111827;border:3px solid #111827;border-radius:999px;padding:9px 16px;font-weight:900;cursor:pointer;box-shadow:3px 3px 0 #111827}
+.nut-section{scroll-margin-top:110px;margin-top:30px}
+.nut-kicker{color:#15803d;font-weight:900;letter-spacing:.14em;font-size:12px;text-transform:uppercase;margin:0 0 8px}
+.nut-section h3{font-size:clamp(30px,4.5vw,44px);line-height:1.05;text-transform:uppercase;margin:0 0 12px;color:#111827}
+.nut-sub{color:#475569;line-height:1.65;max-width:72ch}
+.nut-finder{display:grid;grid-template-columns:1fr 1.1fr;gap:18px;margin-top:20px}
+.nut-controls,.nut-result{background:#fff;border:3px solid #111827;border-radius:24px;box-shadow:7px 7px 0 #111827;padding:24px}
+.nut-control-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.nut-control-head>strong{text-transform:uppercase;letter-spacing:.06em}
+.nut-choice{display:flex;flex-wrap:wrap;gap:8px}
+.nut-choice button{background:#eef2fd;color:#111827;border:3px solid #111827;border-radius:999px;padding:10px 16px;font-weight:900;cursor:pointer}
+.nut-choice button.active{background:#111827;color:#facc15}
+.nut-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.nut-form-grid label{font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:12px;color:#334155}
+.nut-form-grid input,.nut-form-grid select{display:block;width:100%;margin-top:7px;background:#fff;color:#111827;border:3px solid #111827;border-radius:14px;padding:12px;font-weight:800;text-transform:none;letter-spacing:0}
+.nut-wide{grid-column:1/-1}
+.nut-label{font-weight:900;text-transform:uppercase;letter-spacing:.06em;font-size:13px;margin:20px 0 8px;color:#111827}
+.nut-small{color:#64748b;line-height:1.6;font-size:14px;margin:18px 0 0}
+.nut-result{background:#111827;color:#fff}
+.nut-result>span{color:#facc15;font-weight:900;letter-spacing:.12em;font-size:12px}
+.nut-cal{display:flex;align-items:baseline;gap:10px;margin:10px 0 4px}
+.nut-cal strong{font-size:clamp(44px,7vw,68px);line-height:1;color:#fff}
+.nut-cal small{color:#facc15;font-weight:900;text-transform:uppercase}
+.nut-result p{color:#dbeafe;line-height:1.65}
+.nut-result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.nut-result-grid div{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);border-radius:16px;padding:12px}
+.nut-result-grid small{display:block;color:#bfdbfe;font-weight:800;text-transform:uppercase;font-size:11px;letter-spacing:.06em;margin-bottom:5px}
+.nut-result-grid strong{color:#facc15;line-height:1.3}
+.nut-rule-grid,.nut-goal-grid,.nut-meal-grid,.nut-three{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+.nut-goal-grid,.nut-three{grid-template-columns:repeat(3,1fr)}
+.nut-rule-grid article,.nut-goal-grid article,.nut-meal-grid article,.nut-two article,.nut-three article{background:#fff;border:3px solid #111827;border-radius:22px;box-shadow:6px 6px 0 #111827;padding:22px;position:relative;color:#111827}
+.nut-rule-grid article>span{position:absolute;top:16px;right:18px;color:#cbd5e1;font-weight:900}
+.nut-rule-grid strong{font-size:32px;color:#15803d;line-height:1;text-transform:uppercase}
+.nut-rule-grid h4,.nut-goal-grid h4,.nut-meal-grid h4,.nut-two h4,.nut-three h4{margin:10px 0 8px;font-size:20px;line-height:1.2}
+.nut-rule-grid p,.nut-goal-grid p,.nut-meal-grid p,.nut-two p,.nut-three p{color:#475569;line-height:1.65}
+.nut-goal-grid article>span,.nut-meal-grid article>span{font-size:12px;font-weight:900;letter-spacing:.1em;color:#15803d;text-transform:uppercase}
+.nut-goal-grid article.featured{background:#fef9c3}
+.nut-goal-grid ul,.nut-two ul{padding-left:19px;color:#334155;line-height:1.7}
+.nut-plate-controls{display:flex;flex-wrap:wrap;gap:18px;align-items:end;justify-content:space-between;background:#fff;border:3px solid #111827;border-radius:22px;box-shadow:6px 6px 0 #111827;padding:20px;margin-top:20px}
+.nut-plate-controls .nut-label{margin-top:0}
+.nut-plate-total{background:#111827;color:#fff;border-radius:16px;padding:14px 18px;min-width:170px}
+.nut-plate-total small{display:block;color:#bfdbfe;font-weight:800;text-transform:uppercase;font-size:11px;letter-spacing:.06em}
+.nut-plate-total strong{color:#facc15;font-size:30px;line-height:1.1}
+.nut-meal-grid article strong{color:#15803d}
+.nut-formula{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.nut-formula div{background:#111827;color:#fff;border:3px solid #111827;border-radius:18px;padding:16px;text-align:center}
+.nut-formula strong{display:block;color:#facc15;font-size:22px;text-transform:uppercase}
+.nut-formula span{color:#dbeafe;font-weight:800}
+.nut-note{background:#fff;border:3px solid #111827;border-left:10px solid #22c55e;border-radius:16px;padding:16px 18px;line-height:1.65;color:#334155;margin-top:18px}
+.nut-food-filters{margin-top:18px}
+.nut-food-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.nut-food-grid article{background:#fff;border:3px solid #111827;border-radius:20px;box-shadow:5px 5px 0 #111827;padding:18px;color:#111827}
+.nut-food-grid article[hidden]{display:none}
+.nut-food-grid span{display:inline-block;background:#dcfce7;border:2px solid #111827;border-radius:999px;padding:4px 10px;font-weight:900;color:#14532d}
+.nut-food-grid h4{margin:12px 0 5px;font-size:19px}
+.nut-food-grid p{margin:0;color:#475569;font-weight:700}
+.nut-food-grid small{display:block;margin-top:10px;color:#64748b;font-weight:800;text-transform:uppercase;font-size:11px;letter-spacing:.05em}
+.nut-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.nut-three article>span{font-size:30px}
+.nut-myths{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.nut-myths span{background:#111827;color:#fff;border:3px solid #111827;border-radius:999px;padding:11px 16px;font-weight:900}
+.nut-faq{display:grid;gap:12px;margin-top:18px}
+.nut-faq details{background:#fff;border:3px solid #111827;border-radius:18px;box-shadow:5px 5px 0 #111827;padding:16px 18px;color:#111827}
+.nut-faq summary{font-weight:900;cursor:pointer;font-size:18px}
+.nut-faq p{color:#475569;line-height:1.65}
+.nut-refs{color:#64748b;font-size:14px;line-height:1.65;margin-top:18px}
+.nut-library{display:flex;justify-content:space-between;gap:24px;align-items:center;background:#fef9c3;border:3px solid #111827;border-radius:28px;box-shadow:8px 8px 0 #111827;padding:30px;margin-top:38px;color:#111827}
+.nut-library .nut-eyebrow{color:#15803d}
+.nut-library h3{font-size:clamp(30px,4.5vw,46px);line-height:1.05;text-transform:uppercase;margin:0 0 10px}
+.nut-library p:not(.nut-eyebrow){color:#475569;line-height:1.65;max-width:62ch}
+.nut-library a{flex:0 0 auto;background:#111827;color:#facc15;border:3px solid #111827;border-radius:999px;padding:13px 20px;font-weight:900;text-decoration:none;box-shadow:4px 4px 0 #111827}
+.nut-final{display:flex;justify-content:space-between;gap:24px;align-items:center;background:linear-gradient(130deg,#111827,#14532d);border:3px solid #111827;border-radius:28px;box-shadow:8px 8px 0 #111827;color:#fff;padding:32px;margin-top:24px}
+.nut-final h3{font-size:clamp(32px,5vw,50px);line-height:1.02;text-transform:uppercase;margin:0 0 10px}
+.nut-final p{color:#dbeafe}
+body.dark .nut-section h3{color:#f8fafc}
+body.dark .nut-sub,body.dark .nut-refs{color:#cbd5e1}
+body.dark .nut-kicker{color:#facc15}
+body.dark .nut-nav button{background:#1e293b;color:#f8fafc;border-color:#facc15;box-shadow:3px 3px 0 rgba(250,204,21,.85)}
+@media(max-width:1000px){
+  .nut-rule-grid,.nut-food-grid{grid-template-columns:1fr 1fr}
+  .nut-meal-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:900px){
+  .nut-hero,.nut-finder,.nut-two{grid-template-columns:1fr}
+  .nut-hero-art{min-height:340px}
+  .nut-hero-art img{max-height:380px}
+  .nut-goal-grid,.nut-three{grid-template-columns:1fr}
+  .nut-library,.nut-final{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:600px){
+  .nut-hero-copy{padding:28px 22px}
+  .nut-stats,.nut-result-grid,.nut-formula{grid-template-columns:1fr}
+  .nut-rule-grid,.nut-meal-grid,.nut-food-grid{grid-template-columns:1fr}
+  .nut-form-grid{grid-template-columns:1fr}
+  .nut-controls,.nut-result,.nut-library,.nut-final{padding:22px}
+  .nut-chip-a{top:74px}.nut-chip-b{top:150px}.nut-chip-c{bottom:70px}
+}
+

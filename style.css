@@ -1415,3 +1415,43 @@ body.dark .trust-contact-card{background:var(--bg2)}
 .trust-inline-btn{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline}
 .trust-inline-btn:hover{color:var(--yellow)}
 @media(max-width:719px){.footer-grid{grid-template-columns:1fr 1fr}.footer-brand{grid-column:1/-1}}
+
+/* Update 45: Free 7-Day Starter Plan form */
+.free-plan-section{padding-top:44px}
+.free-plan-card{
+  display:grid;gap:22px;position:relative;overflow:hidden;
+  background:var(--card);border:3px solid var(--line);border-radius:24px;
+  box-shadow:var(--shadow);padding:24px;
+}
+.free-plan-card::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:12px;
+  background:repeating-linear-gradient(45deg,var(--yellow) 0 18px,#111827 18px 36px);
+}
+.free-plan-copy{padding-top:8px}
+.free-plan-list{list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
+.free-plan-list li{
+  display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-items:start;
+  font-weight:800;
+}
+.free-plan-list li::before{
+  content:"✓";grid-row:span 2;width:30px;height:30px;display:grid;place-items:center;
+  background:var(--yellow);color:#111827;border:3px solid #111827;border-radius:50%;
+  font-weight:900;line-height:1;box-shadow:3px 3px 0 #111827;
+}
+.free-plan-list strong{text-transform:uppercase;letter-spacing:.02em}
+.free-plan-list span{color:var(--muted);font-weight:700}
+.free-plan-note{
+  margin:18px 0 0;padding:14px 16px;border:3px dashed var(--line);border-radius:16px;
+  background:color-mix(in srgb,var(--yellow) 18%,var(--card));color:var(--ink2);font-weight:700;
+}
+.free-plan-form{
+  background:#ffffff;border:3px solid #111827;border-radius:18px;
+  box-shadow:5px 5px 0 #111827;padding:10px;min-height:340px;
+  display:flex;align-items:flex-start;justify-content:center;overflow:hidden;
+}
+.free-plan-form .ml-embedded{width:100%;max-width:520px}
+@media (min-width:860px){
+  .free-plan-card{grid-template-columns:1.05fr .95fr;align-items:center;padding:36px;gap:30px}
+  .free-plan-form{padding:14px}
+}
+

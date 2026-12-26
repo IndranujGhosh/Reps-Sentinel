@@ -1455,3 +1455,48 @@ body.dark .trust-contact-card{background:var(--bg2)}
   .free-plan-form{padding:14px}
 }
 
+/* Update 46: Program Finder quiz */
+.finder-card{position:relative;overflow:hidden;background-image:radial-gradient(circle,rgba(17,24,39,.10) 1.2px,transparent 1.3px);background-size:18px 18px}
+body.dark .finder-card{background-image:radial-gradient(circle,rgba(250,204,21,.14) 1.2px,transparent 1.3px)}
+.finder-badge{position:absolute;top:18px;right:-34px;transform:rotate(8deg);background:var(--yellow);color:#111827;border:3px solid #111827;padding:7px 42px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;font-size:.78rem;box-shadow:3px 3px 0 #111827}
+.finder-speech{display:flex;gap:12px;align-items:center;background:var(--bg);border:3px solid var(--line);border-radius:18px;padding:12px 14px;margin:18px 0;box-shadow:4px 4px 0 var(--line)}
+.finder-speech img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:3px solid var(--line);flex:0 0 auto;background:#fff}
+.finder-speech p{margin:0;font-weight:800}
+.finder-points{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:16px 0}
+.finder-points li{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 11px;font-weight:900;text-transform:uppercase;font-size:.78rem}
+.finder-last{background:var(--yellow);color:#111827;border:3px solid #111827;border-radius:12px;padding:10px 12px;font-weight:900;box-shadow:3px 3px 0 #111827}
+.finder-hero-link{font-weight:800;color:var(--muted);margin:8px 0 0}
+.finder-hero-link a{color:var(--ink);font-weight:900;border-bottom:4px solid var(--yellow);text-decoration:none}
+.quiz-option{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:center}
+.opt-letter{width:36px;height:36px;display:grid;place-items:center;border:3px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);font-weight:900}
+.quiz-option.selected .opt-letter{background:#111827;color:var(--yellow);border-color:#111827}
+.finder-result-head{background:var(--yellow);color:#111827;border:3px solid #111827;border-radius:18px;padding:18px;box-shadow:5px 5px 0 #111827;margin:10px 0 16px}
+.finder-result-head h3{font-size:clamp(1.7rem,7vw,2.6rem);margin:0 0 6px}
+.finder-result-head p{margin:0;font-weight:900}
+.finder-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px;margin:16px 0}
+.finder-meta div{background:var(--bg);border:3px solid var(--line);border-radius:14px;padding:10px}
+.finder-meta small{display:block;color:var(--muted);font-weight:900;text-transform:uppercase;letter-spacing:.06em;font-size:.72rem}
+.finder-meta strong{display:block;margin-top:3px}
+.finder-why{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px}
+.finder-why li{position:relative;background:var(--card);border:3px solid var(--line);border-radius:14px;padding:12px 12px 12px 44px;font-weight:800}
+.finder-why li::before{content:"\2713";position:absolute;left:12px;top:12px;width:24px;height:24px;display:grid;place-items:center;background:var(--yellow);color:#111827;border:2px solid #111827;border-radius:50%;font-weight:900}
+.finder-alt{margin-top:20px;background:var(--bg);border:3px dashed var(--line);border-radius:18px;padding:16px}
+.finder-alt h4{margin:4px 0 6px;font-size:1.2rem;text-transform:uppercase}
+.finder-alt p{color:var(--muted);font-weight:700}
+.finder-note{margin-top:16px}
+.finder-retake{margin-top:8px;background:none;border:none;color:var(--ink);font-weight:900;text-transform:uppercase;letter-spacing:.04em;border-bottom:4px solid var(--yellow);padding:4px 0;cursor:pointer}
+.finder-bar{position:fixed;left:12px;right:12px;bottom:92px;z-index:9990;display:flex;align-items:center;gap:10px;background:#111827;color:#fff;border:3px solid var(--yellow);border-radius:18px;box-shadow:6px 6px 0 rgba(17,24,39,.45);padding:10px 10px 10px 14px}
+.finder-bar[hidden]{display:none!important}
+.finder-bar-text{flex:1;min-width:0;line-height:1.2}
+.finder-bar-text strong{display:block;font-size:.92rem}
+.finder-bar-text span{display:block;color:#fde68a;font-size:.8rem;font-weight:800;margin-top:2px}
+.finder-bar a{background:var(--yellow);color:#111827;text-decoration:none;font-weight:900;text-transform:uppercase;font-size:.82rem;border:3px solid #111827;border-radius:12px;padding:10px 12px;white-space:nowrap}
+.finder-bar button{width:34px;height:34px;border-radius:50%;border:2px solid #fff;background:transparent;color:#fff;font-size:1.2rem;line-height:1;cursor:pointer;flex:0 0 auto}
+@media (min-width:720px){
+  .finder-bar{left:50%;right:auto;bottom:14px;transform:translateX(-50%);width:min(640px,calc(100% - 32px))}
+  .finder-bar-text strong{font-size:1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .quiz-option,.finder-bar{transition:none}
+}
+

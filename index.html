@@ -23,7 +23,7 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://indranujghosh.github.io/Reps-Sentinel/#organization", "name": "REPS SENTINEL", "url": "https://indranujghosh.github.io/Reps-Sentinel/", "slogan": "Train smarter. Build stronger. Become stronger than yesterday.", "logo": "https://indranujghosh.github.io/Reps-Sentinel/images/logo.png", "sameAs": ["https://www.youtube.com/@Reps-Sentinel"]}, {"@type": "WebSite", "@id": "https://indranujghosh.github.io/Reps-Sentinel/#website", "url": "https://indranujghosh.github.io/Reps-Sentinel/", "name": "REPS SENTINEL", "description": "Science-based muscle building by REPS SENTINEL. Free programs, 65-exercise library, nutrition targets, calculators, supplement guides and Sentinel Hub tracker. No bro-science.", "publisher": {"@id": "https://indranujghosh.github.io/Reps-Sentinel/#organization"}, "inLanguage": "en"}, {"@type": "FAQPage", "@id": "https://indranujghosh.github.io/Reps-Sentinel/#faq", "mainEntity": [{"@type": "Question", "name": "I am a beginner. Where do I start?", "acceptedAnswer": {"@type": "Answer", "text": "Start with Full Body Foundation, 3x per week. Learn squat, press, row and hinge with light weight, log every set, and add a little each week."}}, {"@type": "Question", "name": "What equipment do I need?", "acceptedAnswer": {"@type": "Answer", "text": "A barbell, rack, bench and dumbbells cover almost everything. Dumbbell only swaps are given in the guides for home training."}}, {"@type": "Question", "name": "How often should I train?", "acceptedAnswer": {"@type": "Answer", "text": "Most lifters grow well on 3 to 5 sessions per week. Pick the number you can repeat every week, not the maximum you can survive once."}}, {"@type": "Question", "name": "Why track sets and reps?", "acceptedAnswer": {"@type": "Answer", "text": "If you do not log it, you are guessing. Tracking makes progressive overload simple: beat last week by one rep or a small load jump."}}, {"@type": "Question", "name": "Where is my workout data saved?", "acceptedAnswer": {"@type": "Answer", "text": "Sign in with Google and your Sentinel Hub logs, memory and chat history are saved in the cloud, so they follow you on every device."}}, {"@type": "Question", "name": "When does Pro launch, and what will it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Pro is in the works. The launch date and price will be announced on the REPS SENTINEL YouTube channel first, and everything that is free today stays free."}}]}]}
 </script>
-<link rel="stylesheet" href="style.css?v=45">
+<link rel="stylesheet" href="style.css?v=48">
 <!-- Google Analytics (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z6LZWR7WYZ"></script>
 <script>
@@ -88,8 +88,8 @@
     <button type="button" data-learn="supplements">🧪 Supplements</button>
   </div>
   <a href="#free-plan">Free 7-Day Plan</a>
-  <a href="#programs">Programs</a>
-  <a href="#quiz">Find My Program</a>
+  <a href="programs.html">Programs</a>
+  <a href="programs.html#quiz">Find My Program</a>
   <a href="#guides">Guides &amp; Exercise Library</a>
   <a href="#videos">Videos</a>
   <a href="#tools">Calculators &amp; Tools</a>
@@ -118,10 +118,10 @@
     </ul>
     <div class="cta-row">
       <a class="btn btn-primary" href="#hub">Get Started Free</a>
-      <a class="btn btn-ghost" href="#programs">Explore Programs</a>
+      <a class="btn btn-ghost" href="programs.html">Explore Programs</a>
     </div>
     <p class="free-note">Free to start • No download required</p>
-    <p class="finder-hero-link">Not sure where to start? <a href="#quiz">Take the 60 second Program Finder</a></p>
+    <p class="finder-hero-link">Not sure where to start? <a href="programs.html#quiz">Take the 60 second Program Finder</a></p>
     <a class="yt-link" href="https://www.youtube.com/@Reps-Sentinel" target="_blank" rel="noopener">▶ Subscribe on YouTube: @Reps-Sentinel</a>
     <div class="hero-showcase">
       <figure class="sentinel-stage">
@@ -374,12 +374,12 @@
       </div>
 
       <div class="smap-branch">
-        <a class="smap-card smap-yes" href="#quiz">
+        <a class="smap-card smap-yes" href="programs.html#quiz">
           <span class="smap-tag">Yes</span>
           <strong>Take the Quiz</strong>
           <small>Find My Program in 60 seconds</small>
         </a>
-        <a class="smap-card" href="#programs">
+        <a class="smap-card" href="programs.html">
           <span class="smap-tag">No, I know my goal</span>
           <strong>Pick a Program</strong>
           <small>Full Body, Upper/Lower, Push Pull Legs</small>
@@ -389,7 +389,7 @@
       <div class="smap-arrow" aria-hidden="true">&#8595;</div>
 
       <div class="smap-path">
-        <a class="smap-card smap-step" href="#programs">
+        <a class="smap-card smap-step" href="programs.html">
           <span class="smap-num">1</span>
           <strong>Plan it</strong>
           <small>Follow your program week by week</small>
@@ -507,149 +507,28 @@
           <p>Take the guesswork out of training with a structured Sentinel system.</p>
           <ul><li>Structured training weeks</li><li>Progression rules done for you</li><li>Exercise substitutions</li></ul>
           <p class="path-price">Sentinel pick</p>
-          <a class="btn btn-ghost" href="#programs">Explore programs</a>
+          <a class="btn btn-ghost" href="programs.html">Explore programs</a>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- PROGRAMS -->
+  <!-- PROGRAMS TEASER -->
   <section id="programs" class="wrap section">
     <p class="kicker">Programs</p>
     <h2>Pick a path.<br>Follow the <span class="hl">plan.</span></h2>
-    <p class="lead">Four clear paths, from your first week to high volume training. Filter by your level, goal or schedule.</p>
-    <div class="program-filters" role="group" aria-label="Filter programs">
-      <button type="button" class="program-filter-btn active" data-filter="all" aria-pressed="true">All programs</button>
-      <button type="button" class="program-filter-btn" data-filter="beginner" aria-pressed="false">Beginner</button>
-      <button type="button" class="program-filter-btn" data-filter="fatloss" aria-pressed="false">Fat loss</button>
-      <button type="button" class="program-filter-btn" data-filter="muscle" aria-pressed="false">Build muscle</button>
-      <button type="button" class="program-filter-btn" data-filter="strength" aria-pressed="false">Strength</button>
-      <button type="button" class="program-filter-btn" data-filter="days3" aria-pressed="false">3 days</button>
-      <button type="button" class="program-filter-btn" data-filter="days45" aria-pressed="false">4 to 5 days</button>
+    <p class="lead">Four clear paths, from your first week to high volume training. Take the quiz, or browse every program on the Programs page.</p>
+    <div class="program-teaser-grid">
+      <a class="program-teaser-card" href="programs.html#free-starter"><span class="program-teaser-badge">Start here</span><strong>Free 7-Day Starter Plan</strong><small>Beginner &bull; 3 days &bull; Free by email</small><span class="program-teaser-arrow">See program &rarr;</span></a>
+      <a class="program-teaser-card" href="programs.html#full-body"><strong>Full Body Foundation</strong><small>Beginner &bull; 3 days &bull; 8 weeks</small><span class="program-teaser-arrow">See program &rarr;</span></a>
+      <a class="program-teaser-card" href="programs.html#upper-lower"><strong>Upper / Lower Sentinel</strong><small>Intermediate &bull; 4 days &bull; 10 weeks</small><span class="program-teaser-arrow">See program &rarr;</span></a>
+      <a class="program-teaser-card" href="programs.html#push-pull-legs"><strong>Push Pull Legs+</strong><small>Advanced &bull; 5 days &bull; 12 weeks</small><span class="program-teaser-arrow">See program &rarr;</span></a>
     </div>
-    <p id="programCount" class="program-count" aria-live="polite">Showing 4 programs</p>
-    <div class="cards program-grid">
-      <article class="card program program-card" data-filter="beginner fatloss muscle days3">
-        <span class="program-badge">Start here</span>
-        <div class="tags"><span>Free</span><span>3x / week</span><span>Beginner</span></div>
-        <h3>Free 7-Day Starter Plan</h3>
-        <p>One simple week by email. Three workouts, easy meal options, and one clear protein target.</p>
-        <p class="program-best"><strong>Best for:</strong> busy beginners who want proof before a full program.</p>
-        <div class="program-meta-grid"><div><small>Level</small><strong>Beginner</strong></div><div><small>Goal</small><strong>Fat loss + muscle</strong></div><div><small>Days</small><strong>3 days</strong></div><div><small>Length</small><strong>7 days</strong></div><div><small>Session</small><strong>45 to 60 min</strong></div><div><small>Equipment</small><strong>Gym or dumbbells</strong></div></div>
-        <details class="program-details"><summary>What is inside</summary>
-          <ul><li><strong>3 workouts:</strong> simple full body sessions</li>
-          <li><strong>Food:</strong> easy meal options for busy days</li>
-          <li><strong>Protein:</strong> one clear daily target</li>
-          <li><strong>Next step:</strong> finish the week, then pick your program below.</li></ul>
-        </details>
-        <a class="btn btn-small" href="#free-plan">Get free plan</a>
-      </article>
-      <article class="card program program-card" data-filter="beginner fatloss muscle strength days3">
-        <span class="program-badge">Foundation</span>
-        <div class="tags"><span>3x / week</span><span>Beginner</span></div>
-        <h3>Full Body Foundation</h3>
-        <p>Squat, press, row, hinge. Learn the big patterns and add weight every week.</p>
-        <p class="program-best"><strong>Best for:</strong> first year of training, 3 repeatable days.</p>
-        <div class="program-meta-grid"><div><small>Level</small><strong>Beginner</strong></div><div><small>Goal</small><strong>Muscle + strength</strong></div><div><small>Days</small><strong>3 days</strong></div><div><small>Length</small><strong>8 weeks</strong></div><div><small>Session</small><strong>45 to 60 min</strong></div><div><small>Equipment</small><strong>Full gym</strong></div></div>
-        <details class="program-details"><summary>See the week</summary>
-          <ul><li><strong>Day A:</strong> Squat, Bench Press, Barbell Row</li>
-          <li><strong>Day B:</strong> Romanian Deadlift, Overhead Press, Lat Pulldown</li>
-          <li><strong>Day C:</strong> Leg Press, Incline DB Press, Cable Row</li>
-          <li><strong>Progression:</strong> hit the top of the rep range on every set, add 2.5 kg next time.</li></ul>
-        </details>
-        <button type="button" class="btn btn-small load-program" data-program="fullbody">Load in Hub</button>
-      </article>
-      <article class="card program program-card" data-filter="intermediate muscle strength days45">
-        <span class="program-badge">Step up</span>
-        <div class="tags"><span>4x / week</span><span>Intermediate</span></div>
-        <h3>Upper / Lower Sentinel</h3>
-        <p>Two upper days, two lower days. Strength first, hypertrophy work after.</p>
-        <p class="program-best"><strong>Best for:</strong> 1 to 3 years in, past beginner gains.</p>
-        <div class="program-meta-grid"><div><small>Level</small><strong>Intermediate</strong></div><div><small>Goal</small><strong>Muscle + strength</strong></div><div><small>Days</small><strong>4 days</strong></div><div><small>Length</small><strong>10 weeks</strong></div><div><small>Session</small><strong>60 to 75 min</strong></div><div><small>Equipment</small><strong>Full gym</strong></div></div>
-        <details class="program-details"><summary>See the week</summary>
-          <ul><li><strong>Upper A:</strong> Bench Press, Row, Lateral Raise, Arms</li>
-          <li><strong>Lower A:</strong> Squat, Romanian Deadlift, Leg Curl, Calves</li>
-          <li><strong>Upper B:</strong> Overhead Press, Pull-Up, Incline Press, Arms</li>
-          <li><strong>Lower B:</strong> Deadlift variation, Leg Press, Split Squat, Calves</li>
-          <li><strong>Progression:</strong> double progression, reps first, then load.</li></ul>
-        </details>
-        <button type="button" class="btn btn-small load-program" data-program="upperlower">Load in Hub</button>
-      </article>
-      <article class="card program program-card" data-filter="advanced muscle days45">
-        <span class="program-badge">High volume</span>
-        <div class="tags"><span>5x / week</span><span>Advanced</span></div>
-        <h3>Push Pull Legs+</h3>
-        <p>Higher volume split for lifters who recover well and log every set.</p>
-        <p class="program-best"><strong>Best for:</strong> advanced lifters with recovery dialed in.</p>
-        <div class="program-meta-grid"><div><small>Level</small><strong>Advanced</strong></div><div><small>Goal</small><strong>Build muscle</strong></div><div><small>Days</small><strong>5 days</strong></div><div><small>Length</small><strong>12 weeks</strong></div><div><small>Session</small><strong>70 to 90 min</strong></div><div><small>Equipment</small><strong>Full gym</strong></div></div>
-        <details class="program-details"><summary>See the week</summary>
-          <ul><li><strong>Push:</strong> Bench, Incline, Overhead Press, Lateral Raise, Triceps</li>
-          <li><strong>Pull:</strong> Row, Pull-Up, Rear Delts, Biceps</li>
-          <li><strong>Legs:</strong> Squat, Romanian Deadlift, Leg Press, Calves</li>
-          <li><strong>+ Day:</strong> weak-point and arm specialization</li>
-          <li><strong>Progression:</strong> add sets across the block, deload when performance drops two sessions in a row.</li></ul>
-        </details>
-        <button type="button" class="btn btn-small load-program" data-program="ppl">Load in Hub</button>
-      </article>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="programs.html">Explore all programs</a>
+      <a class="btn btn-ghost" href="programs.html#quiz">Take the Program Finder</a>
     </div>
-    <p class="program-quiz-link">Still not sure which one fits you? <a href="#quiz">Take the 60 second Program Finder</a></p>
-  </section>
-
-  <!-- FIND MY PROGRAM QUIZ -->
-  <section id="quiz" class="wrap section">
-    <div class="quiz-card finder-card">
-      <span class="finder-badge">7 questions</span>
-      <p class="kicker">Program Finder</p>
-      <h2>Confused which<br>plan <span class="hl">fits you?</span></h2>
-      <div class="finder-speech">
-        <img src="images/logo.png" alt="">
-        <p><strong>Sentinel says:</strong> Answer honestly. I will pick one clear plan, not ten options.</p>
-      </div>
-      <div id="quizStart">
-        <p class="lead">Answer seven quick questions and get matched with the program that fits your goal, experience, setup and schedule.</p>
-        <ul class="finder-points">
-          <li>No signup</li>
-          <li>Less than 60 seconds</li>
-          <li>One match plus one backup</li>
-        </ul>
-        <p id="quizLastMatch" class="finder-last" hidden></p>
-        <button type="button" id="quizBegin" class="btn btn-primary">Find my program &rarr;</button>
-        <p class="note">Free &bull; No signup needed for the quiz</p>
-      </div>
-      <div id="quizMain" hidden>
-        <div class="quiz-meta"><span id="quizStep">Question 1 of 7</span><span id="quizPct">14%</span></div>
-        <div class="quiz-track"><div id="quizBar"></div></div>
-        <p class="field-label" id="quizKicker"></p>
-        <h3 id="quizQuestion"></h3>
-        <div id="quizOptions" class="quiz-options"></div>
-        <div class="quiz-nav">
-          <button type="button" id="quizBack" class="btn btn-small btn-ghost-dark">Back</button>
-          <button type="button" id="quizNext" class="btn btn-small" disabled>Continue &rarr;</button>
-        </div>
-      </div>
-      <div id="quizResult" hidden aria-live="polite">
-        <p class="field-label">Your match</p>
-        <div class="finder-result-head">
-          <h3 id="quizResultTitle"></h3>
-          <p id="quizResultTag"></p>
-        </div>
-        <div id="quizMeta" class="finder-meta"></div>
-        <p id="quizResultText" class="lead"></p>
-        <ul id="quizWhy" class="finder-why"></ul>
-        <div class="cta-row">
-          <button type="button" id="quizLoad" class="btn btn-primary">Load in Sentinel Hub</button>
-          <a class="btn btn-ghost" href="#programs">See all programs</a>
-        </div>
-        <div class="finder-alt">
-          <p class="field-label">Also fits you</p>
-          <h4 id="quizAltTitle"></h4>
-          <p id="quizAltText"></p>
-          <button type="button" id="quizAltBtn" class="btn btn-small btn-ghost-dark"></button>
-        </div>
-        <p class="note finder-note">Education only, not medical advice. If training hurts, stop and get checked by a qualified professional.</p>
-        <button type="button" id="quizRestart" class="finder-retake">Retake quiz</button>
-      </div>
-    </div>
+    <p class="note">Quiz takes less than 60 seconds. No signup needed.</p>
   </section>
 
   <!-- GUIDES -->
@@ -1456,7 +1335,7 @@
 
 <div id="finderBar" class="finder-bar" hidden>
   <div class="finder-bar-text"><strong>Which plan fits you?</strong><span>60 second quiz</span></div>
-  <a href="#quiz">Start quiz</a>
+  <a href="programs.html#quiz">Start quiz</a>
   <button type="button" id="finderBarClose" aria-label="Close Program Finder bar">&times;</button>
 </div>
 
@@ -1468,7 +1347,7 @@
       <strong>REPS SENTINEL</strong>
       <p>Science-backed fitness education and smarter muscle building. Train smarter. Build stronger. Become stronger than yesterday.</p>
     </div>
-    <nav aria-label="Programs"><h3>Programs</h3><a href="#programs">Full Body</a><a href="#programs">Upper / Lower</a><a href="#programs">Push Pull Legs+</a></nav>
+    <nav aria-label="Programs"><h3>Programs</h3><a href="programs.html#full-body">Full Body</a><a href="programs.html#upper-lower">Upper / Lower</a><a href="programs.html#push-pull-legs">Push Pull Legs+</a></nav>
     <nav aria-label="Guides"><h3>Guides</h3><button type="button" class="footer-learn-btn" data-learn="nutrition">Nutrition</button><button type="button" class="footer-learn-btn" data-learn="training">Training</button><button type="button" class="footer-learn-btn" data-learn="supplements">Supplements</button><a href="#guides">Recovery</a></nav>
     <nav aria-label="Exercise library"><h3>Exercise Library</h3><a href="#hub">Bench Press</a><a href="#hub">Squat</a><a href="#hub">Romanian Deadlift</a></nav>
     <nav aria-label="Tools"><h3>Tools</h3><a href="#tools">BMI Calculator</a><a href="#tools">1RM Calculator</a><a href="#tools">Calorie / Macro</a><a href="#tools">Body Fat</a></nav>
@@ -3025,206 +2904,23 @@ render();
 
 <script>
 (function(){
-  var DATA={"questions": [{"key": "goal", "kicker": "Goal", "q": "What are you training for first?", "options": [{"v": "muscle", "t": "Build muscle", "s": "Size and shape first"}, {"v": "fat", "t": "Lose fat, keep muscle", "s": "Leaner without getting smaller"}, {"v": "strength", "t": "Get stronger", "s": "Bigger numbers on main lifts"}, {"v": "both", "t": "Muscle plus strength", "s": "Both, balanced progress"}]}, {"key": "experience", "kicker": "Experience", "q": "How long have you trained seriously?", "options": [{"v": "new", "t": "New", "s": "0 to 6 months, still learning form"}, {"v": "beginner", "t": "Beginner", "s": "6 to 12 months, some consistency"}, {"v": "intermediate", "t": "Intermediate", "s": "1 to 3 years, progress is slower now"}, {"v": "advanced", "t": "Advanced", "s": "3 plus years, recovery is dialed in"}]}, {"key": "days", "kicker": "Schedule", "q": "How many days can you repeat every week?", "options": [{"v": "d3", "t": "3 days", "s": "Busy but consistent"}, {"v": "d4", "t": "4 days", "s": "Good balance"}, {"v": "d5", "t": "5 days", "s": "Training is a big part of my week"}, {"v": "unsure", "t": "Not sure yet", "s": "My schedule keeps changing"}]}, {"key": "time", "kicker": "Session time", "q": "How long can one session be?", "options": [{"v": "t45", "t": "About 45 minutes", "s": "In, train, out"}, {"v": "t60", "t": "About 60 minutes", "s": "Standard session"}, {"v": "t90", "t": "75 to 90 minutes", "s": "I can take my time"}]}, {"key": "setup", "kicker": "Setup", "q": "Where will you train?", "options": [{"v": "gym", "t": "Full gym", "s": "Barbell, rack, cables, machines"}, {"v": "dumbbell", "t": "Dumbbells at home", "s": "Adjustable or fixed dumbbells"}, {"v": "limited", "t": "Limited equipment", "s": "Bands, bodyweight, basic setup"}]}, {"key": "problem", "kicker": "Biggest blocker", "q": "What is blocking you most?", "options": [{"v": "plan", "t": "No clear plan", "s": "I keep changing workouts"}, {"v": "form", "t": "Form confusion", "s": "Not sure I am doing it right"}, {"v": "plateau", "t": "Plateau", "s": "Same weights for months"}, {"v": "consistency", "t": "Consistency", "s": "Desk job, busy days, missed weeks"}]}, {"key": "recovery", "kicker": "Recovery", "q": "How is recovery right now?", "options": [{"v": "good", "t": "Good", "s": "Sleep and food are mostly sorted"}, {"v": "average", "t": "Average", "s": "Some good weeks, some messy weeks"}, {"v": "poor", "t": "Poor", "s": "Short sleep, high stress, low energy"}]}], "programs": {"starter": {"name": "Free 7-Day Starter Plan", "tag": "Start simple. Prove the week.", "intro": "One clear week by email: 3 simple workouts, easy meal options, and one protein target. Build the habit first, then level up.", "meta": [["Level", "Beginner"], ["Goal", "Fat loss and muscle"], ["Days", "3 days"], ["Length", "7 days"], ["Session", "45 to 60 min"]], "action": "free", "cta": "Get my free 7-day plan", "alt": "Best first step if you want a simple week before a full program."}, "fullbody": {"name": "Full Body Foundation", "tag": "Learn the big patterns. Add weight weekly.", "intro": "Three full body days built around squat, press, row and hinge. Simple enough to repeat, hard enough to progress.", "meta": [["Level", "Beginner"], ["Goal", "Muscle plus strength"], ["Days", "3 days"], ["Length", "8 weeks"], ["Session", "45 to 60 min"]], "action": "load:fullbody", "cta": "Load in Sentinel Hub", "alt": "A strong 3 day base you can repeat for 8 weeks."}, "upperlower": {"name": "Upper / Lower Sentinel", "tag": "Strength first. Hypertrophy after.", "intro": "Two upper days and two lower days. Main lifts first, muscle work after, with double progression built in.", "meta": [["Level", "Intermediate"], ["Goal", "Muscle plus strength"], ["Days", "4 days"], ["Length", "10 weeks"], ["Session", "60 to 75 min"]], "action": "load:upperlower", "cta": "Load in Sentinel Hub", "alt": "The balanced 4 day step up when beginner gains slow down."}, "ppl": {"name": "Push Pull Legs+", "tag": "Higher volume for lifters who recover well.", "intro": "Five training days with a weak point day. More volume, more logging, and a deload rule when performance drops.", "meta": [["Level", "Advanced"], ["Goal", "Build muscle"], ["Days", "5 days"], ["Length", "12 weeks"], ["Session", "70 to 90 min"]], "action": "load:ppl", "cta": "Load in Sentinel Hub", "alt": "Higher volume, only when schedule and recovery can support it."}}, "scores": {"goal": {"muscle": {"starter": 2, "fullbody": 3, "upperlower": 4, "ppl": 5}, "fat": {"starter": 6, "fullbody": 4, "upperlower": 2, "ppl": 0}, "strength": {"starter": 1, "fullbody": 4, "upperlower": 5, "ppl": 2}, "both": {"starter": 3, "fullbody": 5, "upperlower": 5, "ppl": 3}}, "experience": {"new": {"starter": 7, "fullbody": 5, "upperlower": -6, "ppl": -10}, "beginner": {"starter": 4, "fullbody": 6, "upperlower": 0, "ppl": -8}, "intermediate": {"starter": 0, "fullbody": 3, "upperlower": 6, "ppl": 2}, "advanced": {"starter": -2, "fullbody": 0, "upperlower": 4, "ppl": 6}}, "days": {"d3": {"starter": 5, "fullbody": 6, "upperlower": -4, "ppl": -8}, "d4": {"starter": 1, "fullbody": 3, "upperlower": 6, "ppl": -2}, "d5": {"starter": 0, "fullbody": 1, "upperlower": 3, "ppl": 6}, "unsure": {"starter": 6, "fullbody": 4, "upperlower": -2, "ppl": -6}}, "time": {"t45": {"starter": 5, "fullbody": 4, "upperlower": -2, "ppl": -8}, "t60": {"starter": 3, "fullbody": 5, "upperlower": 4, "ppl": -2}, "t90": {"starter": 0, "fullbody": 2, "upperlower": 4, "ppl": 6}}, "setup": {"gym": {"starter": 2, "fullbody": 3, "upperlower": 4, "ppl": 4}, "dumbbell": {"starter": 5, "fullbody": 4, "upperlower": 0, "ppl": -4}, "limited": {"starter": 6, "fullbody": 2, "upperlower": -4, "ppl": -8}}, "problem": {"plan": {"starter": 5, "fullbody": 4, "upperlower": 3, "ppl": 1}, "form": {"starter": 4, "fullbody": 5, "upperlower": 1, "ppl": -4}, "plateau": {"starter": 0, "fullbody": 2, "upperlower": 5, "ppl": 4}, "consistency": {"starter": 7, "fullbody": 4, "upperlower": -1, "ppl": -6}}, "recovery": {"good": {"starter": 1, "fullbody": 2, "upperlower": 3, "ppl": 5}, "average": {"starter": 3, "fullbody": 4, "upperlower": 3, "ppl": 0}, "poor": {"starter": 6, "fullbody": 4, "upperlower": -2, "ppl": -8}}}};
-  var startBox=document.getElementById('quizStart');
-  var mainBox=document.getElementById('quizMain');
-  var resultBox=document.getElementById('quizResult');
-  if(!startBox||!mainBox||!resultBox)return;
-  var beginBtn=document.getElementById('quizBegin');
-  var backBtn=document.getElementById('quizBack');
-  var nextBtn=document.getElementById('quizNext');
-  var stepEl=document.getElementById('quizStep');
-  var pctEl=document.getElementById('quizPct');
-  var barEl=document.getElementById('quizBar');
-  var kickerEl=document.getElementById('quizKicker');
-  var questionEl=document.getElementById('quizQuestion');
-  var optionsEl=document.getElementById('quizOptions');
-  var step=0,answers={},lock=false,primaryKey=null,altKey=null;
-  var letters=['A','B','C','D'];
-  function eligible(key){
-    if(key==='ppl')return (answers.experience==='intermediate'||answers.experience==='advanced')&&answers.days==='d5'&&answers.time==='t90'&&(answers.recovery==='good'||answers.recovery==='average');
-    if(key==='upperlower')return (answers.experience==='intermediate'||answers.experience==='advanced')&&(answers.days==='d4'||answers.days==='d5');
-    return true;
+  function go(){
+    try{
+      var q=new URLSearchParams(window.location.search);
+      var learn=q.get('learn');
+      if(learn){var b=document.querySelector('[data-learn="'+learn+'"]');if(b)b.click();}
+      var trust=q.get('trust');
+      if(trust){var t=document.querySelector('[data-trust="'+trust+'"]');if(t)t.click();}
+      var program=q.get('program');
+      var labels={fullbody:'Full Body',upperlower:'Upper Day',ppl:'Push Day'};
+      if(program&&labels[program]){
+        var hub=document.getElementById('hubProgram');
+        if(hub)hub.textContent=labels[program];
+      }
+    }catch(e){}
   }
-  function rankPrograms(){
-    var scores={},keys=Object.keys(DATA.programs);
-    keys.forEach(function(k){scores[k]=0;});
-    Object.keys(answers).forEach(function(qk){
-      var row=DATA.scores[qk]&&DATA.scores[qk][answers[qk]];
-      if(!row)return;
-      keys.forEach(function(k){scores[k]+=(row[k]||0);});
-    });
-    return keys.filter(eligible).sort(function(a,b){return scores[b]-scores[a];});
-  }
-  function renderQuestion(){
-    var q=DATA.questions[step];
-    var pct=Math.round((step+1)/DATA.questions.length*100);
-    stepEl.textContent='Question '+(step+1)+' of '+DATA.questions.length;
-    pctEl.textContent=pct+'%';
-    barEl.style.width=pct+'%';
-    kickerEl.textContent=q.kicker;
-    questionEl.textContent=q.q;
-    optionsEl.innerHTML='';
-    q.options.forEach(function(opt,i){
-      var btn=document.createElement('button');
-      btn.type='button';
-      btn.className='quiz-option'+(answers[q.key]===opt.v?' selected':'');
-      btn.setAttribute('aria-pressed',answers[q.key]===opt.v?'true':'false');
-      btn.innerHTML='<span class="opt-letter">'+letters[i]+'</span><span><strong>'+opt.t+'</strong><small>'+opt.s+'</small></span>';
-      btn.addEventListener('click',function(){choose(q.key,opt.v,btn);});
-      optionsEl.appendChild(btn);
-    });
-    backBtn.disabled=step===0;
-    backBtn.style.opacity=step===0?'.45':'1';
-    nextBtn.disabled=!answers[q.key];
-    nextBtn.textContent=step===DATA.questions.length-1?'See my match \u2192':'Continue \u2192';
-  }
-  function choose(key,value,btn){
-    if(lock)return;
-    answers[key]=value;
-    var all=optionsEl.querySelectorAll('.quiz-option');
-    all.forEach(function(b){b.classList.remove('selected');b.setAttribute('aria-pressed','false');});
-    btn.classList.add('selected');
-    btn.setAttribute('aria-pressed','true');
-    nextBtn.disabled=false;
-    lock=true;
-    setTimeout(function(){lock=false;goNext();},280);
-  }
-  function goNext(){
-    if(step<DATA.questions.length-1){step++;renderQuestion();}
-    else showResult();
-  }
-  function whyBullets(){
-    var goalMap={
-      muscle:'Goal: build muscle, so progressive hard sets matter more than random variety.',
-      fat:'Goal: lose fat and keep muscle, so training plus a clear protein and calorie target must work together.',
-      strength:'Goal: get stronger, so main lifts, real rest and small load jumps come first.',
-      both:'Goal: muscle plus strength, so heavy work and hypertrophy work both stay in the week.'
-    };
-    var dayMap={d3:'3 days',d4:'4 days',d5:'5 days',unsure:'a changing schedule'};
-    var timeMap={t45:'about 45 minute sessions',t60:'about 60 minute sessions',t90:'75 to 90 minute sessions'};
-    var schedule=answers.days==='unsure'
-      ? 'Schedule: your week keeps changing, so a simple base you can repeat beats a perfect plan you keep missing.'
-      : 'Schedule: '+dayMap[answers.days]+' with '+timeMap[answers.time]+' fits this plan without forcing a week you cannot repeat.';
-    var blocker;
-    if(answers.setup==='dumbbell')blocker='Setup: dumbbells at home, so exercise swaps matter. Use the Exercise Library for home options.';
-    else if(answers.setup==='limited')blocker='Setup: limited equipment, so simple movements and consistency matter more than fancy machines.';
-    else if(answers.problem==='form')blocker='Blocker: form confusion, so learn the big patterns light first and check the Exercise Library before adding load.';
-    else if(answers.problem==='plateau')blocker='Blocker: plateau, so progression rules and logging every set matter more than a new random workout.';
-    else if(answers.problem==='consistency')blocker='Blocker: consistency, so the plan stays simple enough for busy desk job days.';
-    else blocker='Blocker: no clear plan, so one fixed week repeated well beats changing workouts every Monday.';
-    var list=[goalMap[answers.goal],schedule,blocker];
-    if(answers.recovery==='poor')list.push('Recovery: sleep and stress are low right now, so volume stays controlled while consistency builds.');
-    return list;
-  }
-  function runAction(action){
-    if(action==='free'){
-      var free=document.getElementById('free-plan');
-      if(free)free.scrollIntoView({behavior:'smooth'});
-      try{history.replaceState(null,'','#free-plan');}catch(e){}
-      return;
-    }
-    if(action.indexOf('load:')===0){
-      var key=action.slice(5);
-      var btn=document.querySelector('.load-program[data-program="'+key+'"]');
-      if(btn){btn.click();return;}
-      var hub=document.getElementById('hub');
-      if(hub)hub.scrollIntoView({behavior:'smooth'});
-    }
-  }
-  function showResult(){
-    var ranked=rankPrograms();
-    primaryKey=ranked[0];altKey=ranked[1];
-    var p=DATA.programs[primaryKey],alt=DATA.programs[altKey];
-    mainBox.hidden=true;startBox.hidden=true;resultBox.hidden=false;
-    document.getElementById('quizResultTitle').textContent=p.name;
-    document.getElementById('quizResultTag').textContent=p.tag;
-    document.getElementById('quizResultText').textContent=p.intro;
-    document.getElementById('quizMeta').innerHTML=p.meta.map(function(m){
-      return '<div><small>'+m[0]+'</small><strong>'+m[1]+'</strong></div>';
-    }).join('');
-    document.getElementById('quizWhy').innerHTML=whyBullets().map(function(t){return '<li>'+t+'</li>';}).join('');
-    var loadBtn=document.getElementById('quizLoad');
-    loadBtn.textContent=p.cta;
-    loadBtn.onclick=function(){runAction(p.action);};
-    document.getElementById('quizAltTitle').textContent=alt.name;
-    document.getElementById('quizAltText').textContent=alt.alt;
-    var altBtn=document.getElementById('quizAltBtn');
-    altBtn.textContent=alt.action==='free'?'Get free plan':'Load backup in Hub';
-    altBtn.onclick=function(){runAction(alt.action);};
-    try{localStorage.setItem('rs_program_finder_v1',JSON.stringify({program:p.name,key:primaryKey,answers:answers,at:Date.now()}));}catch(e){}
-    try{if(window.gtag)gtag('event','program_finder_complete',{program_name:p.name});}catch(e){}
-    resultBox.scrollIntoView({behavior:'smooth',block:'center'});
-  }
-  beginBtn.addEventListener('click',function(){
-    step=0;answers={};lock=false;
-    startBox.hidden=true;resultBox.hidden=true;mainBox.hidden=false;
-    renderQuestion();
-    try{if(window.gtag)gtag('event','program_finder_start');}catch(e){}
-  });
-  backBtn.addEventListener('click',function(){if(step>0){step--;renderQuestion();}});
-  nextBtn.addEventListener('click',function(){if(!nextBtn.disabled&&!lock)goNext();});
-  document.getElementById('quizRestart').addEventListener('click',function(){
-    step=0;answers={};resultBox.hidden=true;mainBox.hidden=false;renderQuestion();
-    document.getElementById('quiz').scrollIntoView({behavior:'smooth'});
-  });
-  try{
-    var saved=JSON.parse(localStorage.getItem('rs_program_finder_v1')||'null');
-    if(saved&&saved.program){
-      var last=document.getElementById('quizLastMatch');
-      last.hidden=false;
-      last.textContent='Last match: '+saved.program+'. Retake anytime if your schedule changed.';
-    }
-  }catch(e){}
-  var finderBar=document.getElementById('finderBar');
-  var quizSection=document.getElementById('quiz');
-  var quizVisible=false,barClosed=false;
-  try{barClosed=sessionStorage.getItem('rs_finder_bar_closed')==='1';}catch(e){}
-  function updateBar(){
-    if(!finderBar)return;
-    finderBar.hidden=barClosed||quizVisible||window.scrollY<650;
-  }
-  if(finderBar&&quizSection&&'IntersectionObserver' in window){
-    new IntersectionObserver(function(entries){
-      quizVisible=entries[0].isIntersecting;updateBar();
-    },{threshold:.12}).observe(quizSection);
-  }
-  window.addEventListener('scroll',updateBar,{passive:true});
-  var closeBtn=document.getElementById('finderBarClose');
-  if(closeBtn)closeBtn.addEventListener('click',function(){
-    barClosed=true;
-    try{sessionStorage.setItem('rs_finder_bar_closed','1');}catch(e){}
-    updateBar();
-  });
-  updateBar();
-})();
-</script>
-
-<script>
-(function(){
-  var buttons=document.querySelectorAll('.program-filter-btn');
-  var cards=document.querySelectorAll('.program-card');
-  var count=document.getElementById('programCount');
-  if(!buttons.length||!cards.length)return;
-  buttons.forEach(function(btn){
-    btn.addEventListener('click',function(){
-      var filter=btn.getAttribute('data-filter');
-      buttons.forEach(function(b){
-        var active=b===btn;
-        b.classList.toggle('active',active);
-        b.setAttribute('aria-pressed',active?'true':'false');
-      });
-      var shown=0;
-      cards.forEach(function(card){
-        var tags=(card.getAttribute('data-filter')||'').split(' ');
-        var show=filter==='all'||tags.indexOf(filter)>-1;
-        card.hidden=!show;
-        if(show)shown++;
-      });
-      if(count)count.textContent='Showing '+shown+(shown===1?' program':' programs');
-      try{if(window.gtag)gtag('event','program_filter_click',{filter_name:filter});}catch(e){}
-    });
-  });
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,350);});
+  else setTimeout(go,350);
 })();
 </script>
 

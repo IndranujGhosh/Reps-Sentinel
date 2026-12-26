@@ -1500,3 +1500,32 @@ body.dark .finder-card{background-image:radial-gradient(circle,rgba(250,204,21,.
   .quiz-option,.finder-bar{transition:none}
 }
 
+/* Update 47: Program cards, metadata and filters */
+#programs,#quiz,#free-plan,#hub{scroll-margin-top:96px}
+.program-filters{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 10px}
+.program-filter-btn{cursor:pointer;background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:999px;padding:10px 15px;font-weight:900;text-transform:uppercase;letter-spacing:.03em;font-size:.85rem;box-shadow:3px 3px 0 var(--line);transition:transform .12s ease,background .12s ease}
+.program-filter-btn:hover{transform:translateY(-2px)}
+.program-filter-btn.active{background:var(--yellow);color:#111827;border-color:#111827;box-shadow:3px 3px 0 #111827}
+.program-count{color:var(--muted);font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:.82rem;margin:6px 0 0}
+.program-grid{align-items:stretch}
+.program-card{display:flex;flex-direction:column;overflow:hidden;padding-top:52px}
+.program-card[hidden]{display:none!important}
+.program-badge{position:absolute;top:14px;right:14px;transform:rotate(3deg);background:var(--yellow);color:#111827;border:3px solid #111827;padding:6px 12px;border-radius:999px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:.7rem;box-shadow:3px 3px 0 #111827;z-index:1}
+.program-card h3{padding-right:8px}
+.program-best{background:var(--bg);border:3px dashed var(--line);border-radius:14px;padding:11px 13px;font-weight:700}
+.program-best strong{text-transform:uppercase}
+.program-meta-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:4px 0 16px}
+.program-meta-grid div{background:var(--bg);border:3px solid var(--line);border-radius:13px;padding:9px 11px}
+.program-meta-grid small{display:block;color:var(--muted);font-weight:900;text-transform:uppercase;letter-spacing:.06em;font-size:.7rem}
+.program-meta-grid strong{display:block;margin-top:3px;line-height:1.25}
+.program-card .btn{align-self:flex-start;margin-top:auto}
+.program-quiz-link{font-weight:800;color:var(--muted);margin:20px 0 0}
+.program-quiz-link a{color:var(--ink);font-weight:900;border-bottom:4px solid var(--yellow);text-decoration:none}
+@media (min-width:760px){
+  .program-grid{grid-template-columns:repeat(2,1fr)}
+  .program-meta-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  .program-filter-btn{transition:none}
+}
+

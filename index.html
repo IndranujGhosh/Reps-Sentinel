@@ -517,12 +517,40 @@
   <section id="programs" class="wrap section">
     <p class="kicker">Programs</p>
     <h2>Pick a path.<br>Follow the <span class="hl">plan.</span></h2>
-    <div class="cards">
-      <article class="card program">
+    <p class="lead">Four clear paths, from your first week to high volume training. Filter by your level, goal or schedule.</p>
+    <div class="program-filters" role="group" aria-label="Filter programs">
+      <button type="button" class="program-filter-btn active" data-filter="all" aria-pressed="true">All programs</button>
+      <button type="button" class="program-filter-btn" data-filter="beginner" aria-pressed="false">Beginner</button>
+      <button type="button" class="program-filter-btn" data-filter="fatloss" aria-pressed="false">Fat loss</button>
+      <button type="button" class="program-filter-btn" data-filter="muscle" aria-pressed="false">Build muscle</button>
+      <button type="button" class="program-filter-btn" data-filter="strength" aria-pressed="false">Strength</button>
+      <button type="button" class="program-filter-btn" data-filter="days3" aria-pressed="false">3 days</button>
+      <button type="button" class="program-filter-btn" data-filter="days45" aria-pressed="false">4 to 5 days</button>
+    </div>
+    <p id="programCount" class="program-count" aria-live="polite">Showing 4 programs</p>
+    <div class="cards program-grid">
+      <article class="card program program-card" data-filter="beginner fatloss muscle days3">
+        <span class="program-badge">Start here</span>
+        <div class="tags"><span>Free</span><span>3x / week</span><span>Beginner</span></div>
+        <h3>Free 7-Day Starter Plan</h3>
+        <p>One simple week by email. Three workouts, easy meal options, and one clear protein target.</p>
+        <p class="program-best"><strong>Best for:</strong> busy beginners who want proof before a full program.</p>
+        <div class="program-meta-grid"><div><small>Level</small><strong>Beginner</strong></div><div><small>Goal</small><strong>Fat loss + muscle</strong></div><div><small>Days</small><strong>3 days</strong></div><div><small>Length</small><strong>7 days</strong></div><div><small>Session</small><strong>45 to 60 min</strong></div><div><small>Equipment</small><strong>Gym or dumbbells</strong></div></div>
+        <details class="program-details"><summary>What is inside</summary>
+          <ul><li><strong>3 workouts:</strong> simple full body sessions</li>
+          <li><strong>Food:</strong> easy meal options for busy days</li>
+          <li><strong>Protein:</strong> one clear daily target</li>
+          <li><strong>Next step:</strong> finish the week, then pick your program below.</li></ul>
+        </details>
+        <a class="btn btn-small" href="#free-plan">Get free plan</a>
+      </article>
+      <article class="card program program-card" data-filter="beginner fatloss muscle strength days3">
+        <span class="program-badge">Foundation</span>
         <div class="tags"><span>3x / week</span><span>Beginner</span></div>
         <h3>Full Body Foundation</h3>
         <p>Squat, press, row, hinge. Learn the big patterns and add weight every week.</p>
-        <p class="program-meta"><strong>8 weeks</strong> • 45-60 min • <strong>Who:</strong> first year of training</p>
+        <p class="program-best"><strong>Best for:</strong> first year of training, 3 repeatable days.</p>
+        <div class="program-meta-grid"><div><small>Level</small><strong>Beginner</strong></div><div><small>Goal</small><strong>Muscle + strength</strong></div><div><small>Days</small><strong>3 days</strong></div><div><small>Length</small><strong>8 weeks</strong></div><div><small>Session</small><strong>45 to 60 min</strong></div><div><small>Equipment</small><strong>Full gym</strong></div></div>
         <details class="program-details"><summary>See the week</summary>
           <ul><li><strong>Day A:</strong> Squat, Bench Press, Barbell Row</li>
           <li><strong>Day B:</strong> Romanian Deadlift, Overhead Press, Lat Pulldown</li>
@@ -531,11 +559,13 @@
         </details>
         <button type="button" class="btn btn-small load-program" data-program="fullbody">Load in Hub</button>
       </article>
-      <article class="card program">
+      <article class="card program program-card" data-filter="intermediate muscle strength days45">
+        <span class="program-badge">Step up</span>
         <div class="tags"><span>4x / week</span><span>Intermediate</span></div>
         <h3>Upper / Lower Sentinel</h3>
         <p>Two upper days, two lower days. Strength first, hypertrophy work after.</p>
-        <p class="program-meta"><strong>10 weeks</strong> • 60-75 min • <strong>Who:</strong> 1-3 years, past beginner gains</p>
+        <p class="program-best"><strong>Best for:</strong> 1 to 3 years in, past beginner gains.</p>
+        <div class="program-meta-grid"><div><small>Level</small><strong>Intermediate</strong></div><div><small>Goal</small><strong>Muscle + strength</strong></div><div><small>Days</small><strong>4 days</strong></div><div><small>Length</small><strong>10 weeks</strong></div><div><small>Session</small><strong>60 to 75 min</strong></div><div><small>Equipment</small><strong>Full gym</strong></div></div>
         <details class="program-details"><summary>See the week</summary>
           <ul><li><strong>Upper A:</strong> Bench Press, Row, Lateral Raise, Arms</li>
           <li><strong>Lower A:</strong> Squat, Romanian Deadlift, Leg Curl, Calves</li>
@@ -545,11 +575,13 @@
         </details>
         <button type="button" class="btn btn-small load-program" data-program="upperlower">Load in Hub</button>
       </article>
-      <article class="card program">
+      <article class="card program program-card" data-filter="advanced muscle days45">
+        <span class="program-badge">High volume</span>
         <div class="tags"><span>5x / week</span><span>Advanced</span></div>
         <h3>Push Pull Legs+</h3>
         <p>Higher volume split for lifters who recover well and log every set.</p>
-        <p class="program-meta"><strong>12 weeks</strong> • 70-90 min • <strong>Who:</strong> advanced, recovery dialed in</p>
+        <p class="program-best"><strong>Best for:</strong> advanced lifters with recovery dialed in.</p>
+        <div class="program-meta-grid"><div><small>Level</small><strong>Advanced</strong></div><div><small>Goal</small><strong>Build muscle</strong></div><div><small>Days</small><strong>5 days</strong></div><div><small>Length</small><strong>12 weeks</strong></div><div><small>Session</small><strong>70 to 90 min</strong></div><div><small>Equipment</small><strong>Full gym</strong></div></div>
         <details class="program-details"><summary>See the week</summary>
           <ul><li><strong>Push:</strong> Bench, Incline, Overhead Press, Lateral Raise, Triceps</li>
           <li><strong>Pull:</strong> Row, Pull-Up, Rear Delts, Biceps</li>
@@ -560,6 +592,7 @@
         <button type="button" class="btn btn-small load-program" data-program="ppl">Load in Hub</button>
       </article>
     </div>
+    <p class="program-quiz-link">Still not sure which one fits you? <a href="#quiz">Take the 60 second Program Finder</a></p>
   </section>
 
   <!-- FIND MY PROGRAM QUIZ -->
@@ -3164,6 +3197,34 @@ render();
     updateBar();
   });
   updateBar();
+})();
+</script>
+
+<script>
+(function(){
+  var buttons=document.querySelectorAll('.program-filter-btn');
+  var cards=document.querySelectorAll('.program-card');
+  var count=document.getElementById('programCount');
+  if(!buttons.length||!cards.length)return;
+  buttons.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var filter=btn.getAttribute('data-filter');
+      buttons.forEach(function(b){
+        var active=b===btn;
+        b.classList.toggle('active',active);
+        b.setAttribute('aria-pressed',active?'true':'false');
+      });
+      var shown=0;
+      cards.forEach(function(card){
+        var tags=(card.getAttribute('data-filter')||'').split(' ');
+        var show=filter==='all'||tags.indexOf(filter)>-1;
+        card.hidden=!show;
+        if(show)shown++;
+      });
+      if(count)count.textContent='Showing '+shown+(shown===1?' program':' programs');
+      try{if(window.gtag)gtag('event','program_filter_click',{filter_name:filter});}catch(e){}
+    });
+  });
 })();
 </script>
 

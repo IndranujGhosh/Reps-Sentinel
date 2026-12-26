@@ -23,7 +23,7 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://indranujghosh.github.io/Reps-Sentinel/#organization", "name": "REPS SENTINEL", "url": "https://indranujghosh.github.io/Reps-Sentinel/", "slogan": "Train smarter. Build stronger. Become stronger than yesterday.", "logo": "https://indranujghosh.github.io/Reps-Sentinel/images/logo.png", "sameAs": ["https://www.youtube.com/@Reps-Sentinel"]}, {"@type": "WebSite", "@id": "https://indranujghosh.github.io/Reps-Sentinel/#website", "url": "https://indranujghosh.github.io/Reps-Sentinel/", "name": "REPS SENTINEL", "description": "Science-based muscle building by REPS SENTINEL. Free programs, 65-exercise library, nutrition targets, calculators, supplement guides and Sentinel Hub tracker. No bro-science.", "publisher": {"@id": "https://indranujghosh.github.io/Reps-Sentinel/#organization"}, "inLanguage": "en"}, {"@type": "FAQPage", "@id": "https://indranujghosh.github.io/Reps-Sentinel/#faq", "mainEntity": [{"@type": "Question", "name": "I am a beginner. Where do I start?", "acceptedAnswer": {"@type": "Answer", "text": "Start with Full Body Foundation, 3x per week. Learn squat, press, row and hinge with light weight, log every set, and add a little each week."}}, {"@type": "Question", "name": "What equipment do I need?", "acceptedAnswer": {"@type": "Answer", "text": "A barbell, rack, bench and dumbbells cover almost everything. Dumbbell only swaps are given in the guides for home training."}}, {"@type": "Question", "name": "How often should I train?", "acceptedAnswer": {"@type": "Answer", "text": "Most lifters grow well on 3 to 5 sessions per week. Pick the number you can repeat every week, not the maximum you can survive once."}}, {"@type": "Question", "name": "Why track sets and reps?", "acceptedAnswer": {"@type": "Answer", "text": "If you do not log it, you are guessing. Tracking makes progressive overload simple: beat last week by one rep or a small load jump."}}, {"@type": "Question", "name": "Where is my workout data saved?", "acceptedAnswer": {"@type": "Answer", "text": "Sign in with Google and your Sentinel Hub logs, memory and chat history are saved in the cloud, so they follow you on every device."}}, {"@type": "Question", "name": "When does Pro launch, and what will it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Pro is in the works. The launch date and price will be announced on the REPS SENTINEL YouTube channel first, and everything that is free today stays free."}}]}]}
 </script>
-<link rel="stylesheet" href="style.css?v=48">
+<link rel="stylesheet" href="style.css?v=49">
 <!-- Google Analytics (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z6LZWR7WYZ"></script>
 <script>
@@ -538,13 +538,16 @@
     <figure class="comic-panel">
       <img src="images/gym-science.png" alt="Gym Science Explained Simply: muscle, training, recovery">
     </figure>
-    <div class="cards">
-      <article class="card"><h3>💪 Muscle Growth</h3><p>How hypertrophy actually works: tension, hard sets close to failure, and enough weekly volume.</p></article>
-      <article class="card"><h3>🏋️ Workout Techniques</h3><p>Form callouts for bench, squat, deadlift, rows and presses, without the fluff.</p></article>
-      <article class="card"><h3>🧬 Exercise Science</h3><p>Research and evidence-based principles, simplified into training you can actually use.</p></article>
-      <article class="card"><h3>🥗 Nutrition &amp; Protein</h3><p>Calories, protein and simple food rules that support muscle, not confusion.</p></article>
-      <article class="card"><h3>🔥 Myths &amp; Facts</h3><p>Bro-science checked against evidence. What works, what does not, and why.</p></article>
-      <article class="card"><h3>😴 Recovery</h3><p>Sleep, deloads and rest days. Growth happens between sessions.</p></article>
+    <div class="program-filters guide-filters" role="group" aria-label="Filter guides"><button type="button" class="program-filter-btn guide-filter-btn active" data-guide-filter="all" aria-pressed="true">All Guides</button><button type="button" class="program-filter-btn guide-filter-btn" data-guide-filter="training" aria-pressed="false">Training</button><button type="button" class="program-filter-btn guide-filter-btn" data-guide-filter="nutrition" aria-pressed="false">Nutrition</button><button type="button" class="program-filter-btn guide-filter-btn" data-guide-filter="supplements" aria-pressed="false">Supplements</button><button type="button" class="program-filter-btn guide-filter-btn" data-guide-filter="recovery" aria-pressed="false">Recovery</button><button type="button" class="program-filter-btn guide-filter-btn" data-guide-filter="myths" aria-pressed="false">Myths</button></div><p class="program-count" id="guideCount" aria-live="polite">Showing 8 guides</p>
+    <div class="cards guide-grid">
+      <article class="card guide-card" data-filter="training"><span class="guide-badge">Training</span><h3>💪 Muscle Growth</h3><p>How hypertrophy actually works: tension, hard sets close to failure, and enough weekly volume.</p><div class="program-meta-grid guide-meta-grid"><div><small>Category</small><strong>Training</strong></div><div><small>Level</small><strong>Beginner</strong></div><div><small>Focus</small><strong>Hypertrophy</strong></div><div><small>Format</small><strong>Learn guide</strong></div></div><button type="button" class="btn btn-small" data-learn="training">Open training guide</button></article>
+      <article class="card guide-card" data-filter="training"><span class="guide-badge">Training</span><h3>🏋️ Workout Techniques</h3><p>Form callouts for bench, squat, deadlift, rows and presses, without the fluff.</p><div class="program-meta-grid guide-meta-grid"><div><small>Category</small><strong>Training</strong></div><div><small>Level</small><strong>All levels</strong></div><div><small>Focus</small><strong>Form cues</strong></div><div><small>Format</small><strong>65 exercises</strong></div></div><button type="button" class="btn btn-small" data-learn="exercise">Browse exercises</button></article>
+      <article class="card guide-card" data-filter="training myths"><span class="guide-badge">Science</span><h3>🧬 Exercise Science</h3><p>Research and evidence-based principles, simplified into training you can actually use.</p><div class="program-meta-grid guide-meta-grid"><div><small>Category</small><strong>Science</strong></div><div><small>Level</small><strong>All levels</strong></div><div><small>Focus</small><strong>Evidence</strong></div><div><small>Format</small><strong>Interactive</strong></div></div><a class="btn btn-small" href="#about">Check the myths</a></article>
+      <article class="card guide-card" data-filter="nutrition"><span class="guide-badge">Nutrition</span><h3>🥗 Nutrition &amp; Protein</h3><p>Calories, protein and simple food rules that support muscle, not confusion.</p><div class="program-meta-grid guide-meta-grid"><div><small>Category</small><strong>Nutrition</strong></div><div><small>Level</small><strong>Beginner</strong></div><div><small>Focus</small><strong>Protein target</strong></div><div><small>Format</small><strong>Learn guide</strong></div></div><button type="button" class="btn btn-small" data-learn="nutrition">Open nutrition guide</button></article>
+      <article class="card guide-card" data-filter="myths"><span class="guide-badge">Myths</span><h3>🔥 Myths &amp; Facts</h3><p>Bro-science checked against evidence. What works, what does not, and why.</p><div class="program-meta-grid guide-meta-grid"><div><small>Category</small><strong>Myths</strong></div><div><small>Level</small><strong>All levels</strong></div><div><small>Focus</small><strong>Fact check</strong></div><div><small>Format</small><strong>Interactive</strong></div></div><a class="btn btn-small" href="#about">Bust a myth</a></article>
+      <article class="card guide-card" data-filter="recovery"><span class="guide-badge">Recovery</span><h3>😴 Recovery</h3><p>Sleep, deloads and rest days. Growth happens between sessions.</p><div class="program-meta-grid guide-meta-grid"><div><small>Category</small><strong>Recovery</strong></div><div><small>Level</small><strong>All levels</strong></div><div><small>Focus</small><strong>Sleep, deload</strong></div><div><small>Format</small><strong>Learn guide</strong></div></div><button type="button" class="btn btn-small" data-learn="training">Open recovery basics</button></article>
+      <article class="card guide-card" data-filter="supplements"><span class="guide-badge">Supplements</span><h3>🧪 Is Creatine Bad For You?</h3><p>Kidneys, hair loss, loading, timing. What the evidence actually says, without fear selling.</p><div class="program-meta-grid guide-meta-grid"><div><small>Category</small><strong>Supplements</strong></div><div><small>Level</small><strong>Beginner</strong></div><div><small>Focus</small><strong>Safety</strong></div><div><small>Read</small><strong>10 min</strong></div></div><button type="button" class="btn btn-small" data-article="creatine">Read article</button></article>
+      <article class="card guide-card" data-filter="supplements nutrition"><span class="guide-badge">Supplements</span><h3>🥤 Whey Protein Timing</h3><p>Must you drink it right after training, or is total daily protein the real key?</p><div class="program-meta-grid guide-meta-grid"><div><small>Category</small><strong>Supplements</strong></div><div><small>Level</small><strong>Beginner</strong></div><div><small>Focus</small><strong>Timing</strong></div><div><small>Read</small><strong>9 min</strong></div></div><button type="button" class="btn btn-small" data-article="whey">Read article</button></article>
     </div>
     <p class="center"><a class="btn btn-primary" href="https://www.youtube.com/@Reps-Sentinel" target="_blank" rel="noopener">▶ Watch the guides on YouTube</a></p>
   </section>
@@ -1881,7 +1884,7 @@
 <script>
 (function(){
   document.querySelectorAll('[data-browse-guides]').forEach(function(b){b.addEventListener('click',function(){var g=document.getElementById('suppGuides');var v=document.getElementById('learnView');if(g&&v){v.scrollTo({top:g.offsetTop-70,behavior:'smooth'});}});});
-  document.querySelectorAll('[data-start-route]').forEach(function(b){b.addEventListener('click',function(){var v=document.getElementById('learnView');if(v){v.hidden=true;}document.body.style.overflow='';var q=document.getElementById('quiz');if(q){q.scrollIntoView({behavior:'smooth'});}});});
+  document.querySelectorAll('[data-start-route]').forEach(function(b){b.addEventListener('click',function(){var v=document.getElementById('learnView');if(v){v.hidden=true;}document.body.style.overflow='';window.location.href='programs.html#quiz';});});
   document.addEventListener('click',function(ev){var a=ev.target.closest?ev.target.closest('a[href^="#art-"]'):null;if(!a)return;ev.preventDefault();var t=document.querySelector(a.getAttribute('href'));if(t){t.scrollIntoView({behavior:'smooth',block:'start'});}});
 })();
 </script>
@@ -2921,6 +2924,34 @@ render();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,350);});
   else setTimeout(go,350);
+})();
+</script>
+
+<script>
+(function(){
+  var buttons=document.querySelectorAll('.guide-filter-btn');
+  var cards=document.querySelectorAll('.guide-card');
+  var count=document.getElementById('guideCount');
+  if(!buttons.length||!cards.length)return;
+  buttons.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var key=btn.getAttribute('data-guide-filter');
+      buttons.forEach(function(b){
+        var on=b===btn;
+        b.classList.toggle('active',on);
+        b.setAttribute('aria-pressed',on?'true':'false');
+      });
+      var shown=0;
+      cards.forEach(function(card){
+        var tags=(card.getAttribute('data-filter')||'').split(' ');
+        var show=key==='all'||tags.indexOf(key)>-1;
+        card.hidden=!show;
+        if(show)shown++;
+      });
+      if(count)count.textContent='Showing '+shown+(shown===1?' guide':' guides');
+      try{if(window.gtag)gtag('event','guide_filter',{filter:key,shown:shown});}catch(e){}
+    });
+  });
 })();
 </script>
 

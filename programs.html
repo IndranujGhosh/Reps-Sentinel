@@ -23,7 +23,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ItemList","name":"REPS SENTINEL Training Programs","url":"https://indranujghosh.github.io/Reps-Sentinel/programs.html","itemListElement":[{"@type":"ListItem","position":1,"name":"Free 7-Day Starter Plan"},{"@type":"ListItem","position":2,"name":"Full Body Foundation"},{"@type":"ListItem","position":3,"name":"Upper / Lower Sentinel"},{"@type":"ListItem","position":4,"name":"Push Pull Legs+"}]}
 </script>
-<link rel="stylesheet" href="style.css?v=49">
+<link rel="stylesheet" href="style.css?v=50">
 <!-- Google Analytics (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z6LZWR7WYZ"></script>
 <script>
@@ -51,24 +51,22 @@
 </head>
 <body>
 
-<header class="header">
-  <a class="brand" href="index.html" aria-label="REPS SENTINEL home">
-    <img src="images/logo.png" alt="REPS SENTINEL logo">
-    <span>REPS<br><strong>SENTINEL</strong></span>
-  </a>
-  
-    <nav class="learn-nav" aria-label="Learn">
-      <button class="learn-btn" id="learnBtn" type="button" aria-expanded="false" aria-haspopup="true">Learn <span aria-hidden="true">▾</span></button>
-      <div class="learn-dropdown" id="learnDropdown" hidden>
-        <a href="index.html?learn=training">🏋️ Training <small>Splits and progression</small></a>
-        <a href="index.html?learn=exercise">📚 Exercise Library <small>65 exercises</small></a>
-        <a href="index.html?learn=nutrition">🥗 Nutrition <small>Calories and protein</small></a>
-        <a href="index.html?learn=supplements" class="learn-hot">🧪 Supplements <small>Evidence before hype</small></a>
-      </div>
+<header class="programs-topbar">
+  <div class="programs-notice"><span>Free 7-Day Starter Plan is sent only from REPS SENTINEL.</span> <a href="index.html#free-plan">Get it free</a></div>
+  <div class="programs-navrow">
+    <a class="programs-logo-box" href="index.html" aria-label="REPS SENTINEL home"><img src="images/logo.png" alt="REPS SENTINEL logo"></a>
+    <nav class="programs-pillnav" aria-label="Programs">
+      <a class="active" href="programs.html" aria-current="page">Training Programs</a>
+      <a href="#quiz">Program Finder</a>
+      <a href="index.html?learn=training">Guides</a>
+      <a href="index.html?learn=nutrition">Nutrition</a>
+      <a href="index.html#about">About</a>
     </nav>
-  <div class="header-actions">
-    <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle dark theme" aria-pressed="false">🌙</button>
-    <button id="menuBtn" class="icon-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">☰</button>
+    <div class="header-actions programs-actions">
+      <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle dark theme" aria-pressed="false">🌙</button>
+      <button id="menuBtn" class="icon-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">☰</button>
+    </div>
+    <a class="programs-hub-box" href="index.html#hub" aria-label="Open Sentinel Hub"><span aria-hidden="true">🏋️</span><small>Hub</small></a>
   </div>
 </header>
 
@@ -104,33 +102,16 @@
 </nav>
 
 <main id="top">
-  <section class="wrap programs-hero">
-    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Programs</span></nav>
-    <div class="programs-hero-grid">
-      <div>
-        <p class="kicker">Training Programs</p>
-        <h1>Find the program that <span class="hl">fits your life.</span></h1>
-        <p class="lead">Answer seven quick questions and get matched with the right program based on your goal, experience, setup and schedule. Less than 60 seconds and no signup required.</p>
-        <div class="cta-row">
-          <button type="button" id="heroQuizBtn" class="btn btn-primary">Start quiz &rarr;</button>
-          <a class="btn btn-ghost" href="#all-programs">Explore programs</a>
-        </div>
-        <div class="programs-stats">
-          <div><strong>4</strong><small>Clear paths</small></div>
-          <div><strong>3 to 5</strong><small>Days a week</small></div>
-          <div><strong>7</strong><small>Quiz questions</small></div>
-          <div><strong>No signup</strong><small>For the quiz</small></div>
-        </div>
-      </div>
-      <div class="programs-hero-card" aria-hidden="true">
-        <img src="images/logo.png" alt="">
-        <strong>Not sure which program is right for you?</strong>
-        <span>Sentinel picks one clear plan, not ten options.</span>
-      </div>
+  <section class="wrap programs-hero programs-hero-simple">
+    <h1>Find the program that <span class="hl">fits</span> your life.</h1>
+    <p class="lead">Answer seven quick questions and get matched with the right program based on your goal, experience, setup and schedule. Less than 60 seconds and no signup required.</p>
+    <div class="cta-row">
+      <button type="button" id="heroQuizBtn" class="btn btn-primary">Start quiz &rarr;</button>
+      <a class="btn btn-ghost" href="#all-programs">Explore programs</a>
     </div>
   </section>
 
-<!-- FIND MY PROGRAM QUIZ -->
+  <!-- FIND MY PROGRAM QUIZ -->
   <section id="quiz" class="wrap section">
     <div class="quiz-card finder-card">
       <span class="finder-badge">7 questions</span>
